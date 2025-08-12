@@ -1,0 +1,150 @@
+﻿@model LedxApp.Model.EventQuizModel
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3> @TempData["data"]</h3>
+
+@using (Html.BeginForm("Quiz", "Events", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmeventController" }))
+
+{
+
+<div class="container">
+    <div class="loginform">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="m-t0">&nbsp;</label>
+                <input type="file" name="postedSourceFile" style="font-size:20px" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="m-t0">Select Quiz</label>
+                @Html.DropDownListFor(x => x.QuizNo, new List<SelectListItem>
+                    {
+                    new SelectListItem(){ Text= "Quiz 1", Value = "Quiz 1"},
+                    new SelectListItem(){ Text= "Quiz 2", Value = "Quiz 2"},
+                    new SelectListItem(){ Text= "Quiz 3", Value = "Quiz 3"},
+                    new SelectListItem(){ Text= "Quiz 4", Value = "Quiz 4"},
+                    new SelectListItem(){ Text= "Quiz 5", Value = "Quiz 5"},
+                    new SelectListItem(){ Text= "Quiz 6", Value = "Quiz 6"},
+                    new SelectListItem(){ Text= "Quiz 7", Value = "Quiz 7"},
+                    new SelectListItem(){ Text= "Quiz 8", Value = "Quiz 8"},
+                    new SelectListItem(){ Text= "Quiz 9", Value = "Quiz 9"},
+                    new SelectListItem(){ Text= "Quiz 10", Value = "Quiz 10"}
+                    }, new { @class = "form-control" })
+
+            </div>
+
+            <div class="col-md-6">
+                <label class="m-t0">Select Event</label>
+                @Html.DropDownListFor(model => model.EventId, ((System.Collections.Generic.List<LedxApp.Data.EventMaster>)ViewBag.Data).Select(x => new SelectListItem { Text = x.EventTitle, Value = x.Id.ToString() }), new { @class = "form-control" })
+
+            </div>
+        </div>
+        @*<hr style="height:2px;border-width:0;color:gray;background-color:gray">*@
+
+        <div class="row">
+            <div class="col-md-4">
+                <label>Notes</label>
+                @Html.TextBoxFor(x => x.Notes, new { maxlength = 100, @class = "form-control" })
+            </div>
+            <div class="col-md-6" style="margin-top:20px;">
+                <label>&nbsp;</label>
+                <input id="btnSave" type="submit" name="save" value="Sumbit" class="btn btn-success btn-lg" />
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-offset-12 col-sm-12 loginform" style="margin-top:10px;">
+            <div class="row">
+                <div class="col-md-2">
+                    <label class="m-t0">Select Quiz</label>
+                    @Html.DropDownListFor(x => x.SearchQuizNo, new List<SelectListItem>
+                        {
+                        new SelectListItem(){ Text= "Quiz 1", Value = "Quiz 1"},
+                        new SelectListItem(){ Text= "Quiz 2", Value = "Quiz 2"},
+                        new SelectListItem(){ Text= "Quiz 3", Value = "Quiz 3"},
+                        new SelectListItem(){ Text= "Quiz 4", Value = "Quiz 4"},
+                        new SelectListItem(){ Text= "Quiz 5", Value = "Quiz 5"},
+                        new SelectListItem(){ Text= "Quiz 6", Value = "Quiz 6"},
+                        new SelectListItem(){ Text= "Quiz 7", Value = "Quiz 7"},
+                        new SelectListItem(){ Text= "Quiz 8", Value = "Quiz 8"},
+                        new SelectListItem(){ Text= "Quiz 9", Value = "Quiz 9"},
+                        new SelectListItem(){ Text= "Quiz 10", Value = "Quiz 10"}
+                        }, "Select Quiz", new { @class = "form-control" })
+
+                </div>
+                <div class="col-md-2">
+                    <label class="m-t0">Select Range</label>
+                    @Html.DropDownList("Range", new List<SelectListItem>()
+                    {
+                        new SelectListItem(){ Text= "Green", Value = "Green"},
+                        new SelectListItem(){ Text= "Yellow", Value = "Yellow"},
+                        new SelectListItem(){ Text= "Blue", Value = "Blue"},
+                        new SelectListItem(){ Text= "Red", Value = "Red"}
+                     }, "Select Range", new { @class = "form-control" })
+                </div>
+                <div class="col-md-6">
+                    <label class="m-t0">Select Event</label>
+                    @Html.DropDownListFor(model => model.SearchEventId, ((System.Collections.Generic.List<LedxApp.Data.EventMaster>)ViewBag.Data).Select(x => new SelectListItem { Text = x.EventTitle, Value = x.EventId.ToString() }), "Select Event", new { @class = "form-control" })
+
+                </div>
+                <div class="col-md-2">
+                    <label>Seach</label>
+                    @Html.TextBoxFor(x => x.Search, new { maxlength = 100, @class = "form-control" })
+                </div>
+                <div class="col-md-2" style="margin-top:30px;">
+                    <label>&nbsp;</label>
+                    <input id="btnSearch" type="button" name="btnsearch" value="Search" class="btn btn-success" />
+                </div>
+
+                <div class="col-md-2" style="margin-top:30px;">
+                    <input type="submit" name="action" value="Export" class="btn btn-success" formaction="ExportQuizdataToCsv" formmethod="post" />
+                </div>
+
+            </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="grdControllerUpper">
+                            <table id="grdController" class="table table-striped jambo_table" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th style="display:none;"></th>
+                                        <th>
+                                            User Rating
+                                        </th>
+                                        <th>
+                                            Full Name
+                                        </th>
+                                        <th>
+                                            Email
+                                        </th>
+                                        <th>
+                                            Phone
+                                        </th>
+                                        <th>
+                                            College
+                                        </th>
+                                        <th>
+                                            Event Name
+                                        </th>
+                                        <th>
+                                            Notes
+                                        </th>
+
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@section scripts{
+    @Scripts.Render("~/bundles/Events/Quiz")
+}

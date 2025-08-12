@@ -1,0 +1,902 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ReportDataModelStoreContainer" CdmEntityContainer="ReportDataEntities">
+    <EntitySetMapping Name="EventUsers">
+      <EntityTypeMapping TypeName="ReportDataModel.EventUser">
+        <MappingFragment StoreEntitySet="EventUser">
+          <ScalarProperty Name="Old_EventTrakerId" ColumnName="Old_EventTrakerId" />
+          <ScalarProperty Name="BitrixId" ColumnName="BitrixId" />
+          <ScalarProperty Name="UserType" ColumnName="UserType" />
+          <ScalarProperty Name="UTMId" ColumnName="UTMId" />
+          <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+          <ScalarProperty Name="EventTrakerId" ColumnName="EventTrakerId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="EventType" ColumnName="EventType" />
+          <ScalarProperty Name="EventURL" ColumnName="EventURL" />
+          <ScalarProperty Name="EventTitle" ColumnName="EventTitle" />
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserCertificates">
+      <EntityTypeMapping TypeName="ReportDataModel.UserCertificate">
+        <MappingFragment StoreEntitySet="UserCertificate">
+          <ScalarProperty Name="Old_CertificateId" ColumnName="Old_CertificateId" />
+          <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+          <ScalarProperty Name="CertificateId" ColumnName="CertificateId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="SentDate" ColumnName="SentDate" />
+          <ScalarProperty Name="CertificateSent" ColumnName="CertificateSent" />
+          <ScalarProperty Name="Event" ColumnName="Event" />
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+          <ScalarProperty Name="Certificate" ColumnName="Certificate" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="ProcessPaidUser" FunctionName="ReportDataModel.Store.ProcessPaidUser" />
+    <FunctionImportMapping FunctionImportName="ProcessRegisteredUsers" FunctionName="ReportDataModel.Store.ProcessRegisteredUsers" />
+    <EntitySetMapping Name="ErrorLogs">
+      <EntityTypeMapping TypeName="ReportDataModel.ErrorLog">
+        <MappingFragment StoreEntitySet="ErrorLog">
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="JsonRequest" ColumnName="JsonRequest" />
+          <ScalarProperty Name="ExceptionLogDetail" ColumnName="ExceptionLogDetail" />
+          <ScalarProperty Name="ApiMethodName" ColumnName="ApiMethodName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PaidUsers">
+      <EntityTypeMapping TypeName="ReportDataModel.PaidUser">
+        <MappingFragment StoreEntitySet="PaidUsers">
+          <ScalarProperty Name="Old_OrderId" ColumnName="Old_OrderId" />
+          <ScalarProperty Name="OldOrderId" ColumnName="OldOrderId" />
+          <ScalarProperty Name="IsCoupenUpdate" ColumnName="IsCoupenUpdate" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="PriceRange" ColumnName="PriceRange" />
+          <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsRepeatUser" ColumnName="IsRepeatUser" />
+          <ScalarProperty Name="IsTestUser" ColumnName="IsTestUser" />
+          <ScalarProperty Name="UtmId" ColumnName="UtmId" />
+          <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+          <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+          <ScalarProperty Name="OrderType" ColumnName="OrderType" />
+          <ScalarProperty Name="BuyerMobileNo" ColumnName="BuyerMobileNo" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="BuyerEmail" ColumnName="BuyerEmail" />
+          <ScalarProperty Name="BuyerLastName" ColumnName="BuyerLastName" />
+          <ScalarProperty Name="BuyerFirstName" ColumnName="BuyerFirstName" />
+          <ScalarProperty Name="OrderStatus" ColumnName="OrderStatus" />
+          <ScalarProperty Name="NetTotalAmount" ColumnName="NetTotalAmount" />
+          <ScalarProperty Name="TaxTotalAmount" ColumnName="TaxTotalAmount" />
+          <ScalarProperty Name="DiscountAmount" ColumnName="DiscountAmount" />
+          <ScalarProperty Name="SaleAmount" ColumnName="SaleAmount" />
+          <ScalarProperty Name="TaxAmount" ColumnName="TaxAmount" />
+          <ScalarProperty Name="CouponAmount" ColumnName="CouponAmount" />
+          <ScalarProperty Name="ProductGrossRevenue" ColumnName="ProductGrossRevenue" />
+          <ScalarProperty Name="ProductNetRevenue" ColumnName="ProductNetRevenue" />
+          <ScalarProperty Name="OrderQty" ColumnName="OrderQty" />
+          <ScalarProperty Name="OrderItemType" ColumnName="OrderItemType" />
+          <ScalarProperty Name="OrderItemName" ColumnName="OrderItemName" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="UserLogin" ColumnName="UserLogin" />
+          <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+          <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CouponCode" ColumnName="CouponCode" />
+          <ScalarProperty Name="CouponId" ColumnName="CouponId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UtilUsers">
+      <EntityTypeMapping TypeName="ReportDataModel.UtilUser">
+        <MappingFragment StoreEntitySet="UtilUsers">
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UserRole" ColumnName="UserRole" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WinServiceConfigs">
+      <EntityTypeMapping TypeName="ReportDataModel.WinServiceConfig">
+        <MappingFragment StoreEntitySet="WinServiceConfig">
+          <ScalarProperty Name="ExecutionInterval" ColumnName="ExecutionInterval" />
+          <ScalarProperty Name="ExecutionTime" ColumnName="ExecutionTime" />
+          <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetUTMList" FunctionName="ReportDataModel.Store.sp_GetUTMList">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetUTMList_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UTMId" ColumnName="UTMId" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="Campaign" ColumnName="Campaign" />
+          <ScalarProperty Name="UTMCategory" ColumnName="UTMCategory" />
+          <ScalarProperty Name="UTMSource" ColumnName="UTMSource" />
+          <ScalarProperty Name="UTMMedium" ColumnName="UTMMedium" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="UTMDate" ColumnName="UTMDate" />
+          <ScalarProperty Name="UTMLink" ColumnName="UTMLink" />
+          <ScalarProperty Name="UTMDepartment" ColumnName="UTMDepartment" />
+          <ScalarProperty Name="WebPage" ColumnName="WebPage" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="MooveActivityLogs">
+      <EntityTypeMapping TypeName="ReportDataModel.MooveActivityLog">
+        <MappingFragment StoreEntitySet="MooveActivityLog">
+          <ScalarProperty Name="Old_ActivityId" ColumnName="Old_ActivityId" />
+          <ScalarProperty Name="TempFieldUpdate" ColumnName="TempFieldUpdate" />
+          <ScalarProperty Name="Temp_Status" ColumnName="Temp_Status" />
+          <ScalarProperty Name="IsTestUser" ColumnName="IsTestUser" />
+          <ScalarProperty Name="UserSessionId" ColumnName="UserSessionId" />
+          <ScalarProperty Name="PostTitle" ColumnName="PostTitle" />
+          <ScalarProperty Name="TimeSpent" ColumnName="TimeSpent" />
+          <ScalarProperty Name="PostType" ColumnName="PostType" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="UtmId" ColumnName="UtmId" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="Device" ColumnName="Device" />
+          <ScalarProperty Name="UtmCampaign" ColumnName="UtmCampaign" />
+          <ScalarProperty Name="UtmMedium" ColumnName="UtmMedium" />
+          <ScalarProperty Name="UtmSource" ColumnName="UtmSource" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="Permalink" ColumnName="Permalink" />
+          <ScalarProperty Name="Referer" ColumnName="Referer" />
+          <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+          <ScalarProperty Name="UserIp" ColumnName="UserIp" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="VisitDate" ColumnName="VisitDate" />
+          <ScalarProperty Name="PostId" ColumnName="PostId" />
+          <ScalarProperty Name="ActivityId" ColumnName="ActivityId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProcessPartners">
+      <EntityTypeMapping TypeName="ReportDataModel.ProcessPartner">
+        <MappingFragment StoreEntitySet="ProcessPartner">
+          <ScalarProperty Name="BitrixContactId" ColumnName="BitrixContactId" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="EventLink" ColumnName="EventLink" />
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="ContactPerson" ColumnName="ContactPerson" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Committe" ColumnName="Committe" />
+          <ScalarProperty Name="College" ColumnName="College" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TataInbounds">
+      <EntityTypeMapping TypeName="ReportDataModel.TataInbound">
+        <MappingFragment StoreEntitySet="TataInbound">
+          <ScalarProperty Name="MobileNoForMatching" ColumnName="MobileNoForMatching" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="LeadStatus" ColumnName="LeadStatus" />
+          <ScalarProperty Name="BitrixLeadId" ColumnName="BitrixLeadId" />
+          <ScalarProperty Name="DealStatus" ColumnName="DealStatus" />
+          <ScalarProperty Name="BitrixDealId" ColumnName="BitrixDealId" />
+          <ScalarProperty Name="ReasonKey" ColumnName="ReasonKey" />
+          <ScalarProperty Name="Operator" ColumnName="Operator" />
+          <ScalarProperty Name="Circle" ColumnName="Circle" />
+          <ScalarProperty Name="Recording" ColumnName="Recording" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="HangupCause" ColumnName="HangupCause" />
+          <ScalarProperty Name="OutboundDuration" ColumnName="OutboundDuration" />
+          <ScalarProperty Name="InboundDuration" ColumnName="InboundDuration" />
+          <ScalarProperty Name="CallDuration" ColumnName="CallDuration" />
+          <ScalarProperty Name="NoAnsweredByAgent" ColumnName="NoAnsweredByAgent" />
+          <ScalarProperty Name="AnsweredByAgent" ColumnName="AnsweredByAgent" />
+          <ScalarProperty Name="Department" ColumnName="Department" />
+          <ScalarProperty Name="AutoAttended" ColumnName="AutoAttended" />
+          <ScalarProperty Name="MyNo" ColumnName="MyNo" />
+          <ScalarProperty Name="ClientNo" ColumnName="ClientNo" />
+          <ScalarProperty Name="CallDateTime" ColumnName="CallDateTime" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TataOutbounds">
+      <EntityTypeMapping TypeName="ReportDataModel.TataOutbound">
+        <MappingFragment StoreEntitySet="TataOutbound">
+          <ScalarProperty Name="MobileNoForMatching" ColumnName="MobileNoForMatching" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="LeadStatus" ColumnName="LeadStatus" />
+          <ScalarProperty Name="BitrixLeadId" ColumnName="BitrixLeadId" />
+          <ScalarProperty Name="DealStatus" ColumnName="DealStatus" />
+          <ScalarProperty Name="BitrixDealId" ColumnName="BitrixDealId" />
+          <ScalarProperty Name="AgentOnCallTime" ColumnName="AgentOnCallTime" />
+          <ScalarProperty Name="AgentName" ColumnName="AgentName" />
+          <ScalarProperty Name="ReasonKey" ColumnName="ReasonKey" />
+          <ScalarProperty Name="Operator" ColumnName="Operator" />
+          <ScalarProperty Name="Circle" ColumnName="Circle" />
+          <ScalarProperty Name="Recording" ColumnName="Recording" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="HangupCause" ColumnName="HangupCause" />
+          <ScalarProperty Name="OutboundDuration" ColumnName="OutboundDuration" />
+          <ScalarProperty Name="InboundDuration" ColumnName="InboundDuration" />
+          <ScalarProperty Name="CallDuration" ColumnName="CallDuration" />
+          <ScalarProperty Name="MyNo" ColumnName="MyNo" />
+          <ScalarProperty Name="ClientNo" ColumnName="ClientNo" />
+          <ScalarProperty Name="CallDateTime" ColumnName="CallDateTime" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EventMasters">
+      <EntityTypeMapping TypeName="ReportDataModel.EventMaster">
+        <MappingFragment StoreEntitySet="EventMaster">
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="PaidUsers" ColumnName="PaidUsers" />
+          <ScalarProperty Name="RegisteredUserForEvent" ColumnName="RegisteredUserForEvent" />
+          <ScalarProperty Name="PageVisitRegisteredUsers" ColumnName="PageVisitRegisteredUsers" />
+          <ScalarProperty Name="PageVisit" ColumnName="PageVisit" />
+          <ScalarProperty Name="Enddate" ColumnName="Enddate" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="OldPageURL" ColumnName="OldPageURL" />
+          <ScalarProperty Name="PageURL" ColumnName="PageURL" />
+          <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+          <ScalarProperty Name="EventType" ColumnName="EventType" />
+          <ScalarProperty Name="EventStatus" ColumnName="EventStatus" />
+          <ScalarProperty Name="EventTitle" ColumnName="EventTitle" />
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EventQuizs">
+      <EntityTypeMapping TypeName="ReportDataModel.EventQuiz">
+        <MappingFragment StoreEntitySet="EventQuiz">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="UserRating" ColumnName="UserRating" />
+          <ScalarProperty Name="Question5" ColumnName="Question5" />
+          <ScalarProperty Name="Question4" ColumnName="Question4" />
+          <ScalarProperty Name="Question3" ColumnName="Question3" />
+          <ScalarProperty Name="Question2" ColumnName="Question2" />
+          <ScalarProperty Name="Question1" ColumnName="Question1" />
+          <ScalarProperty Name="SelectQuizType" ColumnName="SelectQuizType" />
+          <ScalarProperty Name="QuizType" ColumnName="QuizType" />
+          <ScalarProperty Name="College" ColumnName="College" />
+          <ScalarProperty Name="CurrentStatus" ColumnName="CurrentStatus" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="LoginEmail" ColumnName="LoginEmail" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="EventName" ColumnName="EventName" />
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetEventFeedback" FunctionName="ReportDataModel.Store.sp_GetEventFeedback">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetEventFeedback_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="EventName" ColumnName="EventName" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="LoginEmail" ColumnName="LoginEmail" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="College" ColumnName="College" />
+          <ScalarProperty Name="Stream" ColumnName="Stream" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="FBITP" ColumnName="FBITP" />
+          <ScalarProperty Name="FBITE" ColumnName="FBITE" />
+          <ScalarProperty Name="FBBC" ColumnName="FBBC" />
+          <ScalarProperty Name="FinalStatus" ColumnName="FinalStatus" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetFeedBackSummary" FunctionName="ReportDataModel.Store.sp_GetFeedBackSummary">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetFeedBackSummary_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="FBITP" ColumnName="FBITP" />
+          <ScalarProperty Name="FBITE" ColumnName="FBITE" />
+          <ScalarProperty Name="FBBC" ColumnName="FBBC" />
+          <ScalarProperty Name="QuizStatus" ColumnName="QuizStatus" />
+          <ScalarProperty Name="FinalStatus" ColumnName="FinalStatus" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="College" ColumnName="College" />
+          <ScalarProperty Name="PersuingYear" ColumnName="PersuingYear" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="EventTitle" ColumnName="EventTitle" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetEventQuizList" FunctionName="ReportDataModel.Store.sp_GetEventQuizList">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetEventQuizList_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="EventName" ColumnName="EventName" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="LoginEmail" ColumnName="LoginEmail" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="CurrentStatus" ColumnName="CurrentStatus" />
+          <ScalarProperty Name="College" ColumnName="College" />
+          <ScalarProperty Name="UserRating" ColumnName="UserRating" />
+          <ScalarProperty Name="SelectQuizType" ColumnName="SelectQuizType" />
+          <ScalarProperty Name="Question1" ColumnName="Question1" />
+          <ScalarProperty Name="Question2" ColumnName="Question2" />
+          <ScalarProperty Name="Question3" ColumnName="Question3" />
+          <ScalarProperty Name="Question4" ColumnName="Question4" />
+          <ScalarProperty Name="Question5" ColumnName="Question5" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="FeedbackSummaries">
+      <EntityTypeMapping TypeName="ReportDataModel.FeedbackSummary">
+        <MappingFragment StoreEntitySet="FeedbackSummary">
+          <ScalarProperty Name="Day5FBBC" ColumnName="Day5FBBC" />
+          <ScalarProperty Name="Day5FBITE" ColumnName="Day5FBITE" />
+          <ScalarProperty Name="Day5FBITP" ColumnName="Day5FBITP" />
+          <ScalarProperty Name="IsJioAttendiee5" ColumnName="IsJioAttendiee5" />
+          <ScalarProperty Name="IntGeoIndandLaw" ColumnName="IntGeoIndandLaw" />
+          <ScalarProperty Name="IntCopyrightLaw" ColumnName="IntCopyrightLaw" />
+          <ScalarProperty Name="InTIntTaxationLaw" ColumnName="InTIntTaxationLaw" />
+          <ScalarProperty Name="InToPCompetitionLaw" ColumnName="InToPCompetitionLaw" />
+          <ScalarProperty Name="InToPWhiteCrimeIndLaw" ColumnName="InToPWhiteCrimeIndLaw" />
+          <ScalarProperty Name="InToPTrademarkLaw" ColumnName="InToPTrademarkLaw" />
+          <ScalarProperty Name="InToPPatentLaw" ColumnName="InToPPatentLaw" />
+          <ScalarProperty Name="InToPCompanyLaw" ColumnName="InToPCompanyLaw" />
+          <ScalarProperty Name="InToPContractLaw" ColumnName="InToPContractLaw" />
+          <ScalarProperty Name="InToPWhiteCollarCrime" ColumnName="InToPWhiteCollarCrime" />
+          <ScalarProperty Name="InToPCorRes" ColumnName="InToPCorRes" />
+          <ScalarProperty Name="InToPNotInt" ColumnName="InToPNotInt" />
+          <ScalarProperty Name="PollIntenttoByingCapacityDay4" ColumnName="PollIntenttoByingCapacityDay4" />
+          <ScalarProperty Name="PollIntenttoByingCapacityDay3" ColumnName="PollIntenttoByingCapacityDay3" />
+          <ScalarProperty Name="PollIntenttoByingCapacityDay2" ColumnName="PollIntenttoByingCapacityDay2" />
+          <ScalarProperty Name="PollIntenttoByingCapacityDay1" ColumnName="PollIntenttoByingCapacityDay1" />
+          <ScalarProperty Name="PollIntenttoPurchaseDay1" ColumnName="PollIntenttoPurchaseDay1" />
+          <ScalarProperty Name="PollIntenttoEngageDay1" ColumnName="PollIntenttoEngageDay1" />
+          <ScalarProperty Name="TempMobno" ColumnName="TempMobno" />
+          <ScalarProperty Name="IsFillFeedback" ColumnName="IsFillFeedback" />
+          <ScalarProperty Name="EnrollMentorship" ColumnName="EnrollMentorship" />
+          <ScalarProperty Name="FinalFBBC" ColumnName="FinalFBBC" />
+          <ScalarProperty Name="FinalPollByingCapacity" ColumnName="FinalPollByingCapacity" />
+          <ScalarProperty Name="istempStatus" ColumnName="istempStatus" />
+          <ScalarProperty Name="isUpdate" ColumnName="isUpdate" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="IsTestUser" ColumnName="IsTestUser" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="Device" ColumnName="Device" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="EventTitle" ColumnName="EventTitle" />
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="PursuingYear" ColumnName="PursuingYear" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Stream" ColumnName="Stream" />
+          <ScalarProperty Name="College" ColumnName="College" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="BuyingCapacitylByPhone" ColumnName="BuyingCapacitylByPhone" />
+          <ScalarProperty Name="PollIntenttoPurchaseDay4" ColumnName="PollIntenttoPurchaseDay4" />
+          <ScalarProperty Name="PollIntenttoEngageDay4" ColumnName="PollIntenttoEngageDay4" />
+          <ScalarProperty Name="PollIntenttoPurchaseDay3" ColumnName="PollIntenttoPurchaseDay3" />
+          <ScalarProperty Name="PollIntenttoEngageDay3" ColumnName="PollIntenttoEngageDay3" />
+          <ScalarProperty Name="PollIntenttoPurchaseDay2" ColumnName="PollIntenttoPurchaseDay2" />
+          <ScalarProperty Name="PollIntenttoEngageDay2" ColumnName="PollIntenttoEngageDay2" />
+          <ScalarProperty Name="FinalPollIntenttoPurchase" ColumnName="FinalPollIntenttoPurchase" />
+          <ScalarProperty Name="FinalPollIntenttoEngage" ColumnName="FinalPollIntenttoEngage" />
+          <ScalarProperty Name="FinalStatus" ColumnName="FinalStatus" />
+          <ScalarProperty Name="QuizStatus" ColumnName="QuizStatus" />
+          <ScalarProperty Name="Day4FBBC" ColumnName="Day4FBBC" />
+          <ScalarProperty Name="Day4FBITE" ColumnName="Day4FBITE" />
+          <ScalarProperty Name="Day4FBITP" ColumnName="Day4FBITP" />
+          <ScalarProperty Name="Day3FBBC" ColumnName="Day3FBBC" />
+          <ScalarProperty Name="Day3FBITE" ColumnName="Day3FBITE" />
+          <ScalarProperty Name="Day3FBITP" ColumnName="Day3FBITP" />
+          <ScalarProperty Name="Day2FBBC" ColumnName="Day2FBBC" />
+          <ScalarProperty Name="Day2FBITE" ColumnName="Day2FBITE" />
+          <ScalarProperty Name="Day2FBITP" ColumnName="Day2FBITP" />
+          <ScalarProperty Name="Day1FBBC" ColumnName="Day1FBBC" />
+          <ScalarProperty Name="Day1FBITE" ColumnName="Day1FBITE" />
+          <ScalarProperty Name="Day1FBITP" ColumnName="Day1FBITP" />
+          <ScalarProperty Name="FinalFBITE" ColumnName="FinalFBITE" />
+          <ScalarProperty Name="FinalFBITP" ColumnName="FinalFBITP" />
+          <ScalarProperty Name="IsJioAttendiee4" ColumnName="IsJioAttendiee4" />
+          <ScalarProperty Name="IsJioAttendiee3" ColumnName="IsJioAttendiee3" />
+          <ScalarProperty Name="IsJioAttendiee2" ColumnName="IsJioAttendiee2" />
+          <ScalarProperty Name="IsJioAttendiee1" ColumnName="IsJioAttendiee1" />
+          <ScalarProperty Name="IsRegisteredUser" ColumnName="IsRegisteredUser" />
+          <ScalarProperty Name="IsEventUser" ColumnName="IsEventUser" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MailModoCampaignMasters">
+      <EntityTypeMapping TypeName="ReportDataModel.MailModoCampaignMaster">
+        <MappingFragment StoreEntitySet="MailModoCampaignMaster">
+          <ScalarProperty Name="IsFiled" ColumnName="IsFiled" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MailmodoCampaignEmails">
+      <EntityTypeMapping TypeName="ReportDataModel.MailmodoCampaignEmail">
+        <MappingFragment StoreEntitySet="MailmodoCampaignEmail">
+          <ScalarProperty Name="Userid" ColumnName="Userid" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+          <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="Link" ColumnName="Link" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+          <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MailmodoNotProcesseds">
+      <EntityTypeMapping TypeName="ReportDataModel.MailmodoNotProcessed">
+        <MappingFragment StoreEntitySet="MailmodoNotProcessed">
+          <ScalarProperty Name="Tobedelet" ColumnName="Tobedelet" />
+          <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+          <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="Link" ColumnName="Link" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+          <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MailmodoTransactionals">
+      <EntityTypeMapping TypeName="ReportDataModel.MailmodoTransactional">
+        <MappingFragment StoreEntitySet="MailmodoTransactional">
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+          <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="Link" ColumnName="Link" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+          <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MailModoQueues">
+      <EntityTypeMapping TypeName="ReportDataModel.MailModoQueue">
+        <MappingFragment StoreEntitySet="MailModoQueue">
+          <ScalarProperty Name="IsExitinMaster" ColumnName="IsExitinMaster" />
+          <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+          <ScalarProperty Name="IsExitCampaignEmail" ColumnName="IsExitCampaignEmail" />
+          <ScalarProperty Name="Tobedelet" ColumnName="Tobedelet" />
+          <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="Link" ColumnName="Link" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+          <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Feedbacks">
+      <EntityTypeMapping TypeName="ReportDataModel.Feedback">
+        <MappingFragment StoreEntitySet="Feedback">
+          <ScalarProperty Name="IntGeoIndandLaw" ColumnName="IntGeoIndandLaw" />
+          <ScalarProperty Name="IntCopyrightLaw" ColumnName="IntCopyrightLaw" />
+          <ScalarProperty Name="InTIntTaxationLaw" ColumnName="InTIntTaxationLaw" />
+          <ScalarProperty Name="InToPCompetitionLaw" ColumnName="InToPCompetitionLaw" />
+          <ScalarProperty Name="InToPWhiteCrimeIndLaw" ColumnName="InToPWhiteCrimeIndLaw" />
+          <ScalarProperty Name="InToPTrademarkLaw" ColumnName="InToPTrademarkLaw" />
+          <ScalarProperty Name="InToPPatentLaw" ColumnName="InToPPatentLaw" />
+          <ScalarProperty Name="InToPCompanyLaw" ColumnName="InToPCompanyLaw" />
+          <ScalarProperty Name="InToPContractLaw" ColumnName="InToPContractLaw" />
+          <ScalarProperty Name="InToPWhiteCollarCrime" ColumnName="InToPWhiteCollarCrime" />
+          <ScalarProperty Name="InToPCorRes" ColumnName="InToPCorRes" />
+          <ScalarProperty Name="InToPNotInt" ColumnName="InToPNotInt" />
+          <ScalarProperty Name="EnrollMentorship" ColumnName="EnrollMentorship" />
+          <ScalarProperty Name="Prospectivecareerpath" ColumnName="Prospectivecareerpath" />
+          <ScalarProperty Name="ForeignLLMGuidance" ColumnName="ForeignLLMGuidance" />
+          <ScalarProperty Name="Availscholarship" ColumnName="Availscholarship" />
+          <ScalarProperty Name="FinanciallyWeaker" ColumnName="FinanciallyWeaker" />
+          <ScalarProperty Name="IntershipAssistence" ColumnName="IntershipAssistence" />
+          <ScalarProperty Name="ActivityCertificate" ColumnName="ActivityCertificate" />
+          <ScalarProperty Name="ActivityCareer" ColumnName="ActivityCareer" />
+          <ScalarProperty Name="ActivityResource" ColumnName="ActivityResource" />
+          <ScalarProperty Name="ActivityPrice" ColumnName="ActivityPrice" />
+          <ScalarProperty Name="PursuingYear" ColumnName="PursuingYear" />
+          <ScalarProperty Name="Stream" ColumnName="Stream" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="FinalStatus" ColumnName="FinalStatus" />
+          <ScalarProperty Name="FBBC" ColumnName="FBBC" />
+          <ScalarProperty Name="FBITE" ColumnName="FBITE" />
+          <ScalarProperty Name="FBITP" ColumnName="FBITP" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="LedXNewsletter" ColumnName="LedXNewsletter" />
+          <ScalarProperty Name="Experience" ColumnName="Experience" />
+          <ScalarProperty Name="InterestedConsultation" ColumnName="InterestedConsultation" />
+          <ScalarProperty Name="InterestedAssistance" ColumnName="InterestedAssistance" />
+          <ScalarProperty Name="InterestedMentorship" ColumnName="InterestedMentorship" />
+          <ScalarProperty Name="InterestedCertified" ColumnName="InterestedCertified" />
+          <ScalarProperty Name="InterestedDemo" ColumnName="InterestedDemo" />
+          <ScalarProperty Name="HearAboutUs" ColumnName="HearAboutUs" />
+          <ScalarProperty Name="Recommend" ColumnName="Recommend" />
+          <ScalarProperty Name="Informative" ColumnName="Informative" />
+          <ScalarProperty Name="Activity" ColumnName="Activity" />
+          <ScalarProperty Name="TopicDefinitelyNot" ColumnName="TopicDefinitelyNot" />
+          <ScalarProperty Name="TopicProbablyNot" ColumnName="TopicProbablyNot" />
+          <ScalarProperty Name="TopicMay" ColumnName="TopicMay" />
+          <ScalarProperty Name="TopicProbably" ColumnName="TopicProbably" />
+          <ScalarProperty Name="TopicDefinitely" ColumnName="TopicDefinitely" />
+          <ScalarProperty Name="LogisticsService" ColumnName="LogisticsService" />
+          <ScalarProperty Name="LogisticsLearning" ColumnName="LogisticsLearning" />
+          <ScalarProperty Name="LogisticsCoordination" ColumnName="LogisticsCoordination" />
+          <ScalarProperty Name="LogisticsPlateform" ColumnName="LogisticsPlateform" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="College" ColumnName="College" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="LoginEmail" ColumnName="LoginEmail" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="EventName" ColumnName="EventName" />
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AMPQueues">
+      <EntityTypeMapping TypeName="ReportDataModel.AMPQueue">
+        <MappingFragment StoreEntitySet="AMPQueue">
+          <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="Field5" ColumnName="Field5" />
+          <ScalarProperty Name="Field4" ColumnName="Field4" />
+          <ScalarProperty Name="Field3" ColumnName="Field3" />
+          <ScalarProperty Name="Field2" ColumnName="Field2" />
+          <ScalarProperty Name="Field1" ColumnName="Field1" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="LeadId" ColumnName="LeadId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegisteredUsers">
+      <EntityTypeMapping TypeName="ReportDataModel.RegisteredUser">
+        <MappingFragment StoreEntitySet="RegisteredUsers">
+          <ScalarProperty Name="Old_UserId" ColumnName="Old_UserId" />
+          <ScalarProperty Name="OldLastActiveDate" ColumnName="OldLastActiveDate" />
+          <ScalarProperty Name="UserSource" ColumnName="UserSource" />
+          <ScalarProperty Name="IsDuplicateMobileNo" ColumnName="IsDuplicateMobileNo" />
+          <ScalarProperty Name="MobileNoForMatching" ColumnName="MobileNoForMatching" />
+          <ScalarProperty Name="BackUpMobileNo" ColumnName="BackUpMobileNo" />
+          <ScalarProperty Name="MailModoStatus" ColumnName="MailModoStatus" />
+          <ScalarProperty Name="MailModoCampaignId" ColumnName="MailModoCampaignId" />
+          <ScalarProperty Name="MailModoCampaignName" ColumnName="MailModoCampaignName" />
+          <ScalarProperty Name="IsFacebookAdupdate" ColumnName="IsFacebookAdupdate" />
+          <ScalarProperty Name="IsCoupenUpdate" ColumnName="IsCoupenUpdate" />
+          <ScalarProperty Name="ledxUtmUpdate" ColumnName="ledxUtmUpdate" />
+          <ScalarProperty Name="IsPhoneupdate" ColumnName="IsPhoneupdate" />
+          <ScalarProperty Name="Temp_status" ColumnName="Temp_status" />
+          <ScalarProperty Name="BitrixContactStatus" ColumnName="BitrixContactStatus" />
+          <ScalarProperty Name="BitrixContactId" ColumnName="BitrixContactId" />
+          <ScalarProperty Name="UtmOwner" ColumnName="UtmOwner" />
+          <ScalarProperty Name="BitrixLeadId" ColumnName="BitrixLeadId" />
+          <ScalarProperty Name="BitrixLeadUpdate" ColumnName="BitrixLeadUpdate" />
+          <ScalarProperty Name="BitrixLeadAdd" ColumnName="BitrixLeadAdd" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Domicile" ColumnName="Domicile" />
+          <ScalarProperty Name="AIRRange" ColumnName="AIRRange" />
+          <ScalarProperty Name="ScoreRange" ColumnName="ScoreRange" />
+          <ScalarProperty Name="AllIndiaRank" ColumnName="AllIndiaRank" />
+          <ScalarProperty Name="YearOfAttempt" ColumnName="YearOfAttempt" />
+          <ScalarProperty Name="SourceInfo" ColumnName="SourceInfo" />
+          <ScalarProperty Name="Source" ColumnName="Source" />
+          <ScalarProperty Name="ExternalSource" ColumnName="ExternalSource" />
+          <ScalarProperty Name="InternalSource" ColumnName="InternalSource" />
+          <ScalarProperty Name="AreadOfInterest" ColumnName="AreadOfInterest" />
+          <ScalarProperty Name="Stream" ColumnName="Stream" />
+          <ScalarProperty Name="College" ColumnName="College" />
+          <ScalarProperty Name="Organization" ColumnName="Organization" />
+          <ScalarProperty Name="PursuingYear" ColumnName="PursuingYear" />
+          <ScalarProperty Name="Program" ColumnName="Program" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="UserType" ColumnName="UserType" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="BitrixFields" ColumnName="BitrixFields" />
+          <ScalarProperty Name="BitrixUpdate" ColumnName="BitrixUpdate" />
+          <ScalarProperty Name="BitrixAdd" ColumnName="BitrixAdd" />
+          <ScalarProperty Name="Status_Check" ColumnName="Status_Check" />
+          <ScalarProperty Name="BitrixId" ColumnName="BitrixId" />
+          <ScalarProperty Name="CertificateSent" ColumnName="CertificateSent" />
+          <ScalarProperty Name="IsPaid" ColumnName="IsPaid" />
+          <ScalarProperty Name="IsTestUser" ColumnName="IsTestUser" />
+          <ScalarProperty Name="UTMDepartment" ColumnName="UTMDepartment" />
+          <ScalarProperty Name="UTmCategory" ColumnName="UTmCategory" />
+          <ScalarProperty Name="UtmSource" ColumnName="UtmSource" />
+          <ScalarProperty Name="UtmCampaign" ColumnName="UtmCampaign" />
+          <ScalarProperty Name="UtmMedium" ColumnName="UtmMedium" />
+          <ScalarProperty Name="UtmId" ColumnName="UtmId" />
+          <ScalarProperty Name="LastActiveDate" ColumnName="LastActiveDate" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="PostCode" ColumnName="PostCode" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="UserLogin" ColumnName="UserLogin" />
+          <ScalarProperty Name="RegistrationDate" ColumnName="RegistrationDate" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetMailModoCampaignMasterList" FunctionName="ReportDataModel.Store.sp_GetMailModoCampaignMasterList">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetMailModoCampaignMasterList_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetRegisteredUsersList" FunctionName="ReportDataModel.Store.sp_GetRegisteredUsersList">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetRegisteredUsersList_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetMailmodoTransactionalList" FunctionName="ReportDataModel.Store.sp_GetMailmodoTransactionalList">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetMailmodoTransactionalList_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+          <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+          <ScalarProperty Name="Link" ColumnName="Link" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="UserCarts">
+      <EntityTypeMapping TypeName="ReportDataModel.UserCart">
+        <MappingFragment StoreEntitySet="UserCart">
+          <ScalarProperty Name="Old_CartId" ColumnName="Old_CartId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="ProductPrice" ColumnName="ProductPrice" />
+          <ScalarProperty Name="ProductQty" ColumnName="ProductQty" />
+          <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="ItemType" ColumnName="ItemType" />
+          <ScalarProperty Name="CartKey" ColumnName="CartKey" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CartId" ColumnName="CartId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="rep_count">
+      <EntityTypeMapping TypeName="ReportDataModel.rep_count">
+        <MappingFragment StoreEntitySet="rep_count">
+          <ScalarProperty Name="today" ColumnName="today" />
+          <ScalarProperty Name="yesterday" ColumnName="yesterday" />
+          <ScalarProperty Name="WTD" ColumnName="WTD" />
+          <ScalarProperty Name="MTD" ColumnName="MTD" />
+          <ScalarProperty Name="QTD" ColumnName="QTD" />
+          <ScalarProperty Name="YTD" ColumnName="YTD" />
+          <ScalarProperty Name="LTD" ColumnName="LTD" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="SummaryReportCnt" FunctionName="ReportDataModel.Store.SummaryReportCnt" />
+    <FunctionImportMapping FunctionImportName="sp_GetRegUsersDetailReport" FunctionName="ReportDataModel.Store.sp_GetRegUsersDetailReport">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetRegUsersDetailReport_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Regdate" ColumnName="Regdate" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="userid" ColumnName="userid" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="registrationdate" ColumnName="registrationdate" />
+          <ScalarProperty Name="useremail" ColumnName="useremail" />
+          <ScalarProperty Name="MobileNoForMatching" ColumnName="MobileNoForMatching" />
+          <ScalarProperty Name="Totaloutbounduser" ColumnName="Totaloutbounduser" />
+          <ScalarProperty Name="Totalinbounduser" ColumnName="Totalinbounduser" />
+          <ScalarProperty Name="DuplicateMobileNo" ColumnName="DuplicateMobileNo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="LastSevenDaysRecords">
+      <EntityTypeMapping TypeName="ReportDataModel.LastSevenDaysRecord">
+        <MappingFragment StoreEntitySet="LastSevenDaysRecord">
+          <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+          <ScalarProperty Name="DayNo" ColumnName="DayNo" />
+          <ScalarProperty Name="RecordCount" ColumnName="RecordCount" />
+          <ScalarProperty Name="DataDate" ColumnName="DataDate" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_LastSevenDaysRecord" FunctionName="ReportDataModel.Store.sp_LastSevenDaysRecord" />
+    <FunctionImportMapping FunctionImportName="sp_GetTataOutboundTranslListByUserid" FunctionName="ReportDataModel.Store.sp_GetTataOutboundTranslListByUserid">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ReportDataModel.sp_GetTataOutboundTranslListByUserid_Result">
+          <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+          <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CallDateTime" ColumnName="CallDateTime" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="CallDuration" ColumnName="CallDuration" />
+          <ScalarProperty Name="InboundDuration" ColumnName="InboundDuration" />
+          <ScalarProperty Name="OutboundDuration" ColumnName="OutboundDuration" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="GamingAndGamblingBundleTGs">
+      <EntityTypeMapping TypeName="ReportDataModel.GamingAndGamblingBundleTG">
+        <MappingFragment StoreEntitySet="GamingAndGamblingBundleTG">
+          <ScalarProperty Name="isupdate" ColumnName="isupdate" />
+          <ScalarProperty Name="BitrixServerLeadid" ColumnName="BitrixServerLeadid" />
+          <ScalarProperty Name="PursuingYear" ColumnName="PursuingYear" />
+          <ScalarProperty Name="college" ColumnName="college" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="StatusCurrent" ColumnName="StatusCurrent" />
+          <ScalarProperty Name="BitrixLeadid" ColumnName="BitrixLeadid" />
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="LeadDataID" ColumnName="LeadDataID" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FB_Master_Data">
+      <EntityTypeMapping TypeName="ReportDataModel.FB_Master_Data">
+        <MappingFragment StoreEntitySet="FB_Master_Data">
+          <ScalarProperty Name="StatusCurrent" ColumnName="StatusCurrent" />
+          <ScalarProperty Name="LeadDataid" ColumnName="LeadDataid" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="BitrixLeadid" ColumnName="BitrixLeadid" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="ContactNo" ColumnName="ContactNo" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UTMMasters">
+      <EntityTypeMapping TypeName="ReportDataModel.UTMMaster">
+        <MappingFragment StoreEntitySet="UTMMaster">
+          <ScalarProperty Name="TempUTMDate" ColumnName="TempUTMDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="WebPage" ColumnName="WebPage" />
+          <ScalarProperty Name="UTMDepartment" ColumnName="UTMDepartment" />
+          <ScalarProperty Name="UTMLink" ColumnName="UTMLink" />
+          <ScalarProperty Name="UTMDate" ColumnName="UTMDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="UTMMedium" ColumnName="UTMMedium" />
+          <ScalarProperty Name="UTMSource" ColumnName="UTMSource" />
+          <ScalarProperty Name="UTMCategory" ColumnName="UTMCategory" />
+          <ScalarProperty Name="Campaign" ColumnName="Campaign" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="BitlyRandomNo" ColumnName="BitlyRandomNo" />
+          <ScalarProperty Name="UTMId" ColumnName="UTMId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

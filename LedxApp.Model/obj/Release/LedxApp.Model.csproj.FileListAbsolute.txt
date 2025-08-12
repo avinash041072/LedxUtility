@@ -1,0 +1,5 @@
+D:\Project\LedxUtility\LedxApp.Model\bin\Release\LedxApp.Model.dll
+D:\Project\LedxUtility\LedxApp.Model\bin\Release\LedxApp.Model.pdb
+D:\Project\LedxUtility\LedxApp.Model\obj\Release\LedxApp.Model.csproj.CoreCompileInputs.cache
+D:\Project\LedxUtility\LedxApp.Model\obj\Release\LedxApp.Model.dll
+D:\Project\LedxUtility\LedxApp.Model\obj\Release\LedxApp.Model.pdb

@@ -1,0 +1,95 @@
+﻿@model LedxApp.Model.MailModoCampaignEmailModel
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- jquery  -->
+<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.10.0.min.js" type="text/javascript"></script>
+<script src="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.9.2/jquery-ui.min.js" type="text/javascript"></script>
+<link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.9.2/themes/blitzer/jquery-ui.css" rel="Stylesheet" type="text/css" />
+
+<script type="text/javascript">
+    //<script>
+
+
+    $(function () {
+
+        // UTMCategory Autofill
+
+        $("#Category").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '/MailModo/MailModoAutoCompleteCategory/',
+                    data: "{ 'prefix': '" + request.term + "'}",
+                    dataType: "json",
+                    type: "Post",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        //alert(data);
+                        response($.map(data, function (item) {
+                            return item;
+                        }))
+                    },
+                    error: function (response) {
+                        alert(response.responseText);
+                    },
+                    failure: function (response) {
+                        alert(response.responseText);
+                    }
+                });
+            },
+            select: function (e, i) {
+                $("#hfID").val(i.item.val);
+            },
+            minLength: 0
+        }).focus(function () {
+            $(this).autocomplete("search");
+        });
+
+        // document close
+    });
+
+    
+
+</script>
+<h3> @TempData["data"]</h3>
+
+@using (Html.BeginForm("CampaignEmail", "MailModo", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmCampaignEmailController" }))
+{
+    <div class="container">
+        <div class="loginform">
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Campaign Id</label>
+                    @Html.TextBoxFor(x => x.CampaignId, new { required = "required", maxlength = 100, @class = "form-control" })
+                </div>
+                <div class="col-md-4">
+                    <label>Campaign Name</label>
+                    @Html.TextBoxFor(x => x.CampaignName, new { required = "required", maxlength = 100, @class = "form-control" })
+                </div>
+                <div class="col-md-3">
+                    <label>UTM Category *</label>
+                    <div>
+
+                        @Html.TextBoxFor(x => x.Category, new { required = "required", maxlength = 100, @class = "form-control" })
+                        @Html.ValidationMessageFor(x => x.Category)
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    @*CampaignId*@
+                    <label class="m-t0">&nbsp;</label>
+                    <input type="file" name="postedFeedbackFile" style="font-size:20px" />
+                </div>
+
+                <div class="col-md-6" style="margin-top:20px;">
+                    <label>&nbsp;</label>
+                    <input id="btnSave" type="submit" name="save" value="Sumbit" class="btn btn-success btn-lg" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+
+
+

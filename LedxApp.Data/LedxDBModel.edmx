@@ -1,0 +1,2727 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ReportDataModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AMPQueue">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LeadId" Type="int" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="FirstName" Type="varchar" MaxLength="50" />
+          <Property Name="LastName" Type="varchar" MaxLength="50" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="20" />
+          <Property Name="Field1" Type="varchar" MaxLength="50" />
+          <Property Name="Field2" Type="varchar" MaxLength="50" />
+          <Property Name="Field3" Type="varchar" MaxLength="50" />
+          <Property Name="Field4" Type="varchar" MaxLength="50" />
+          <Property Name="Field5" Type="varchar" MaxLength="50" />
+          <Property Name="CampaignId" Type="varchar" MaxLength="100" />
+          <Property Name="CampaignName" Type="varchar" MaxLength="150" />
+          <Property Name="IsProcessed" Type="bit" />
+        </EntityType>
+        <EntityType Name="ErrorLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ApiMethodName" Type="varchar" MaxLength="100" />
+          <Property Name="ExceptionLogDetail" Type="varchar(max)" />
+          <Property Name="JsonRequest" Type="varchar(max)" />
+          <Property Name="CreatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="EventMaster">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventId" Type="int" />
+          <Property Name="EventTitle" Type="varchar" MaxLength="250" />
+          <Property Name="EventStatus" Type="varchar" MaxLength="10" />
+          <Property Name="EventType" Type="varchar" MaxLength="50" />
+          <Property Name="ProductType" Type="varchar" MaxLength="50" />
+          <Property Name="PageURL" Type="varchar" MaxLength="500" />
+          <Property Name="OldPageURL" Type="varchar" MaxLength="500" />
+          <Property Name="StartDate" Type="date" />
+          <Property Name="Enddate" Type="date" />
+          <Property Name="PageVisit" Type="int" />
+          <Property Name="PageVisitRegisteredUsers" Type="int" />
+          <Property Name="RegisteredUserForEvent" Type="int" />
+          <Property Name="PaidUsers" Type="int" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="Amount" Type="varchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="EventQuiz">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventId" Type="int" />
+          <Property Name="EventName" Type="varchar" MaxLength="250" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="LoginEmail" Type="varchar" MaxLength="100" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="FullName" Type="varchar" MaxLength="100" />
+          <Property Name="Phone" Type="varchar" MaxLength="50" />
+          <Property Name="CurrentStatus" Type="varchar" MaxLength="50" />
+          <Property Name="College" Type="varchar" MaxLength="100" />
+          <Property Name="QuizType" Type="varchar" MaxLength="250" />
+          <Property Name="SelectQuizType" Type="varchar" MaxLength="10" />
+          <Property Name="Question1" Type="varchar" MaxLength="250" />
+          <Property Name="Question2" Type="varchar" MaxLength="250" />
+          <Property Name="Question3" Type="varchar" MaxLength="250" />
+          <Property Name="Question4" Type="varchar" MaxLength="250" />
+          <Property Name="Question5" Type="varchar" MaxLength="250" />
+          <Property Name="UserRating" Type="float" />
+          <Property Name="Notes" Type="varchar" MaxLength="250" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="EventUser">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventTrakerId" Type="int" />
+          <Property Name="ProductType" Type="varchar" MaxLength="20" />
+          <Property Name="EventId" Type="int" />
+          <Property Name="UTMId" Type="varchar" MaxLength="100" />
+          <Property Name="EventTitle" Type="varchar" MaxLength="200" />
+          <Property Name="EventURL" Type="varchar" MaxLength="250" />
+          <Property Name="EventType" Type="varchar" MaxLength="50" />
+          <Property Name="UserType" Type="varchar" MaxLength="50" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="Status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="BitrixId" Type="int" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="Old_EventTrakerId" Type="int" />
+        </EntityType>
+        <EntityType Name="FB_Master_Data">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CampaignName" Type="varchar" MaxLength="255" />
+          <Property Name="Name" Type="varchar" MaxLength="255" />
+          <Property Name="Email" Type="varchar" MaxLength="255" />
+          <Property Name="ContactNo" Type="varchar" MaxLength="20" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="20" />
+          <Property Name="BitrixLeadid" Type="int" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="LeadDataid" Type="int" />
+          <Property Name="StatusCurrent" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Feedback">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventId" Type="int" />
+          <Property Name="EventName" Type="varchar" MaxLength="250" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="FullName" Type="varchar" MaxLength="100" />
+          <Property Name="LoginEmail" Type="varchar" MaxLength="100" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="College" Type="varchar" MaxLength="200" />
+          <Property Name="City" Type="varchar" MaxLength="100" />
+          <Property Name="Phone" Type="varchar" MaxLength="50" />
+          <Property Name="LogisticsPlateform" Type="varchar" MaxLength="50" />
+          <Property Name="LogisticsCoordination" Type="varchar" MaxLength="50" />
+          <Property Name="LogisticsLearning" Type="varchar" MaxLength="50" />
+          <Property Name="LogisticsService" Type="varchar" MaxLength="50" />
+          <Property Name="TopicDefinitely" Type="varchar" MaxLength="50" />
+          <Property Name="TopicProbably" Type="varchar" MaxLength="50" />
+          <Property Name="TopicMay" Type="varchar" MaxLength="50" />
+          <Property Name="TopicProbablyNot" Type="varchar" MaxLength="50" />
+          <Property Name="TopicDefinitelyNot" Type="varchar" MaxLength="50" />
+          <Property Name="Activity" Type="varchar" MaxLength="100" />
+          <Property Name="Informative" Type="varchar" MaxLength="5" />
+          <Property Name="Recommend" Type="varchar" MaxLength="5" />
+          <Property Name="HearAboutUs" Type="varchar" MaxLength="20" />
+          <Property Name="InterestedDemo" Type="varchar" MaxLength="100" />
+          <Property Name="InterestedCertified" Type="varchar" MaxLength="100" />
+          <Property Name="InterestedMentorship" Type="varchar" MaxLength="100" />
+          <Property Name="InterestedAssistance" Type="varchar" MaxLength="100" />
+          <Property Name="InterestedConsultation" Type="varchar" MaxLength="100" />
+          <Property Name="Experience" Type="varchar" MaxLength="2500" />
+          <Property Name="LedXNewsletter" Type="varchar" MaxLength="20" />
+          <Property Name="Notes" Type="varchar" MaxLength="250" />
+          <Property Name="FBITP" Type="float" />
+          <Property Name="FBITE" Type="float" />
+          <Property Name="FBBC" Type="float" />
+          <Property Name="FinalStatus" Type="float" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="Stream" Type="varchar" MaxLength="200" />
+          <Property Name="PursuingYear" Type="varchar" MaxLength="20" />
+          <Property Name="ActivityPrice" Type="varchar" MaxLength="20" />
+          <Property Name="ActivityResource" Type="varchar" MaxLength="50" />
+          <Property Name="ActivityCareer" Type="varchar" MaxLength="50" />
+          <Property Name="ActivityCertificate" Type="varchar" MaxLength="50" />
+          <Property Name="IntershipAssistence" Type="varchar" MaxLength="250" />
+          <Property Name="FinanciallyWeaker" Type="bit" />
+          <Property Name="Availscholarship" Type="bit" />
+          <Property Name="ForeignLLMGuidance" Type="bit" />
+          <Property Name="Prospectivecareerpath" Type="varchar" MaxLength="500" />
+          <Property Name="EnrollMentorship" Type="bit" />
+          <Property Name="InToPNotInt" Type="varchar" MaxLength="50" />
+          <Property Name="InToPCorRes" Type="varchar" MaxLength="50" />
+          <Property Name="InToPWhiteCollarCrime" Type="varchar" MaxLength="50" />
+          <Property Name="InToPContractLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPCompanyLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPPatentLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPTrademarkLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPWhiteCrimeIndLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPCompetitionLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InTIntTaxationLaw" Type="varchar" MaxLength="50" />
+          <Property Name="IntCopyrightLaw" Type="varchar" MaxLength="50" />
+          <Property Name="IntGeoIndandLaw" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="FeedbackSummary">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IsEventUser" Type="bit" />
+          <Property Name="IsRegisteredUser" Type="bit" />
+          <Property Name="IsJioAttendiee1" Type="int" />
+          <Property Name="IsJioAttendiee2" Type="int" />
+          <Property Name="IsJioAttendiee3" Type="int" />
+          <Property Name="IsJioAttendiee4" Type="int" />
+          <Property Name="IsJioAttendiee5" Type="int" />
+          <Property Name="FinalFBITP" Type="float" />
+          <Property Name="FinalFBITE" Type="float" />
+          <Property Name="FinalFBBC" Type="float" />
+          <Property Name="Day1FBITP" Type="float" />
+          <Property Name="Day1FBITE" Type="float" />
+          <Property Name="Day1FBBC" Type="float" />
+          <Property Name="Day2FBITP" Type="float" />
+          <Property Name="Day2FBITE" Type="float" />
+          <Property Name="Day2FBBC" Type="float" />
+          <Property Name="Day3FBITP" Type="float" />
+          <Property Name="Day3FBITE" Type="float" />
+          <Property Name="Day3FBBC" Type="float" />
+          <Property Name="Day4FBITP" Type="float" />
+          <Property Name="Day4FBITE" Type="float" />
+          <Property Name="Day4FBBC" Type="float" />
+          <Property Name="Day5FBITP" Type="float" />
+          <Property Name="Day5FBITE" Type="float" />
+          <Property Name="Day5FBBC" Type="float" />
+          <Property Name="QuizStatus" Type="float" />
+          <Property Name="FinalStatus" Type="float" />
+          <Property Name="FinalPollIntenttoEngage" Type="float" />
+          <Property Name="FinalPollIntenttoPurchase" Type="float" />
+          <Property Name="FinalPollByingCapacity" Type="float" />
+          <Property Name="PollIntenttoEngageDay1" Type="float" />
+          <Property Name="PollIntenttoPurchaseDay1" Type="float" />
+          <Property Name="PollIntenttoByingCapacityDay1" Type="float" />
+          <Property Name="PollIntenttoEngageDay2" Type="float" />
+          <Property Name="PollIntenttoPurchaseDay2" Type="float" />
+          <Property Name="PollIntenttoByingCapacityDay2" Type="float" />
+          <Property Name="PollIntenttoEngageDay3" Type="float" />
+          <Property Name="PollIntenttoPurchaseDay3" Type="float" />
+          <Property Name="PollIntenttoByingCapacityDay3" Type="float" />
+          <Property Name="PollIntenttoEngageDay4" Type="float" />
+          <Property Name="PollIntenttoPurchaseDay4" Type="float" />
+          <Property Name="PollIntenttoByingCapacityDay4" Type="float" />
+          <Property Name="BuyingCapacitylByPhone" Type="float" />
+          <Property Name="DisplayName" Type="varchar" MaxLength="50" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="College" Type="varchar" MaxLength="200" />
+          <Property Name="Stream" Type="varchar" MaxLength="200" />
+          <Property Name="City" Type="varchar" MaxLength="50" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="50" />
+          <Property Name="PursuingYear" Type="varchar" MaxLength="100" />
+          <Property Name="EventId" Type="int" />
+          <Property Name="EventTitle" Type="varchar" MaxLength="100" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="Device" Type="varchar" MaxLength="250" />
+          <Property Name="DeviceId" Type="varchar" MaxLength="250" />
+          <Property Name="IsTestUser" Type="bit" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="Notes" Type="varchar" MaxLength="100" />
+          <Property Name="isUpdate" Type="bit" />
+          <Property Name="istempStatus" Type="bit" />
+          <Property Name="EnrollMentorship" Type="bit" />
+          <Property Name="IsFillFeedback" Type="bit" />
+          <Property Name="TempMobno" Type="varchar" MaxLength="20" />
+          <Property Name="InToPNotInt" Type="varchar" MaxLength="50" />
+          <Property Name="InToPCorRes" Type="varchar" MaxLength="50" />
+          <Property Name="InToPWhiteCollarCrime" Type="varchar" MaxLength="50" />
+          <Property Name="InToPContractLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPCompanyLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPPatentLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPTrademarkLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPWhiteCrimeIndLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InToPCompetitionLaw" Type="varchar" MaxLength="50" />
+          <Property Name="InTIntTaxationLaw" Type="varchar" MaxLength="50" />
+          <Property Name="IntCopyrightLaw" Type="varchar" MaxLength="50" />
+          <Property Name="IntGeoIndandLaw" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="GamingAndGamblingBundleTG">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="150" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="25" />
+          <Property Name="LeadDataID" Type="int" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="BitrixLeadid" Type="int" />
+          <Property Name="StatusCurrent" Type="varchar" MaxLength="250" />
+          <Property Name="Gender" Type="varchar" MaxLength="15" />
+          <Property Name="City" Type="varchar" MaxLength="50" />
+          <Property Name="DOB" Type="date" />
+          <Property Name="college" Type="varchar" MaxLength="200" />
+          <Property Name="PursuingYear" Type="varchar" MaxLength="20" />
+          <Property Name="BitrixServerLeadid" Type="int" />
+          <Property Name="isupdate" Type="bit" />
+        </EntityType>
+        <EntityType Name="LastSevenDaysRecord">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Type" Type="varchar" MaxLength="50" />
+          <Property Name="DataDate" Type="date" />
+          <Property Name="RecordCount" Type="int" />
+          <Property Name="DayNo" Type="varchar" MaxLength="10" />
+          <Property Name="TypeId" Type="int" />
+        </EntityType>
+        <EntityType Name="MailmodoCampaignEmail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CampaignName" Type="varchar" MaxLength="150" />
+          <Property Name="LeadEmail" Type="varchar" MaxLength="100" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="EmailIdentifier" Type="varchar" MaxLength="100" />
+          <Property Name="EmailType" Type="varchar" MaxLength="50" />
+          <Property Name="CampaignId" Type="varchar" MaxLength="100" />
+          <Property Name="Link" Type="varchar" MaxLength="350" />
+          <Property Name="Reason" Type="varchar" MaxLength="500" />
+          <Property Name="IsHardBounce" Type="bit" />
+          <Property Name="IsProcessed" Type="bit" />
+          <Property Name="Category" Type="varchar" MaxLength="50" />
+          <Property Name="Userid" Type="int" />
+        </EntityType>
+        <EntityType Name="MailModoCampaignMaster">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CampaignId" Type="varchar" MaxLength="100" />
+          <Property Name="CampaignName" Type="varchar" MaxLength="150" />
+          <Property Name="StartDate" Type="datetime" />
+          <Property Name="Status" Type="varchar" MaxLength="20" />
+          <Property Name="IsFiled" Type="bit" />
+        </EntityType>
+        <EntityType Name="MailmodoNotProcessed">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CampaignName" Type="varchar" MaxLength="150" />
+          <Property Name="LeadEmail" Type="varchar" MaxLength="100" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="EmailIdentifier" Type="varchar" MaxLength="100" />
+          <Property Name="EmailType" Type="varchar" MaxLength="50" />
+          <Property Name="CampaignId" Type="varchar" MaxLength="100" />
+          <Property Name="Link" Type="varchar" MaxLength="350" />
+          <Property Name="Reason" Type="varchar" MaxLength="500" />
+          <Property Name="IsHardBounce" Type="bit" />
+          <Property Name="Tobedelet" Type="bit" />
+          <Property Name="IsProcessed" Type="bit" />
+        </EntityType>
+        <EntityType Name="MailModoQueue">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CampaignName" Type="varchar" MaxLength="150" />
+          <Property Name="LeadEmail" Type="varchar" MaxLength="100" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="EmailIdentifier" Type="varchar" MaxLength="100" />
+          <Property Name="EmailType" Type="varchar" MaxLength="50" />
+          <Property Name="CampaignId" Type="varchar" MaxLength="100" />
+          <Property Name="Link" Type="varchar" MaxLength="350" />
+          <Property Name="Reason" Type="varchar" MaxLength="500" />
+          <Property Name="IsHardBounce" Type="bit" />
+          <Property Name="Tobedelet" Type="bit" />
+          <Property Name="IsExitCampaignEmail" Type="bit" />
+          <Property Name="IsProcessed" Type="bit" />
+          <Property Name="IsExitinMaster" Type="bit" />
+        </EntityType>
+        <EntityType Name="MailmodoTransactional">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="CampaignName" Type="varchar" MaxLength="150" />
+          <Property Name="LeadEmail" Type="varchar" MaxLength="100" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="EmailIdentifier" Type="varchar" MaxLength="100" />
+          <Property Name="EmailType" Type="varchar" MaxLength="50" />
+          <Property Name="CampaignId" Type="varchar" MaxLength="100" />
+          <Property Name="Link" Type="varchar" MaxLength="350" />
+          <Property Name="Reason" Type="varchar" MaxLength="500" />
+          <Property Name="IsHardBounce" Type="bit" />
+          <Property Name="IsProcessed" Type="bit" />
+        </EntityType>
+        <EntityType Name="MooveActivityLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ActivityId" Type="int" />
+          <Property Name="PostId" Type="int" Nullable="false" />
+          <Property Name="VisitDate" Type="datetime" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="UserIp" Type="varchar" MaxLength="50" />
+          <Property Name="ProductType" Type="varchar" MaxLength="20" />
+          <Property Name="DisplayName" Type="varchar" MaxLength="50" />
+          <Property Name="UserEmail" Type="varchar" MaxLength="100" />
+          <Property Name="Referer" Type="varchar" MaxLength="500" />
+          <Property Name="Permalink" Type="varchar" MaxLength="250" />
+          <Property Name="CampaignId" Type="varchar" MaxLength="50" />
+          <Property Name="City" Type="varchar" MaxLength="50" />
+          <Property Name="UtmSource" Type="varchar" MaxLength="50" />
+          <Property Name="UtmMedium" Type="varchar" MaxLength="50" />
+          <Property Name="UtmCampaign" Type="varchar" MaxLength="200" />
+          <Property Name="Device" Type="varchar" MaxLength="250" />
+          <Property Name="DeviceId" Type="varchar" MaxLength="250" />
+          <Property Name="UtmId" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="varchar" MaxLength="20" />
+          <Property Name="PostType" Type="varchar" MaxLength="50" />
+          <Property Name="TimeSpent" Type="int" Nullable="false" />
+          <Property Name="PostTitle" Type="varchar" MaxLength="250" />
+          <Property Name="UserSessionId" Type="varchar" MaxLength="50" />
+          <Property Name="IsTestUser" Type="bit" />
+          <Property Name="Temp_Status" Type="varchar" MaxLength="50" />
+          <Property Name="TempFieldUpdate" Type="bit" />
+          <Property Name="Old_ActivityId" Type="int" />
+        </EntityType>
+        <EntityType Name="PaidUsers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CouponId" Type="int" />
+          <Property Name="CouponCode" Type="varchar" MaxLength="50" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="OldOrderId" Type="int" />
+          <Property Name="OrderId" Type="int" Nullable="false" />
+          <Property Name="OrderDate" Type="date" />
+          <Property Name="UserLogin" Type="varchar" MaxLength="100" />
+          <Property Name="DisplayName" Type="varchar" MaxLength="50" />
+          <Property Name="OrderItemName" Type="varchar" MaxLength="250" />
+          <Property Name="OrderItemType" Type="varchar" MaxLength="50" />
+          <Property Name="OrderQty" Type="float" />
+          <Property Name="ProductNetRevenue" Type="float" />
+          <Property Name="ProductGrossRevenue" Type="float" />
+          <Property Name="CouponAmount" Type="float" />
+          <Property Name="TaxAmount" Type="float" />
+          <Property Name="SaleAmount" Type="float" />
+          <Property Name="DiscountAmount" Type="float" />
+          <Property Name="TaxTotalAmount" Type="float" />
+          <Property Name="NetTotalAmount" Type="float" />
+          <Property Name="OrderStatus" Type="varchar" MaxLength="50" />
+          <Property Name="BuyerFirstName" Type="varchar" MaxLength="50" />
+          <Property Name="BuyerLastName" Type="varchar" MaxLength="50" />
+          <Property Name="BuyerEmail" Type="varchar" MaxLength="100" />
+          <Property Name="Gender" Type="varchar" MaxLength="20" />
+          <Property Name="City" Type="varchar" MaxLength="50" />
+          <Property Name="State" Type="varchar" MaxLength="50" />
+          <Property Name="Country" Type="varchar" MaxLength="20" />
+          <Property Name="BuyerMobileNo" Type="varchar" MaxLength="50" />
+          <Property Name="OrderType" Type="varchar" MaxLength="50" />
+          <Property Name="PaymentMethod" Type="varchar" MaxLength="50" />
+          <Property Name="PaymentDate" Type="datetime" />
+          <Property Name="UtmId" Type="varchar" MaxLength="50" />
+          <Property Name="IsTestUser" Type="bit" />
+          <Property Name="IsRepeatUser" Type="bit" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="ProductType" Type="varchar" MaxLength="20" />
+          <Property Name="PriceRange" Type="varchar" MaxLength="50" />
+          <Property Name="Notes" Type="varchar" MaxLength="100" />
+          <Property Name="IsCoupenUpdate" Type="bit" />
+          <Property Name="Old_OrderId" Type="int" />
+        </EntityType>
+        <EntityType Name="ProcessPartner">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="College" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Committe" Type="varchar" MaxLength="100" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="ContactPerson" Type="varchar" MaxLength="50" />
+          <Property Name="Phone" Type="varchar" MaxLength="20" />
+          <Property Name="Designation" Type="varchar" MaxLength="100" />
+          <Property Name="EventLink" Type="varchar" MaxLength="250" />
+          <Property Name="Remark" Type="varchar" MaxLength="100" />
+          <Property Name="Notes" Type="varchar" MaxLength="100" />
+          <Property Name="BitrixContactId" Type="int" />
+        </EntityType>
+        <EntityType Name="RegisteredUsers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegistrationDate" Type="date" />
+          <Property Name="UserLogin" Type="varchar" MaxLength="100" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="UserName" Type="varchar" MaxLength="50" />
+          <Property Name="DisplayName" Type="varchar" MaxLength="50" />
+          <Property Name="UserEmail" Type="varchar" MaxLength="100" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="100" />
+          <Property Name="UserSource" Type="varchar" MaxLength="20" />
+          <Property Name="Gender" Type="varchar" MaxLength="20" />
+          <Property Name="City" Type="varchar" MaxLength="100" />
+          <Property Name="State" Type="varchar" MaxLength="100" />
+          <Property Name="PostCode" Type="varchar" MaxLength="20" />
+          <Property Name="Country" Type="varchar" MaxLength="20" />
+          <Property Name="LastActiveDate" Type="datetime" />
+          <Property Name="UtmId" Type="varchar" MaxLength="50" />
+          <Property Name="UtmMedium" Type="varchar" MaxLength="100" />
+          <Property Name="UtmCampaign" Type="varchar" MaxLength="100" />
+          <Property Name="UtmSource" Type="varchar" MaxLength="100" />
+          <Property Name="UTmCategory" Type="varchar" MaxLength="100" />
+          <Property Name="UTMDepartment" Type="varchar" MaxLength="100" />
+          <Property Name="IsTestUser" Type="bit" />
+          <Property Name="IsPaid" Type="bit" />
+          <Property Name="CertificateSent" Type="bit" />
+          <Property Name="BitrixId" Type="int" />
+          <Property Name="Status_Check" Type="varchar" MaxLength="150" />
+          <Property Name="BitrixAdd" Type="bit" />
+          <Property Name="BitrixUpdate" Type="bit" />
+          <Property Name="BitrixFields" Type="varchar" MaxLength="100" />
+          <Property Name="DOB" Type="date" />
+          <Property Name="UserType" Type="varchar" MaxLength="50" />
+          <Property Name="Address" Type="varchar" MaxLength="500" />
+          <Property Name="Program" Type="varchar" MaxLength="250" />
+          <Property Name="PursuingYear" Type="varchar" MaxLength="50" />
+          <Property Name="Organization" Type="varchar" MaxLength="200" />
+          <Property Name="College" Type="varchar" MaxLength="200" />
+          <Property Name="Stream" Type="varchar" MaxLength="100" />
+          <Property Name="AreadOfInterest" Type="varchar" MaxLength="100" />
+          <Property Name="InternalSource" Type="varchar" MaxLength="100" />
+          <Property Name="ExternalSource" Type="varchar" MaxLength="100" />
+          <Property Name="Source" Type="varchar" MaxLength="100" />
+          <Property Name="SourceInfo" Type="varchar" MaxLength="100" />
+          <Property Name="YearOfAttempt" Type="varchar" MaxLength="50" />
+          <Property Name="AllIndiaRank" Type="float" />
+          <Property Name="ScoreRange" Type="varchar" MaxLength="100" />
+          <Property Name="AIRRange" Type="varchar" MaxLength="100" />
+          <Property Name="Domicile" Type="varchar" MaxLength="100" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="BitrixLeadAdd" Type="bit" />
+          <Property Name="BitrixLeadUpdate" Type="bit" />
+          <Property Name="BitrixLeadId" Type="int" />
+          <Property Name="UtmOwner" Type="varchar" MaxLength="100" />
+          <Property Name="BitrixContactId" Type="int" />
+          <Property Name="BitrixContactStatus" Type="varchar" MaxLength="50" />
+          <Property Name="Temp_status" Type="varchar" MaxLength="50" />
+          <Property Name="IsPhoneupdate" Type="bit" />
+          <Property Name="ledxUtmUpdate" Type="bit" />
+          <Property Name="IsCoupenUpdate" Type="bit" />
+          <Property Name="IsFacebookAdupdate" Type="bit" />
+          <Property Name="MailModoCampaignName" Type="varchar" MaxLength="150" />
+          <Property Name="MailModoCampaignId" Type="varchar" MaxLength="100" />
+          <Property Name="MailModoStatus" Type="varchar" MaxLength="50" />
+          <Property Name="BackUpMobileNo" Type="varchar" MaxLength="20" />
+          <Property Name="MobileNoForMatching" Type="varchar" MaxLength="20" />
+          <Property Name="IsDuplicateMobileNo" Type="bit" />
+          <Property Name="OldLastActiveDate" Type="datetime" />
+          <Property Name="Old_UserId" Type="int" />
+        </EntityType>
+        <EntityType Name="rep_count">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="type" Type="varchar" MaxLength="50" />
+          <Property Name="LTD" Type="int" />
+          <Property Name="YTD" Type="int" />
+          <Property Name="QTD" Type="int" />
+          <Property Name="MTD" Type="int" />
+          <Property Name="WTD" Type="int" />
+          <Property Name="yesterday" Type="int" />
+          <Property Name="today" Type="int" />
+        </EntityType>
+        <EntityType Name="TataInbound">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="CallDateTime" Type="datetime" />
+          <Property Name="ClientNo" Type="varchar" MaxLength="20" />
+          <Property Name="MyNo" Type="varchar" MaxLength="20" />
+          <Property Name="AutoAttended" Type="varchar" MaxLength="50" />
+          <Property Name="Department" Type="varchar" MaxLength="50" />
+          <Property Name="AnsweredByAgent" Type="varchar" MaxLength="100" />
+          <Property Name="NoAnsweredByAgent" Type="varchar" MaxLength="250" />
+          <Property Name="CallDuration" Type="int" Nullable="false" />
+          <Property Name="InboundDuration" Type="int" />
+          <Property Name="OutboundDuration" Type="int" />
+          <Property Name="HangupCause" Type="varchar" MaxLength="50" />
+          <Property Name="Notes" Type="varchar" MaxLength="200" />
+          <Property Name="Recording" Type="varchar" MaxLength="250" />
+          <Property Name="Circle" Type="varchar" MaxLength="50" />
+          <Property Name="Operator" Type="varchar" MaxLength="50" />
+          <Property Name="ReasonKey" Type="varchar" MaxLength="50" />
+          <Property Name="BitrixDealId" Type="int" />
+          <Property Name="DealStatus" Type="varchar" MaxLength="150" />
+          <Property Name="BitrixLeadId" Type="int" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="LeadStatus" Type="varchar" MaxLength="150" />
+          <Property Name="MobileNoForMatching" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="TataOutbound">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="CallDateTime" Type="datetime" />
+          <Property Name="ClientNo" Type="varchar" MaxLength="20" />
+          <Property Name="MyNo" Type="varchar" MaxLength="20" />
+          <Property Name="CallDuration" Type="int" />
+          <Property Name="InboundDuration" Type="int" />
+          <Property Name="OutboundDuration" Type="int" />
+          <Property Name="HangupCause" Type="varchar" MaxLength="50" />
+          <Property Name="Notes" Type="varchar" MaxLength="200" />
+          <Property Name="Recording" Type="varchar" MaxLength="250" />
+          <Property Name="Circle" Type="varchar" MaxLength="50" />
+          <Property Name="Operator" Type="varchar" MaxLength="50" />
+          <Property Name="ReasonKey" Type="varchar" MaxLength="50" />
+          <Property Name="AgentName" Type="varchar" MaxLength="50" />
+          <Property Name="AgentOnCallTime" Type="int" />
+          <Property Name="BitrixDealId" Type="int" />
+          <Property Name="DealStatus" Type="varchar" MaxLength="150" />
+          <Property Name="BitrixLeadId" Type="int" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="LeadStatus" Type="varchar" MaxLength="150" />
+          <Property Name="MobileNoForMatching" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="UserCart">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CartId" Type="int" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="CartKey" Type="varchar" MaxLength="250" />
+          <Property Name="ItemType" Type="varchar" MaxLength="100" />
+          <Property Name="ProductId" Type="int" />
+          <Property Name="ProductName" Type="varchar" MaxLength="250" />
+          <Property Name="ProductQty" Type="int" />
+          <Property Name="ProductPrice" Type="float" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="Old_CartId" Type="int" />
+        </EntityType>
+        <EntityType Name="UserCertificate">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CertificateId" Type="int" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="ProductType" Type="varchar" MaxLength="20" />
+          <Property Name="UserName" Type="varchar" MaxLength="100" />
+          <Property Name="Certificate" Type="varchar" MaxLength="250" />
+          <Property Name="UserEmail" Type="varchar" MaxLength="100" />
+          <Property Name="EventId" Type="int" />
+          <Property Name="Event" Type="varchar" MaxLength="200" />
+          <Property Name="CertificateSent" Type="bit" />
+          <Property Name="SentDate" Type="datetime" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="Old_CertificateId" Type="int" />
+        </EntityType>
+        <EntityType Name="UtilUsers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserName" Type="varchar" MaxLength="50" />
+          <Property Name="Password" Type="varchar" MaxLength="50" />
+          <Property Name="UserRole" Type="varchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="UTMMaster">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UTMId" Type="varchar" MaxLength="50" />
+          <Property Name="BitlyRandomNo" Type="varchar" MaxLength="15" />
+          <Property Name="Owner" Type="varchar" MaxLength="50" />
+          <Property Name="Campaign" Type="varchar" MaxLength="100" />
+          <Property Name="UTMCategory" Type="varchar" MaxLength="100" />
+          <Property Name="UTMSource" Type="varchar" MaxLength="50" />
+          <Property Name="UTMMedium" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="varchar" MaxLength="20" />
+          <Property Name="UTMDate" Type="datetime" />
+          <Property Name="UTMLink" Type="varchar" MaxLength="250" />
+          <Property Name="UTMDepartment" Type="varchar" MaxLength="100" />
+          <Property Name="WebPage" Type="varchar" MaxLength="250" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="TempUTMDate" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="WinServiceConfig">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MethodName" Type="varchar" MaxLength="50" />
+          <Property Name="ExecutionTime" Type="datetime" />
+          <Property Name="ExecutionInterval" Type="int" />
+        </EntityType>
+        <Association Name="FK__EventQuiz__Event__18D6A699">
+          <End Role="EventMaster" Type="Self.EventMaster" Multiplicity="0..1" />
+          <End Role="EventQuiz" Type="Self.EventQuiz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventMaster">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EventQuiz">
+              <PropertyRef Name="EventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Feedback__EventI__113584D1">
+          <End Role="EventMaster" Type="Self.EventMaster" Multiplicity="0..1" />
+          <End Role="Feedback" Type="Self.Feedback" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventMaster">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Feedback">
+              <PropertyRef Name="EventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="ProcessPaidUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="ProcessRegisteredUsers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_GetEventFeedback" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="nvarchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_GetEventQuizList" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="nvarchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="nvarchar" Mode="In" />
+          <Parameter Name="selectQuizType" Type="varchar" Mode="In" />
+          <Parameter Name="range" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_GetFeedBackSummary" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="nvarchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_GetMailModoCampaignMasterList" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="varchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="varchar" Mode="In" />
+          <Parameter Name="status" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_GetMailmodoTransactionalList" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="varchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="varchar" Mode="In" />
+          <Parameter Name="userid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetRegisteredUsersList" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="varchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_GetRegUsersDetailReport" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="varchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_GetTataOutboundTranslListByUserid" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="varchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="varchar" Mode="In" />
+          <Parameter Name="userid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetUTMList" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page" Type="int" Mode="In" />
+          <Parameter Name="pageSize" Type="int" Mode="In" />
+          <Parameter Name="search" Type="varchar" Mode="In" />
+          <Parameter Name="sortField" Type="nvarchar" Mode="In" />
+          <Parameter Name="sortDirection" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_LastSevenDaysRecord" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SummaryReportCnt" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="ReportDataModelStoreContainer">
+          <EntitySet Name="AMPQueue" EntityType="Self.AMPQueue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ErrorLog" EntityType="Self.ErrorLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EventMaster" EntityType="Self.EventMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EventQuiz" EntityType="Self.EventQuiz" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EventUser" EntityType="Self.EventUser" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FB_Master_Data" EntityType="Self.FB_Master_Data" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Feedback" EntityType="Self.Feedback" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FeedbackSummary" EntityType="Self.FeedbackSummary" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GamingAndGamblingBundleTG" EntityType="Self.GamingAndGamblingBundleTG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LastSevenDaysRecord" EntityType="Self.LastSevenDaysRecord" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MailmodoCampaignEmail" EntityType="Self.MailmodoCampaignEmail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MailModoCampaignMaster" EntityType="Self.MailModoCampaignMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MailmodoNotProcessed" EntityType="Self.MailmodoNotProcessed" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MailModoQueue" EntityType="Self.MailModoQueue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MailmodoTransactional" EntityType="Self.MailmodoTransactional" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MooveActivityLog" EntityType="Self.MooveActivityLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PaidUsers" EntityType="Self.PaidUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProcessPartner" EntityType="Self.ProcessPartner" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RegisteredUsers" EntityType="Self.RegisteredUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="rep_count" EntityType="Self.rep_count" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TataInbound" EntityType="Self.TataInbound" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TataOutbound" EntityType="Self.TataOutbound" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserCart" EntityType="Self.UserCart" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserCertificate" EntityType="Self.UserCertificate" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UtilUsers" EntityType="Self.UtilUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UTMMaster" EntityType="Self.UTMMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WinServiceConfig" EntityType="Self.WinServiceConfig" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__EventQuiz__Event__18D6A699" Association="Self.FK__EventQuiz__Event__18D6A699">
+            <End Role="EventMaster" EntitySet="EventMaster" />
+            <End Role="EventQuiz" EntitySet="EventQuiz" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Feedback__EventI__113584D1" Association="Self.FK__Feedback__EventI__113584D1">
+            <End Role="EventMaster" EntitySet="EventMaster" />
+            <End Role="Feedback" EntitySet="Feedback" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ReportDataModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ReportDataEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="EventUsers" EntityType="ReportDataModel.EventUser" />
+          <EntitySet Name="UserCertificates" EntityType="ReportDataModel.UserCertificate" />
+          <FunctionImport Name="ProcessPaidUser" ReturnType="Collection(String)" />
+          <FunctionImport Name="ProcessRegisteredUsers" ReturnType="Collection(String)" />
+          <EntitySet Name="ErrorLogs" EntityType="ReportDataModel.ErrorLog" />
+          <EntitySet Name="PaidUsers" EntityType="ReportDataModel.PaidUser" />
+          <EntitySet Name="UtilUsers" EntityType="ReportDataModel.UtilUser" />
+          <EntitySet Name="WinServiceConfigs" EntityType="ReportDataModel.WinServiceConfig" />
+          <FunctionImport Name="sp_GetUTMList" ReturnType="Collection(ReportDataModel.sp_GetUTMList_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="MooveActivityLogs" EntityType="ReportDataModel.MooveActivityLog" />
+          <EntitySet Name="ProcessPartners" EntityType="ReportDataModel.ProcessPartner" />
+          <EntitySet Name="TataInbounds" EntityType="ReportDataModel.TataInbound" />
+          <EntitySet Name="TataOutbounds" EntityType="ReportDataModel.TataOutbound" />
+          <EntitySet Name="EventMasters" EntityType="ReportDataModel.EventMaster" />
+          <EntitySet Name="EventQuizs" EntityType="ReportDataModel.EventQuiz" />
+          <AssociationSet Name="FK__EventQuiz__Event__18D6A699" Association="ReportDataModel.FK__EventQuiz__Event__18D6A699">
+            <End Role="EventMaster" EntitySet="EventMasters" />
+            <End Role="EventQuiz" EntitySet="EventQuizs" />
+          </AssociationSet>
+          <FunctionImport Name="sp_GetEventFeedback" ReturnType="Collection(ReportDataModel.sp_GetEventFeedback_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetFeedBackSummary" ReturnType="Collection(ReportDataModel.sp_GetFeedBackSummary_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetEventQuizList" ReturnType="Collection(ReportDataModel.sp_GetEventQuizList_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+            <Parameter Name="selectQuizType" Mode="In" Type="String" />
+            <Parameter Name="range" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="FeedbackSummaries" EntityType="ReportDataModel.FeedbackSummary" />
+          <EntitySet Name="MailModoCampaignMasters" EntityType="ReportDataModel.MailModoCampaignMaster" />
+          <EntitySet Name="MailmodoCampaignEmails" EntityType="ReportDataModel.MailmodoCampaignEmail" />
+          <EntitySet Name="MailmodoNotProcesseds" EntityType="ReportDataModel.MailmodoNotProcessed" />
+          <EntitySet Name="MailmodoTransactionals" EntityType="ReportDataModel.MailmodoTransactional" />
+          <EntitySet Name="MailModoQueues" EntityType="ReportDataModel.MailModoQueue" />
+          <EntitySet Name="Feedbacks" EntityType="ReportDataModel.Feedback" />
+          <AssociationSet Name="FK__Feedback__EventI__113584D1" Association="ReportDataModel.FK__Feedback__EventI__113584D1">
+            <End Role="EventMaster" EntitySet="EventMasters" />
+            <End Role="Feedback" EntitySet="Feedbacks" />
+          </AssociationSet>
+          <EntitySet Name="AMPQueues" EntityType="ReportDataModel.AMPQueue" />
+          <EntitySet Name="RegisteredUsers" EntityType="ReportDataModel.RegisteredUser" />
+          <FunctionImport Name="sp_GetMailModoCampaignMasterList" ReturnType="Collection(ReportDataModel.sp_GetMailModoCampaignMasterList_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+            <Parameter Name="status" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetRegisteredUsersList" ReturnType="Collection(ReportDataModel.sp_GetRegisteredUsersList_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetMailmodoTransactionalList" ReturnType="Collection(ReportDataModel.sp_GetMailmodoTransactionalList_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+            <Parameter Name="userid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="UserCarts" EntityType="ReportDataModel.UserCart" />
+          <EntitySet Name="rep_count" EntityType="ReportDataModel.rep_count" />
+          <FunctionImport Name="SummaryReportCnt" ReturnType="Collection(String)" />
+          <FunctionImport Name="sp_GetRegUsersDetailReport" ReturnType="Collection(ReportDataModel.sp_GetRegUsersDetailReport_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="LastSevenDaysRecords" EntityType="ReportDataModel.LastSevenDaysRecord" />
+          <FunctionImport Name="sp_LastSevenDaysRecord" ReturnType="Collection(String)" />
+          <FunctionImport Name="sp_GetTataOutboundTranslListByUserid" ReturnType="Collection(ReportDataModel.sp_GetTataOutboundTranslListByUserid_Result)">
+            <Parameter Name="page" Mode="In" Type="Int32" />
+            <Parameter Name="pageSize" Mode="In" Type="Int32" />
+            <Parameter Name="search" Mode="In" Type="String" />
+            <Parameter Name="sortField" Mode="In" Type="String" />
+            <Parameter Name="sortDirection" Mode="In" Type="String" />
+            <Parameter Name="userid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="GamingAndGamblingBundleTGs" EntityType="ReportDataModel.GamingAndGamblingBundleTG" />
+          <EntitySet Name="FB_Master_Data" EntityType="ReportDataModel.FB_Master_Data" />
+          <EntitySet Name="UTMMasters" EntityType="ReportDataModel.UTMMaster" />
+        </EntityContainer>
+        <EntityType Name="EventUser">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventId" Type="Int32" />
+          <Property Name="EventTitle" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="EventURL" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="EventType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EventTrakerId" Type="Int32" />
+          <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UTMId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UserType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixId" Type="Int32" />
+          <Property Name="Old_EventTrakerId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="UserCertificate">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="UserName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Certificate" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UserEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EventId" Type="Int32" />
+          <Property Name="Event" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="CertificateSent" Type="Boolean" />
+          <Property Name="SentDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CertificateId" Type="Int32" />
+          <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Old_CertificateId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="ErrorLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ApiMethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ExceptionLogDetail" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="JsonRequest" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="PaidUser">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CouponId" Type="Int32" />
+          <Property Name="CouponCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="OrderDate" Type="DateTime" Precision="0" />
+          <Property Name="UserLogin" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OrderItemName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="OrderItemType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OrderQty" Type="Double" />
+          <Property Name="ProductNetRevenue" Type="Double" />
+          <Property Name="ProductGrossRevenue" Type="Double" />
+          <Property Name="CouponAmount" Type="Double" />
+          <Property Name="TaxAmount" Type="Double" />
+          <Property Name="SaleAmount" Type="Double" />
+          <Property Name="DiscountAmount" Type="Double" />
+          <Property Name="TaxTotalAmount" Type="Double" />
+          <Property Name="NetTotalAmount" Type="Double" />
+          <Property Name="OrderStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BuyerFirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BuyerLastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BuyerEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="State" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Country" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BuyerMobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OrderType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="UtmId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsTestUser" Type="Boolean" />
+          <Property Name="IsRepeatUser" Type="Boolean" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PriceRange" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Notes" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IsCoupenUpdate" Type="Boolean" />
+          <Property Name="OldOrderId" Type="Int32" />
+          <Property Name="Old_OrderId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="UtilUser">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserRole" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="WinServiceConfig">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MethodName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ExecutionTime" Type="DateTime" Precision="3" />
+          <Property Name="ExecutionInterval" Type="Int32" />
+        </EntityType>
+        <ComplexType Name="sp_GetUTMList_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="UTMId" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Campaign" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="UTMCategory" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="UTMSource" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="UTMMedium" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Status" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="UTMDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="UTMLink" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="UTMDepartment" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="WebPage" Nullable="true" MaxLength="250" />
+          <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+        </ComplexType>
+        <EntityType Name="MooveActivityLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ActivityId" Type="Int32" />
+          <Property Name="PostId" Type="Int32" Nullable="false" />
+          <Property Name="VisitDate" Type="DateTime" Precision="3" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="UserIp" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Referer" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Permalink" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CampaignId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UtmSource" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UtmMedium" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UtmCampaign" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Device" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="DeviceId" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UtmId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PostType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TimeSpent" Type="Int32" Nullable="false" />
+          <Property Name="PostTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UserSessionId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsTestUser" Type="Boolean" />
+          <Property Name="Temp_Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TempFieldUpdate" Type="Boolean" />
+          <Property Name="Old_ActivityId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="ProcessPartner">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="College" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Committe" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ContactPerson" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EventLink" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Remark" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Notes" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixContactId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="TataInbound">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CallDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ClientNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MyNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="AutoAttended" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Department" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AnsweredByAgent" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="NoAnsweredByAgent" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CallDuration" Type="Int32" Nullable="false" />
+          <Property Name="InboundDuration" Type="Int32" />
+          <Property Name="OutboundDuration" Type="Int32" />
+          <Property Name="HangupCause" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Notes" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Recording" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Circle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Operator" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ReasonKey" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixDealId" Type="Int32" />
+          <Property Name="DealStatus" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixLeadId" Type="Int32" />
+          <Property Name="LeadStatus" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="MobileNoForMatching" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TataOutbound">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CallDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ClientNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MyNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CallDuration" Type="Int32" />
+          <Property Name="InboundDuration" Type="Int32" />
+          <Property Name="OutboundDuration" Type="Int32" />
+          <Property Name="HangupCause" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Notes" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Recording" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Circle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Operator" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ReasonKey" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AgentName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AgentOnCallTime" Type="Int32" />
+          <Property Name="BitrixDealId" Type="Int32" />
+          <Property Name="DealStatus" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixLeadId" Type="Int32" />
+          <Property Name="LeadStatus" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="MobileNoForMatching" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="EventMaster">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventId" Type="Int32" />
+          <Property Name="EventTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="EventStatus" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EventType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProductType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PageURL" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="OldPageURL" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="StartDate" Type="DateTime" Precision="0" />
+          <Property Name="Enddate" Type="DateTime" Precision="0" />
+          <Property Name="PageVisit" Type="Int32" />
+          <Property Name="PageVisitRegisteredUsers" Type="Int32" />
+          <Property Name="RegisteredUserForEvent" Type="Int32" />
+          <Property Name="PaidUsers" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Amount" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="EventQuizs" Relationship="ReportDataModel.FK__EventQuiz__Event__18D6A699" FromRole="EventMaster" ToRole="EventQuiz" />
+          <NavigationProperty Name="Feedbacks" Relationship="ReportDataModel.FK__Feedback__EventI__113584D1" FromRole="EventMaster" ToRole="Feedback" />
+        </EntityType>
+        <EntityType Name="EventQuiz">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventId" Type="Int32" />
+          <Property Name="EventName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="LoginEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CurrentStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="College" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="QuizType" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="SelectQuizType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Question1" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Question2" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Question3" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Question4" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Question5" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UserRating" Type="Double" />
+          <Property Name="Notes" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="EventMaster" Relationship="ReportDataModel.FK__EventQuiz__Event__18D6A699" FromRole="EventQuiz" ToRole="EventMaster" />
+        </EntityType>
+        <Association Name="FK__EventQuiz__Event__18D6A699">
+          <End Type="ReportDataModel.EventMaster" Role="EventMaster" Multiplicity="0..1" />
+          <End Type="ReportDataModel.EventQuiz" Role="EventQuiz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventMaster">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EventQuiz">
+              <PropertyRef Name="EventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="sp_GetEventFeedback_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="EventId" Nullable="true" />
+          <Property Type="String" Name="EventName" Nullable="true" MaxLength="250" />
+          <Property Type="Int32" Name="UserId" Nullable="true" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="LoginEmail" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="College" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Stream" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="City" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Phone" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Notes" Nullable="true" MaxLength="250" />
+          <Property Type="Double" Name="FBITP" Nullable="true" />
+          <Property Type="Double" Name="FBITE" Nullable="true" />
+          <Property Type="Double" Name="FBBC" Nullable="true" />
+          <Property Type="Double" Name="FinalStatus" Nullable="true" />
+          <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+          <Property Type="DateTime" Name="CreatedOn" Nullable="true" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="sp_GetFeedBackSummary_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Double" Name="FBITP" Nullable="true" />
+          <Property Type="Double" Name="FBITE" Nullable="true" />
+          <Property Type="Double" Name="FBBC" Nullable="true" />
+          <Property Type="Double" Name="QuizStatus" Nullable="true" />
+          <Property Type="Double" Name="FinalStatus" Nullable="true" />
+          <Property Type="String" Name="DisplayName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="College" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="PersuingYear" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="City" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="EventTitle" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+          <Property Type="DateTime" Name="CreatedOn" Nullable="true" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="sp_GetEventQuizList_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="EventId" Nullable="true" />
+          <Property Type="String" Name="EventName" Nullable="true" MaxLength="250" />
+          <Property Type="Int32" Name="UserId" Nullable="true" />
+          <Property Type="String" Name="LoginEmail" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Phone" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CurrentStatus" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="College" Nullable="true" MaxLength="100" />
+          <Property Type="Double" Name="UserRating" Nullable="true" />
+          <Property Type="String" Name="SelectQuizType" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="Question1" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Question2" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Question3" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Question4" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Question5" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Notes" Nullable="true" MaxLength="250" />
+          <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+          <Property Type="DateTime" Name="CreatedOn" Nullable="true" Precision="23" />
+        </ComplexType>
+        <EntityType Name="FeedbackSummary">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IsEventUser" Type="Boolean" />
+          <Property Name="IsRegisteredUser" Type="Boolean" />
+          <Property Name="IsJioAttendiee1" Type="Int32" />
+          <Property Name="IsJioAttendiee2" Type="Int32" />
+          <Property Name="IsJioAttendiee3" Type="Int32" />
+          <Property Name="IsJioAttendiee4" Type="Int32" />
+          <Property Name="FinalFBITP" Type="Double" />
+          <Property Name="FinalFBITE" Type="Double" />
+          <Property Name="Day1FBITP" Type="Double" />
+          <Property Name="Day1FBITE" Type="Double" />
+          <Property Name="Day1FBBC" Type="Double" />
+          <Property Name="Day2FBITP" Type="Double" />
+          <Property Name="Day2FBITE" Type="Double" />
+          <Property Name="Day2FBBC" Type="Double" />
+          <Property Name="Day3FBITP" Type="Double" />
+          <Property Name="Day3FBITE" Type="Double" />
+          <Property Name="Day3FBBC" Type="Double" />
+          <Property Name="Day4FBITP" Type="Double" />
+          <Property Name="Day4FBITE" Type="Double" />
+          <Property Name="Day4FBBC" Type="Double" />
+          <Property Name="QuizStatus" Type="Double" />
+          <Property Name="FinalStatus" Type="Double" />
+          <Property Name="FinalPollIntenttoEngage" Type="Double" />
+          <Property Name="FinalPollIntenttoPurchase" Type="Double" />
+          <Property Name="PollIntenttoEngageDay2" Type="Double" />
+          <Property Name="PollIntenttoPurchaseDay2" Type="Double" />
+          <Property Name="PollIntenttoEngageDay3" Type="Double" />
+          <Property Name="PollIntenttoPurchaseDay3" Type="Double" />
+          <Property Name="PollIntenttoEngageDay4" Type="Double" />
+          <Property Name="PollIntenttoPurchaseDay4" Type="Double" />
+          <Property Name="BuyingCapacitylByPhone" Type="Double" />
+          <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="College" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Stream" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PursuingYear" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EventId" Type="Int32" />
+          <Property Name="EventTitle" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="Device" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="DeviceId" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="IsTestUser" Type="Boolean" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="Notes" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="isUpdate" Type="Boolean" />
+          <Property Name="istempStatus" Type="Boolean" />
+          <Property Name="FinalPollByingCapacity" Type="Double" />
+          <Property Name="FinalFBBC" Type="Double" />
+          <Property Name="EnrollMentorship" Type="Boolean" />
+          <Property Name="IsFillFeedback" Type="Boolean" />
+          <Property Name="TempMobno" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PollIntenttoEngageDay1" Type="Double" />
+          <Property Name="PollIntenttoPurchaseDay1" Type="Double" />
+          <Property Name="PollIntenttoByingCapacityDay1" Type="Double" />
+          <Property Name="PollIntenttoByingCapacityDay2" Type="Double" />
+          <Property Name="PollIntenttoByingCapacityDay3" Type="Double" />
+          <Property Name="PollIntenttoByingCapacityDay4" Type="Double" />
+          <Property Name="InToPNotInt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPCorRes" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPWhiteCollarCrime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPContractLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPCompanyLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPPatentLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPTrademarkLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPWhiteCrimeIndLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPCompetitionLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InTIntTaxationLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCopyrightLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntGeoIndandLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsJioAttendiee5" Type="Int32" />
+          <Property Name="Day5FBITP" Type="Double" />
+          <Property Name="Day5FBITE" Type="Double" />
+          <Property Name="Day5FBBC" Type="Double" />
+        </EntityType>
+        <EntityType Name="MailModoCampaignMaster">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="StartDate" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="IsFiled" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="MailmodoCampaignEmail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="LeadEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="EmailIdentifier" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmailType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Link" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+          <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsHardBounce" Type="Boolean" />
+          <Property Name="IsProcessed" Type="Boolean" />
+          <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Userid" Type="Int32" />
+        </EntityType>
+        <EntityType Name="MailmodoNotProcessed">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="LeadEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="EmailIdentifier" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmailType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Link" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+          <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsHardBounce" Type="Boolean" />
+          <Property Name="IsProcessed" Type="Boolean" />
+          <Property Name="Tobedelet" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="MailmodoTransactional">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="LeadEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="EmailIdentifier" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmailType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Link" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+          <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsHardBounce" Type="Boolean" />
+          <Property Name="IsProcessed" Type="Boolean" />
+          <Property Name="UserId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="MailModoQueue">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="LeadEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="EmailIdentifier" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmailType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Link" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+          <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsHardBounce" Type="Boolean" />
+          <Property Name="Tobedelet" Type="Boolean" />
+          <Property Name="IsExitCampaignEmail" Type="Boolean" />
+          <Property Name="IsProcessed" Type="Boolean" />
+          <Property Name="IsExitinMaster" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="Feedback">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventId" Type="Int32" />
+          <Property Name="EventName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="LoginEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="College" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LogisticsPlateform" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LogisticsCoordination" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LogisticsLearning" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LogisticsService" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TopicDefinitely" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TopicProbably" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TopicMay" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TopicProbablyNot" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TopicDefinitelyNot" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Activity" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Informative" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="Recommend" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="HearAboutUs" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="InterestedDemo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="InterestedCertified" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="InterestedMentorship" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="InterestedAssistance" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="InterestedConsultation" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Experience" Type="String" MaxLength="2500" FixedLength="false" Unicode="false" />
+          <Property Name="LedXNewsletter" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Notes" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="FBITP" Type="Double" />
+          <Property Name="FBITE" Type="Double" />
+          <Property Name="FBBC" Type="Double" />
+          <Property Name="FinalStatus" Type="Double" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="Stream" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PursuingYear" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ActivityPrice" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ActivityResource" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ActivityCareer" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ActivityCertificate" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntershipAssistence" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="FinanciallyWeaker" Type="Boolean" />
+          <Property Name="Availscholarship" Type="Boolean" />
+          <Property Name="ForeignLLMGuidance" Type="Boolean" />
+          <Property Name="Prospectivecareerpath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="EventMaster" Relationship="ReportDataModel.FK__Feedback__EventI__113584D1" FromRole="Feedback" ToRole="EventMaster" />
+          <Property Name="EnrollMentorship" Type="Boolean" />
+          <Property Name="InToPNotInt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPCorRes" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPWhiteCollarCrime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPContractLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPCompanyLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPPatentLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPTrademarkLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPWhiteCrimeIndLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InToPCompetitionLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InTIntTaxationLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCopyrightLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntGeoIndandLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="FK__Feedback__EventI__113584D1">
+          <End Type="ReportDataModel.EventMaster" Role="EventMaster" Multiplicity="0..1" />
+          <End Type="ReportDataModel.Feedback" Role="Feedback" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventMaster">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Feedback">
+              <PropertyRef Name="EventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AMPQueue">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LeadId" Type="Int32" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Field1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Field2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Field3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Field4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Field5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="IsProcessed" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="RegisteredUser">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegistrationDate" Type="DateTime" Precision="0" />
+          <Property Name="UserLogin" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="State" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PostCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Country" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="LastActiveDate" Type="DateTime" Precision="3" />
+          <Property Name="UtmId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UtmMedium" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UtmCampaign" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UtmSource" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UTmCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UTMDepartment" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IsTestUser" Type="Boolean" />
+          <Property Name="IsPaid" Type="Boolean" />
+          <Property Name="CertificateSent" Type="Boolean" />
+          <Property Name="BitrixId" Type="Int32" />
+          <Property Name="Status_Check" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixAdd" Type="Boolean" />
+          <Property Name="BitrixUpdate" Type="Boolean" />
+          <Property Name="BitrixFields" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DOB" Type="DateTime" Precision="0" />
+          <Property Name="UserType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Program" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PursuingYear" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Organization" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="College" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Stream" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AreadOfInterest" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="InternalSource" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ExternalSource" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Source" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SourceInfo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="YearOfAttempt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AllIndiaRank" Type="Double" />
+          <Property Name="ScoreRange" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AIRRange" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Domicile" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="BitrixLeadAdd" Type="Boolean" />
+          <Property Name="BitrixLeadUpdate" Type="Boolean" />
+          <Property Name="BitrixLeadId" Type="Int32" />
+          <Property Name="UtmOwner" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixContactId" Type="Int32" />
+          <Property Name="BitrixContactStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Temp_status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsPhoneupdate" Type="Boolean" />
+          <Property Name="ledxUtmUpdate" Type="Boolean" />
+          <Property Name="IsCoupenUpdate" Type="Boolean" />
+          <Property Name="IsFacebookAdupdate" Type="Boolean" />
+          <Property Name="MailModoCampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="MailModoCampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MailModoStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BackUpMobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNoForMatching" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="IsDuplicateMobileNo" Type="Boolean" />
+          <Property Name="UserSource" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="OldLastActiveDate" Type="DateTime" Precision="3" />
+          <Property Name="Old_UserId" Type="Int32" />
+        </EntityType>
+        <ComplexType Name="sp_GetMailModoCampaignMasterList_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="CampaignId" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CampaignName" Nullable="true" MaxLength="150" />
+          <Property Type="String" Name="Status" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="StartDate" Nullable="true" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="sp_GetRegisteredUsersList_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="UserId" Nullable="true" />
+          <Property Type="String" Name="DisplayName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="UserEmail" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="sp_GetMailmodoTransactionalList_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="UserId" Nullable="true" />
+          <Property Type="String" Name="CampaignId" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CampaignName" Nullable="true" MaxLength="150" />
+          <Property Type="String" Name="LeadEmail" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Status" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="ModifiedDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="EmailIdentifier" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="EmailType" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Link" Nullable="true" MaxLength="350" />
+          <Property Type="String" Name="Reason" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="IsHardBounce" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="UserCart">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CartId" Type="Int32" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="CartKey" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="ItemType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ProductId" Type="Int32" />
+          <Property Name="ProductName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="ProductQty" Type="Int32" />
+          <Property Name="ProductPrice" Type="Double" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="Old_CartId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="rep_count">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LTD" Type="Int32" />
+          <Property Name="YTD" Type="Int32" />
+          <Property Name="QTD" Type="Int32" />
+          <Property Name="MTD" Type="Int32" />
+          <Property Name="WTD" Type="Int32" />
+          <Property Name="yesterday" Type="Int32" />
+          <Property Name="today" Type="Int32" />
+        </EntityType>
+        <ComplexType Name="sp_GetRegUsersDetailReport_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="String" Name="Regdate" Nullable="true" MaxLength="30" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="userid" Nullable="true" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="registrationdate" Nullable="true" />
+          <Property Type="String" Name="useremail" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="MobileNoForMatching" Nullable="true" MaxLength="20" />
+          <Property Type="Int32" Name="Totaloutbounduser" Nullable="false" />
+          <Property Type="Int32" Name="Totalinbounduser" Nullable="false" />
+          <Property Type="String" Name="DuplicateMobileNo" Nullable="false" MaxLength="19" />
+        </ComplexType>
+        <EntityType Name="LastSevenDaysRecord">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DataDate" Type="DateTime" Precision="0" />
+          <Property Name="RecordCount" Type="Int32" />
+          <Property Name="DayNo" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TypeId" Type="Int32" />
+        </EntityType>
+        <ComplexType Name="sp_GetTataOutboundTranslListByUserid_Result">
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+          <Property Type="Int64" Name="NUMBER" Nullable="true" />
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Status" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="CallDateTime" Nullable="true" Precision="23" />
+          <Property Type="String" Name="calltype" Nullable="false" MaxLength="8" />
+          <Property Type="Int32" Name="CallDuration" Nullable="false" />
+          <Property Type="Int32" Name="InboundDuration" Nullable="true" />
+          <Property Type="Int32" Name="OutboundDuration" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="GamingAndGamblingBundleTG">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="LeadDataID" Type="Int32" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="BitrixLeadid" Type="Int32" />
+          <Property Name="StatusCurrent" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DOB" Type="DateTime" Precision="0" />
+          <Property Name="college" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PursuingYear" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixServerLeadid" Type="Int32" />
+          <Property Name="isupdate" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="FB_Master_Data">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CampaignName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ContactNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BitrixLeadid" Type="Int32" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="LeadDataid" Type="Int32" />
+          <Property Name="StatusCurrent" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="UTMMaster">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UTMId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BitlyRandomNo" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Owner" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Campaign" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UTMCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UTMSource" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UTMMedium" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UTMDate" Type="DateTime" Precision="3" />
+          <Property Name="UTMLink" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UTMDepartment" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="WebPage" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="TempUTMDate" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ReportDataModelStoreContainer" CdmEntityContainer="ReportDataEntities">
+          <EntitySetMapping Name="EventUsers">
+            <EntityTypeMapping TypeName="ReportDataModel.EventUser">
+              <MappingFragment StoreEntitySet="EventUser">
+                <ScalarProperty Name="Old_EventTrakerId" ColumnName="Old_EventTrakerId" />
+                <ScalarProperty Name="BitrixId" ColumnName="BitrixId" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+                <ScalarProperty Name="UTMId" ColumnName="UTMId" />
+                <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+                <ScalarProperty Name="EventTrakerId" ColumnName="EventTrakerId" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="EventType" ColumnName="EventType" />
+                <ScalarProperty Name="EventURL" ColumnName="EventURL" />
+                <ScalarProperty Name="EventTitle" ColumnName="EventTitle" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserCertificates">
+            <EntityTypeMapping TypeName="ReportDataModel.UserCertificate">
+              <MappingFragment StoreEntitySet="UserCertificate">
+                <ScalarProperty Name="Old_CertificateId" ColumnName="Old_CertificateId" />
+                <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+                <ScalarProperty Name="CertificateId" ColumnName="CertificateId" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="SentDate" ColumnName="SentDate" />
+                <ScalarProperty Name="CertificateSent" ColumnName="CertificateSent" />
+                <ScalarProperty Name="Event" ColumnName="Event" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+                <ScalarProperty Name="Certificate" ColumnName="Certificate" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="ProcessPaidUser" FunctionName="ReportDataModel.Store.ProcessPaidUser" />
+          <FunctionImportMapping FunctionImportName="ProcessRegisteredUsers" FunctionName="ReportDataModel.Store.ProcessRegisteredUsers" />
+          <EntitySetMapping Name="ErrorLogs">
+            <EntityTypeMapping TypeName="ReportDataModel.ErrorLog">
+              <MappingFragment StoreEntitySet="ErrorLog">
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="JsonRequest" ColumnName="JsonRequest" />
+                <ScalarProperty Name="ExceptionLogDetail" ColumnName="ExceptionLogDetail" />
+                <ScalarProperty Name="ApiMethodName" ColumnName="ApiMethodName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PaidUsers">
+            <EntityTypeMapping TypeName="ReportDataModel.PaidUser">
+              <MappingFragment StoreEntitySet="PaidUsers">
+                <ScalarProperty Name="Old_OrderId" ColumnName="Old_OrderId" />
+                <ScalarProperty Name="OldOrderId" ColumnName="OldOrderId" />
+                <ScalarProperty Name="IsCoupenUpdate" ColumnName="IsCoupenUpdate" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="PriceRange" ColumnName="PriceRange" />
+                <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="IsRepeatUser" ColumnName="IsRepeatUser" />
+                <ScalarProperty Name="IsTestUser" ColumnName="IsTestUser" />
+                <ScalarProperty Name="UtmId" ColumnName="UtmId" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+                <ScalarProperty Name="OrderType" ColumnName="OrderType" />
+                <ScalarProperty Name="BuyerMobileNo" ColumnName="BuyerMobileNo" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="BuyerEmail" ColumnName="BuyerEmail" />
+                <ScalarProperty Name="BuyerLastName" ColumnName="BuyerLastName" />
+                <ScalarProperty Name="BuyerFirstName" ColumnName="BuyerFirstName" />
+                <ScalarProperty Name="OrderStatus" ColumnName="OrderStatus" />
+                <ScalarProperty Name="NetTotalAmount" ColumnName="NetTotalAmount" />
+                <ScalarProperty Name="TaxTotalAmount" ColumnName="TaxTotalAmount" />
+                <ScalarProperty Name="DiscountAmount" ColumnName="DiscountAmount" />
+                <ScalarProperty Name="SaleAmount" ColumnName="SaleAmount" />
+                <ScalarProperty Name="TaxAmount" ColumnName="TaxAmount" />
+                <ScalarProperty Name="CouponAmount" ColumnName="CouponAmount" />
+                <ScalarProperty Name="ProductGrossRevenue" ColumnName="ProductGrossRevenue" />
+                <ScalarProperty Name="ProductNetRevenue" ColumnName="ProductNetRevenue" />
+                <ScalarProperty Name="OrderQty" ColumnName="OrderQty" />
+                <ScalarProperty Name="OrderItemType" ColumnName="OrderItemType" />
+                <ScalarProperty Name="OrderItemName" ColumnName="OrderItemName" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="UserLogin" ColumnName="UserLogin" />
+                <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="CouponCode" ColumnName="CouponCode" />
+                <ScalarProperty Name="CouponId" ColumnName="CouponId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UtilUsers">
+            <EntityTypeMapping TypeName="ReportDataModel.UtilUser">
+              <MappingFragment StoreEntitySet="UtilUsers">
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="UserRole" ColumnName="UserRole" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WinServiceConfigs">
+            <EntityTypeMapping TypeName="ReportDataModel.WinServiceConfig">
+              <MappingFragment StoreEntitySet="WinServiceConfig">
+                <ScalarProperty Name="ExecutionInterval" ColumnName="ExecutionInterval" />
+                <ScalarProperty Name="ExecutionTime" ColumnName="ExecutionTime" />
+                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetUTMList" FunctionName="ReportDataModel.Store.sp_GetUTMList">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetUTMList_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UTMId" ColumnName="UTMId" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="Campaign" ColumnName="Campaign" />
+                <ScalarProperty Name="UTMCategory" ColumnName="UTMCategory" />
+                <ScalarProperty Name="UTMSource" ColumnName="UTMSource" />
+                <ScalarProperty Name="UTMMedium" ColumnName="UTMMedium" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="UTMDate" ColumnName="UTMDate" />
+                <ScalarProperty Name="UTMLink" ColumnName="UTMLink" />
+                <ScalarProperty Name="UTMDepartment" ColumnName="UTMDepartment" />
+                <ScalarProperty Name="WebPage" ColumnName="WebPage" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="MooveActivityLogs">
+            <EntityTypeMapping TypeName="ReportDataModel.MooveActivityLog">
+              <MappingFragment StoreEntitySet="MooveActivityLog">
+                <ScalarProperty Name="Old_ActivityId" ColumnName="Old_ActivityId" />
+                <ScalarProperty Name="TempFieldUpdate" ColumnName="TempFieldUpdate" />
+                <ScalarProperty Name="Temp_Status" ColumnName="Temp_Status" />
+                <ScalarProperty Name="IsTestUser" ColumnName="IsTestUser" />
+                <ScalarProperty Name="UserSessionId" ColumnName="UserSessionId" />
+                <ScalarProperty Name="PostTitle" ColumnName="PostTitle" />
+                <ScalarProperty Name="TimeSpent" ColumnName="TimeSpent" />
+                <ScalarProperty Name="PostType" ColumnName="PostType" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="UtmId" ColumnName="UtmId" />
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="Device" ColumnName="Device" />
+                <ScalarProperty Name="UtmCampaign" ColumnName="UtmCampaign" />
+                <ScalarProperty Name="UtmMedium" ColumnName="UtmMedium" />
+                <ScalarProperty Name="UtmSource" ColumnName="UtmSource" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="Permalink" ColumnName="Permalink" />
+                <ScalarProperty Name="Referer" ColumnName="Referer" />
+                <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+                <ScalarProperty Name="UserIp" ColumnName="UserIp" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="VisitDate" ColumnName="VisitDate" />
+                <ScalarProperty Name="PostId" ColumnName="PostId" />
+                <ScalarProperty Name="ActivityId" ColumnName="ActivityId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProcessPartners">
+            <EntityTypeMapping TypeName="ReportDataModel.ProcessPartner">
+              <MappingFragment StoreEntitySet="ProcessPartner">
+                <ScalarProperty Name="BitrixContactId" ColumnName="BitrixContactId" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="EventLink" ColumnName="EventLink" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="ContactPerson" ColumnName="ContactPerson" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Committe" ColumnName="Committe" />
+                <ScalarProperty Name="College" ColumnName="College" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TataInbounds">
+            <EntityTypeMapping TypeName="ReportDataModel.TataInbound">
+              <MappingFragment StoreEntitySet="TataInbound">
+                <ScalarProperty Name="MobileNoForMatching" ColumnName="MobileNoForMatching" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="LeadStatus" ColumnName="LeadStatus" />
+                <ScalarProperty Name="BitrixLeadId" ColumnName="BitrixLeadId" />
+                <ScalarProperty Name="DealStatus" ColumnName="DealStatus" />
+                <ScalarProperty Name="BitrixDealId" ColumnName="BitrixDealId" />
+                <ScalarProperty Name="ReasonKey" ColumnName="ReasonKey" />
+                <ScalarProperty Name="Operator" ColumnName="Operator" />
+                <ScalarProperty Name="Circle" ColumnName="Circle" />
+                <ScalarProperty Name="Recording" ColumnName="Recording" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="HangupCause" ColumnName="HangupCause" />
+                <ScalarProperty Name="OutboundDuration" ColumnName="OutboundDuration" />
+                <ScalarProperty Name="InboundDuration" ColumnName="InboundDuration" />
+                <ScalarProperty Name="CallDuration" ColumnName="CallDuration" />
+                <ScalarProperty Name="NoAnsweredByAgent" ColumnName="NoAnsweredByAgent" />
+                <ScalarProperty Name="AnsweredByAgent" ColumnName="AnsweredByAgent" />
+                <ScalarProperty Name="Department" ColumnName="Department" />
+                <ScalarProperty Name="AutoAttended" ColumnName="AutoAttended" />
+                <ScalarProperty Name="MyNo" ColumnName="MyNo" />
+                <ScalarProperty Name="ClientNo" ColumnName="ClientNo" />
+                <ScalarProperty Name="CallDateTime" ColumnName="CallDateTime" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TataOutbounds">
+            <EntityTypeMapping TypeName="ReportDataModel.TataOutbound">
+              <MappingFragment StoreEntitySet="TataOutbound">
+                <ScalarProperty Name="MobileNoForMatching" ColumnName="MobileNoForMatching" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="LeadStatus" ColumnName="LeadStatus" />
+                <ScalarProperty Name="BitrixLeadId" ColumnName="BitrixLeadId" />
+                <ScalarProperty Name="DealStatus" ColumnName="DealStatus" />
+                <ScalarProperty Name="BitrixDealId" ColumnName="BitrixDealId" />
+                <ScalarProperty Name="AgentOnCallTime" ColumnName="AgentOnCallTime" />
+                <ScalarProperty Name="AgentName" ColumnName="AgentName" />
+                <ScalarProperty Name="ReasonKey" ColumnName="ReasonKey" />
+                <ScalarProperty Name="Operator" ColumnName="Operator" />
+                <ScalarProperty Name="Circle" ColumnName="Circle" />
+                <ScalarProperty Name="Recording" ColumnName="Recording" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="HangupCause" ColumnName="HangupCause" />
+                <ScalarProperty Name="OutboundDuration" ColumnName="OutboundDuration" />
+                <ScalarProperty Name="InboundDuration" ColumnName="InboundDuration" />
+                <ScalarProperty Name="CallDuration" ColumnName="CallDuration" />
+                <ScalarProperty Name="MyNo" ColumnName="MyNo" />
+                <ScalarProperty Name="ClientNo" ColumnName="ClientNo" />
+                <ScalarProperty Name="CallDateTime" ColumnName="CallDateTime" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventMasters">
+            <EntityTypeMapping TypeName="ReportDataModel.EventMaster">
+              <MappingFragment StoreEntitySet="EventMaster">
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="PaidUsers" ColumnName="PaidUsers" />
+                <ScalarProperty Name="RegisteredUserForEvent" ColumnName="RegisteredUserForEvent" />
+                <ScalarProperty Name="PageVisitRegisteredUsers" ColumnName="PageVisitRegisteredUsers" />
+                <ScalarProperty Name="PageVisit" ColumnName="PageVisit" />
+                <ScalarProperty Name="Enddate" ColumnName="Enddate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="OldPageURL" ColumnName="OldPageURL" />
+                <ScalarProperty Name="PageURL" ColumnName="PageURL" />
+                <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+                <ScalarProperty Name="EventType" ColumnName="EventType" />
+                <ScalarProperty Name="EventStatus" ColumnName="EventStatus" />
+                <ScalarProperty Name="EventTitle" ColumnName="EventTitle" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventQuizs">
+            <EntityTypeMapping TypeName="ReportDataModel.EventQuiz">
+              <MappingFragment StoreEntitySet="EventQuiz">
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="UserRating" ColumnName="UserRating" />
+                <ScalarProperty Name="Question5" ColumnName="Question5" />
+                <ScalarProperty Name="Question4" ColumnName="Question4" />
+                <ScalarProperty Name="Question3" ColumnName="Question3" />
+                <ScalarProperty Name="Question2" ColumnName="Question2" />
+                <ScalarProperty Name="Question1" ColumnName="Question1" />
+                <ScalarProperty Name="SelectQuizType" ColumnName="SelectQuizType" />
+                <ScalarProperty Name="QuizType" ColumnName="QuizType" />
+                <ScalarProperty Name="College" ColumnName="College" />
+                <ScalarProperty Name="CurrentStatus" ColumnName="CurrentStatus" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="LoginEmail" ColumnName="LoginEmail" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetEventFeedback" FunctionName="ReportDataModel.Store.sp_GetEventFeedback">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetEventFeedback_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="LoginEmail" ColumnName="LoginEmail" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="College" ColumnName="College" />
+                <ScalarProperty Name="Stream" ColumnName="Stream" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="FBITP" ColumnName="FBITP" />
+                <ScalarProperty Name="FBITE" ColumnName="FBITE" />
+                <ScalarProperty Name="FBBC" ColumnName="FBBC" />
+                <ScalarProperty Name="FinalStatus" ColumnName="FinalStatus" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetFeedBackSummary" FunctionName="ReportDataModel.Store.sp_GetFeedBackSummary">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetFeedBackSummary_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FBITP" ColumnName="FBITP" />
+                <ScalarProperty Name="FBITE" ColumnName="FBITE" />
+                <ScalarProperty Name="FBBC" ColumnName="FBBC" />
+                <ScalarProperty Name="QuizStatus" ColumnName="QuizStatus" />
+                <ScalarProperty Name="FinalStatus" ColumnName="FinalStatus" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="College" ColumnName="College" />
+                <ScalarProperty Name="PersuingYear" ColumnName="PersuingYear" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="EventTitle" ColumnName="EventTitle" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetEventQuizList" FunctionName="ReportDataModel.Store.sp_GetEventQuizList">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetEventQuizList_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="LoginEmail" ColumnName="LoginEmail" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="CurrentStatus" ColumnName="CurrentStatus" />
+                <ScalarProperty Name="College" ColumnName="College" />
+                <ScalarProperty Name="UserRating" ColumnName="UserRating" />
+                <ScalarProperty Name="SelectQuizType" ColumnName="SelectQuizType" />
+                <ScalarProperty Name="Question1" ColumnName="Question1" />
+                <ScalarProperty Name="Question2" ColumnName="Question2" />
+                <ScalarProperty Name="Question3" ColumnName="Question3" />
+                <ScalarProperty Name="Question4" ColumnName="Question4" />
+                <ScalarProperty Name="Question5" ColumnName="Question5" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="FeedbackSummaries">
+            <EntityTypeMapping TypeName="ReportDataModel.FeedbackSummary">
+              <MappingFragment StoreEntitySet="FeedbackSummary">
+                <ScalarProperty Name="Day5FBBC" ColumnName="Day5FBBC" />
+                <ScalarProperty Name="Day5FBITE" ColumnName="Day5FBITE" />
+                <ScalarProperty Name="Day5FBITP" ColumnName="Day5FBITP" />
+                <ScalarProperty Name="IsJioAttendiee5" ColumnName="IsJioAttendiee5" />
+                <ScalarProperty Name="IntGeoIndandLaw" ColumnName="IntGeoIndandLaw" />
+                <ScalarProperty Name="IntCopyrightLaw" ColumnName="IntCopyrightLaw" />
+                <ScalarProperty Name="InTIntTaxationLaw" ColumnName="InTIntTaxationLaw" />
+                <ScalarProperty Name="InToPCompetitionLaw" ColumnName="InToPCompetitionLaw" />
+                <ScalarProperty Name="InToPWhiteCrimeIndLaw" ColumnName="InToPWhiteCrimeIndLaw" />
+                <ScalarProperty Name="InToPTrademarkLaw" ColumnName="InToPTrademarkLaw" />
+                <ScalarProperty Name="InToPPatentLaw" ColumnName="InToPPatentLaw" />
+                <ScalarProperty Name="InToPCompanyLaw" ColumnName="InToPCompanyLaw" />
+                <ScalarProperty Name="InToPContractLaw" ColumnName="InToPContractLaw" />
+                <ScalarProperty Name="InToPWhiteCollarCrime" ColumnName="InToPWhiteCollarCrime" />
+                <ScalarProperty Name="InToPCorRes" ColumnName="InToPCorRes" />
+                <ScalarProperty Name="InToPNotInt" ColumnName="InToPNotInt" />
+                <ScalarProperty Name="PollIntenttoByingCapacityDay4" ColumnName="PollIntenttoByingCapacityDay4" />
+                <ScalarProperty Name="PollIntenttoByingCapacityDay3" ColumnName="PollIntenttoByingCapacityDay3" />
+                <ScalarProperty Name="PollIntenttoByingCapacityDay2" ColumnName="PollIntenttoByingCapacityDay2" />
+                <ScalarProperty Name="PollIntenttoByingCapacityDay1" ColumnName="PollIntenttoByingCapacityDay1" />
+                <ScalarProperty Name="PollIntenttoPurchaseDay1" ColumnName="PollIntenttoPurchaseDay1" />
+                <ScalarProperty Name="PollIntenttoEngageDay1" ColumnName="PollIntenttoEngageDay1" />
+                <ScalarProperty Name="TempMobno" ColumnName="TempMobno" />
+                <ScalarProperty Name="IsFillFeedback" ColumnName="IsFillFeedback" />
+                <ScalarProperty Name="EnrollMentorship" ColumnName="EnrollMentorship" />
+                <ScalarProperty Name="FinalFBBC" ColumnName="FinalFBBC" />
+                <ScalarProperty Name="FinalPollByingCapacity" ColumnName="FinalPollByingCapacity" />
+                <ScalarProperty Name="istempStatus" ColumnName="istempStatus" />
+                <ScalarProperty Name="isUpdate" ColumnName="isUpdate" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="IsTestUser" ColumnName="IsTestUser" />
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="Device" ColumnName="Device" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="EventTitle" ColumnName="EventTitle" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="PursuingYear" ColumnName="PursuingYear" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Stream" ColumnName="Stream" />
+                <ScalarProperty Name="College" ColumnName="College" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="BuyingCapacitylByPhone" ColumnName="BuyingCapacitylByPhone" />
+                <ScalarProperty Name="PollIntenttoPurchaseDay4" ColumnName="PollIntenttoPurchaseDay4" />
+                <ScalarProperty Name="PollIntenttoEngageDay4" ColumnName="PollIntenttoEngageDay4" />
+                <ScalarProperty Name="PollIntenttoPurchaseDay3" ColumnName="PollIntenttoPurchaseDay3" />
+                <ScalarProperty Name="PollIntenttoEngageDay3" ColumnName="PollIntenttoEngageDay3" />
+                <ScalarProperty Name="PollIntenttoPurchaseDay2" ColumnName="PollIntenttoPurchaseDay2" />
+                <ScalarProperty Name="PollIntenttoEngageDay2" ColumnName="PollIntenttoEngageDay2" />
+                <ScalarProperty Name="FinalPollIntenttoPurchase" ColumnName="FinalPollIntenttoPurchase" />
+                <ScalarProperty Name="FinalPollIntenttoEngage" ColumnName="FinalPollIntenttoEngage" />
+                <ScalarProperty Name="FinalStatus" ColumnName="FinalStatus" />
+                <ScalarProperty Name="QuizStatus" ColumnName="QuizStatus" />
+                <ScalarProperty Name="Day4FBBC" ColumnName="Day4FBBC" />
+                <ScalarProperty Name="Day4FBITE" ColumnName="Day4FBITE" />
+                <ScalarProperty Name="Day4FBITP" ColumnName="Day4FBITP" />
+                <ScalarProperty Name="Day3FBBC" ColumnName="Day3FBBC" />
+                <ScalarProperty Name="Day3FBITE" ColumnName="Day3FBITE" />
+                <ScalarProperty Name="Day3FBITP" ColumnName="Day3FBITP" />
+                <ScalarProperty Name="Day2FBBC" ColumnName="Day2FBBC" />
+                <ScalarProperty Name="Day2FBITE" ColumnName="Day2FBITE" />
+                <ScalarProperty Name="Day2FBITP" ColumnName="Day2FBITP" />
+                <ScalarProperty Name="Day1FBBC" ColumnName="Day1FBBC" />
+                <ScalarProperty Name="Day1FBITE" ColumnName="Day1FBITE" />
+                <ScalarProperty Name="Day1FBITP" ColumnName="Day1FBITP" />
+                <ScalarProperty Name="FinalFBITE" ColumnName="FinalFBITE" />
+                <ScalarProperty Name="FinalFBITP" ColumnName="FinalFBITP" />
+                <ScalarProperty Name="IsJioAttendiee4" ColumnName="IsJioAttendiee4" />
+                <ScalarProperty Name="IsJioAttendiee3" ColumnName="IsJioAttendiee3" />
+                <ScalarProperty Name="IsJioAttendiee2" ColumnName="IsJioAttendiee2" />
+                <ScalarProperty Name="IsJioAttendiee1" ColumnName="IsJioAttendiee1" />
+                <ScalarProperty Name="IsRegisteredUser" ColumnName="IsRegisteredUser" />
+                <ScalarProperty Name="IsEventUser" ColumnName="IsEventUser" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MailModoCampaignMasters">
+            <EntityTypeMapping TypeName="ReportDataModel.MailModoCampaignMaster">
+              <MappingFragment StoreEntitySet="MailModoCampaignMaster">
+                <ScalarProperty Name="IsFiled" ColumnName="IsFiled" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MailmodoCampaignEmails">
+            <EntityTypeMapping TypeName="ReportDataModel.MailmodoCampaignEmail">
+              <MappingFragment StoreEntitySet="MailmodoCampaignEmail">
+                <ScalarProperty Name="Userid" ColumnName="Userid" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+                <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="Link" ColumnName="Link" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+                <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MailmodoNotProcesseds">
+            <EntityTypeMapping TypeName="ReportDataModel.MailmodoNotProcessed">
+              <MappingFragment StoreEntitySet="MailmodoNotProcessed">
+                <ScalarProperty Name="Tobedelet" ColumnName="Tobedelet" />
+                <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+                <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="Link" ColumnName="Link" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+                <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MailmodoTransactionals">
+            <EntityTypeMapping TypeName="ReportDataModel.MailmodoTransactional">
+              <MappingFragment StoreEntitySet="MailmodoTransactional">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+                <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="Link" ColumnName="Link" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+                <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MailModoQueues">
+            <EntityTypeMapping TypeName="ReportDataModel.MailModoQueue">
+              <MappingFragment StoreEntitySet="MailModoQueue">
+                <ScalarProperty Name="IsExitinMaster" ColumnName="IsExitinMaster" />
+                <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+                <ScalarProperty Name="IsExitCampaignEmail" ColumnName="IsExitCampaignEmail" />
+                <ScalarProperty Name="Tobedelet" ColumnName="Tobedelet" />
+                <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="Link" ColumnName="Link" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+                <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Feedbacks">
+            <EntityTypeMapping TypeName="ReportDataModel.Feedback">
+              <MappingFragment StoreEntitySet="Feedback">
+                <ScalarProperty Name="IntGeoIndandLaw" ColumnName="IntGeoIndandLaw" />
+                <ScalarProperty Name="IntCopyrightLaw" ColumnName="IntCopyrightLaw" />
+                <ScalarProperty Name="InTIntTaxationLaw" ColumnName="InTIntTaxationLaw" />
+                <ScalarProperty Name="InToPCompetitionLaw" ColumnName="InToPCompetitionLaw" />
+                <ScalarProperty Name="InToPWhiteCrimeIndLaw" ColumnName="InToPWhiteCrimeIndLaw" />
+                <ScalarProperty Name="InToPTrademarkLaw" ColumnName="InToPTrademarkLaw" />
+                <ScalarProperty Name="InToPPatentLaw" ColumnName="InToPPatentLaw" />
+                <ScalarProperty Name="InToPCompanyLaw" ColumnName="InToPCompanyLaw" />
+                <ScalarProperty Name="InToPContractLaw" ColumnName="InToPContractLaw" />
+                <ScalarProperty Name="InToPWhiteCollarCrime" ColumnName="InToPWhiteCollarCrime" />
+                <ScalarProperty Name="InToPCorRes" ColumnName="InToPCorRes" />
+                <ScalarProperty Name="InToPNotInt" ColumnName="InToPNotInt" />
+                <ScalarProperty Name="EnrollMentorship" ColumnName="EnrollMentorship" />
+                <ScalarProperty Name="Prospectivecareerpath" ColumnName="Prospectivecareerpath" />
+                <ScalarProperty Name="ForeignLLMGuidance" ColumnName="ForeignLLMGuidance" />
+                <ScalarProperty Name="Availscholarship" ColumnName="Availscholarship" />
+                <ScalarProperty Name="FinanciallyWeaker" ColumnName="FinanciallyWeaker" />
+                <ScalarProperty Name="IntershipAssistence" ColumnName="IntershipAssistence" />
+                <ScalarProperty Name="ActivityCertificate" ColumnName="ActivityCertificate" />
+                <ScalarProperty Name="ActivityCareer" ColumnName="ActivityCareer" />
+                <ScalarProperty Name="ActivityResource" ColumnName="ActivityResource" />
+                <ScalarProperty Name="ActivityPrice" ColumnName="ActivityPrice" />
+                <ScalarProperty Name="PursuingYear" ColumnName="PursuingYear" />
+                <ScalarProperty Name="Stream" ColumnName="Stream" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="FinalStatus" ColumnName="FinalStatus" />
+                <ScalarProperty Name="FBBC" ColumnName="FBBC" />
+                <ScalarProperty Name="FBITE" ColumnName="FBITE" />
+                <ScalarProperty Name="FBITP" ColumnName="FBITP" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="LedXNewsletter" ColumnName="LedXNewsletter" />
+                <ScalarProperty Name="Experience" ColumnName="Experience" />
+                <ScalarProperty Name="InterestedConsultation" ColumnName="InterestedConsultation" />
+                <ScalarProperty Name="InterestedAssistance" ColumnName="InterestedAssistance" />
+                <ScalarProperty Name="InterestedMentorship" ColumnName="InterestedMentorship" />
+                <ScalarProperty Name="InterestedCertified" ColumnName="InterestedCertified" />
+                <ScalarProperty Name="InterestedDemo" ColumnName="InterestedDemo" />
+                <ScalarProperty Name="HearAboutUs" ColumnName="HearAboutUs" />
+                <ScalarProperty Name="Recommend" ColumnName="Recommend" />
+                <ScalarProperty Name="Informative" ColumnName="Informative" />
+                <ScalarProperty Name="Activity" ColumnName="Activity" />
+                <ScalarProperty Name="TopicDefinitelyNot" ColumnName="TopicDefinitelyNot" />
+                <ScalarProperty Name="TopicProbablyNot" ColumnName="TopicProbablyNot" />
+                <ScalarProperty Name="TopicMay" ColumnName="TopicMay" />
+                <ScalarProperty Name="TopicProbably" ColumnName="TopicProbably" />
+                <ScalarProperty Name="TopicDefinitely" ColumnName="TopicDefinitely" />
+                <ScalarProperty Name="LogisticsService" ColumnName="LogisticsService" />
+                <ScalarProperty Name="LogisticsLearning" ColumnName="LogisticsLearning" />
+                <ScalarProperty Name="LogisticsCoordination" ColumnName="LogisticsCoordination" />
+                <ScalarProperty Name="LogisticsPlateform" ColumnName="LogisticsPlateform" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="College" ColumnName="College" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="LoginEmail" ColumnName="LoginEmail" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AMPQueues">
+            <EntityTypeMapping TypeName="ReportDataModel.AMPQueue">
+              <MappingFragment StoreEntitySet="AMPQueue">
+                <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="Field5" ColumnName="Field5" />
+                <ScalarProperty Name="Field4" ColumnName="Field4" />
+                <ScalarProperty Name="Field3" ColumnName="Field3" />
+                <ScalarProperty Name="Field2" ColumnName="Field2" />
+                <ScalarProperty Name="Field1" ColumnName="Field1" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="LeadId" ColumnName="LeadId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RegisteredUsers">
+            <EntityTypeMapping TypeName="ReportDataModel.RegisteredUser">
+              <MappingFragment StoreEntitySet="RegisteredUsers">
+                <ScalarProperty Name="Old_UserId" ColumnName="Old_UserId" />
+                <ScalarProperty Name="OldLastActiveDate" ColumnName="OldLastActiveDate" />
+                <ScalarProperty Name="UserSource" ColumnName="UserSource" />
+                <ScalarProperty Name="IsDuplicateMobileNo" ColumnName="IsDuplicateMobileNo" />
+                <ScalarProperty Name="MobileNoForMatching" ColumnName="MobileNoForMatching" />
+                <ScalarProperty Name="BackUpMobileNo" ColumnName="BackUpMobileNo" />
+                <ScalarProperty Name="MailModoStatus" ColumnName="MailModoStatus" />
+                <ScalarProperty Name="MailModoCampaignId" ColumnName="MailModoCampaignId" />
+                <ScalarProperty Name="MailModoCampaignName" ColumnName="MailModoCampaignName" />
+                <ScalarProperty Name="IsFacebookAdupdate" ColumnName="IsFacebookAdupdate" />
+                <ScalarProperty Name="IsCoupenUpdate" ColumnName="IsCoupenUpdate" />
+                <ScalarProperty Name="ledxUtmUpdate" ColumnName="ledxUtmUpdate" />
+                <ScalarProperty Name="IsPhoneupdate" ColumnName="IsPhoneupdate" />
+                <ScalarProperty Name="Temp_status" ColumnName="Temp_status" />
+                <ScalarProperty Name="BitrixContactStatus" ColumnName="BitrixContactStatus" />
+                <ScalarProperty Name="BitrixContactId" ColumnName="BitrixContactId" />
+                <ScalarProperty Name="UtmOwner" ColumnName="UtmOwner" />
+                <ScalarProperty Name="BitrixLeadId" ColumnName="BitrixLeadId" />
+                <ScalarProperty Name="BitrixLeadUpdate" ColumnName="BitrixLeadUpdate" />
+                <ScalarProperty Name="BitrixLeadAdd" ColumnName="BitrixLeadAdd" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Domicile" ColumnName="Domicile" />
+                <ScalarProperty Name="AIRRange" ColumnName="AIRRange" />
+                <ScalarProperty Name="ScoreRange" ColumnName="ScoreRange" />
+                <ScalarProperty Name="AllIndiaRank" ColumnName="AllIndiaRank" />
+                <ScalarProperty Name="YearOfAttempt" ColumnName="YearOfAttempt" />
+                <ScalarProperty Name="SourceInfo" ColumnName="SourceInfo" />
+                <ScalarProperty Name="Source" ColumnName="Source" />
+                <ScalarProperty Name="ExternalSource" ColumnName="ExternalSource" />
+                <ScalarProperty Name="InternalSource" ColumnName="InternalSource" />
+                <ScalarProperty Name="AreadOfInterest" ColumnName="AreadOfInterest" />
+                <ScalarProperty Name="Stream" ColumnName="Stream" />
+                <ScalarProperty Name="College" ColumnName="College" />
+                <ScalarProperty Name="Organization" ColumnName="Organization" />
+                <ScalarProperty Name="PursuingYear" ColumnName="PursuingYear" />
+                <ScalarProperty Name="Program" ColumnName="Program" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+                <ScalarProperty Name="DOB" ColumnName="DOB" />
+                <ScalarProperty Name="BitrixFields" ColumnName="BitrixFields" />
+                <ScalarProperty Name="BitrixUpdate" ColumnName="BitrixUpdate" />
+                <ScalarProperty Name="BitrixAdd" ColumnName="BitrixAdd" />
+                <ScalarProperty Name="Status_Check" ColumnName="Status_Check" />
+                <ScalarProperty Name="BitrixId" ColumnName="BitrixId" />
+                <ScalarProperty Name="CertificateSent" ColumnName="CertificateSent" />
+                <ScalarProperty Name="IsPaid" ColumnName="IsPaid" />
+                <ScalarProperty Name="IsTestUser" ColumnName="IsTestUser" />
+                <ScalarProperty Name="UTMDepartment" ColumnName="UTMDepartment" />
+                <ScalarProperty Name="UTmCategory" ColumnName="UTmCategory" />
+                <ScalarProperty Name="UtmSource" ColumnName="UtmSource" />
+                <ScalarProperty Name="UtmCampaign" ColumnName="UtmCampaign" />
+                <ScalarProperty Name="UtmMedium" ColumnName="UtmMedium" />
+                <ScalarProperty Name="UtmId" ColumnName="UtmId" />
+                <ScalarProperty Name="LastActiveDate" ColumnName="LastActiveDate" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="PostCode" ColumnName="PostCode" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="UserLogin" ColumnName="UserLogin" />
+                <ScalarProperty Name="RegistrationDate" ColumnName="RegistrationDate" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetMailModoCampaignMasterList" FunctionName="ReportDataModel.Store.sp_GetMailModoCampaignMasterList">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetMailModoCampaignMasterList_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetRegisteredUsersList" FunctionName="ReportDataModel.Store.sp_GetRegisteredUsersList">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetRegisteredUsersList_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetMailmodoTransactionalList" FunctionName="ReportDataModel.Store.sp_GetMailmodoTransactionalList">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetMailmodoTransactionalList_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="LeadEmail" ColumnName="LeadEmail" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="EmailIdentifier" ColumnName="EmailIdentifier" />
+                <ScalarProperty Name="EmailType" ColumnName="EmailType" />
+                <ScalarProperty Name="Link" ColumnName="Link" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="IsHardBounce" ColumnName="IsHardBounce" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="UserCarts">
+            <EntityTypeMapping TypeName="ReportDataModel.UserCart">
+              <MappingFragment StoreEntitySet="UserCart">
+                <ScalarProperty Name="Old_CartId" ColumnName="Old_CartId" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ProductPrice" ColumnName="ProductPrice" />
+                <ScalarProperty Name="ProductQty" ColumnName="ProductQty" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="ItemType" ColumnName="ItemType" />
+                <ScalarProperty Name="CartKey" ColumnName="CartKey" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="CartId" ColumnName="CartId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="rep_count">
+            <EntityTypeMapping TypeName="ReportDataModel.rep_count">
+              <MappingFragment StoreEntitySet="rep_count">
+                <ScalarProperty Name="today" ColumnName="today" />
+                <ScalarProperty Name="yesterday" ColumnName="yesterday" />
+                <ScalarProperty Name="WTD" ColumnName="WTD" />
+                <ScalarProperty Name="MTD" ColumnName="MTD" />
+                <ScalarProperty Name="QTD" ColumnName="QTD" />
+                <ScalarProperty Name="YTD" ColumnName="YTD" />
+                <ScalarProperty Name="LTD" ColumnName="LTD" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SummaryReportCnt" FunctionName="ReportDataModel.Store.SummaryReportCnt" />
+          <FunctionImportMapping FunctionImportName="sp_GetRegUsersDetailReport" FunctionName="ReportDataModel.Store.sp_GetRegUsersDetailReport">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetRegUsersDetailReport_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Regdate" ColumnName="Regdate" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="registrationdate" ColumnName="registrationdate" />
+                <ScalarProperty Name="useremail" ColumnName="useremail" />
+                <ScalarProperty Name="MobileNoForMatching" ColumnName="MobileNoForMatching" />
+                <ScalarProperty Name="Totaloutbounduser" ColumnName="Totaloutbounduser" />
+                <ScalarProperty Name="Totalinbounduser" ColumnName="Totalinbounduser" />
+                <ScalarProperty Name="DuplicateMobileNo" ColumnName="DuplicateMobileNo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="LastSevenDaysRecords">
+            <EntityTypeMapping TypeName="ReportDataModel.LastSevenDaysRecord">
+              <MappingFragment StoreEntitySet="LastSevenDaysRecord">
+                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+                <ScalarProperty Name="DayNo" ColumnName="DayNo" />
+                <ScalarProperty Name="RecordCount" ColumnName="RecordCount" />
+                <ScalarProperty Name="DataDate" ColumnName="DataDate" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_LastSevenDaysRecord" FunctionName="ReportDataModel.Store.sp_LastSevenDaysRecord" />
+          <FunctionImportMapping FunctionImportName="sp_GetTataOutboundTranslListByUserid" FunctionName="ReportDataModel.Store.sp_GetTataOutboundTranslListByUserid">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ReportDataModel.sp_GetTataOutboundTranslListByUserid_Result">
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+                <ScalarProperty Name="NUMBER" ColumnName="NUMBER" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CallDateTime" ColumnName="CallDateTime" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="CallDuration" ColumnName="CallDuration" />
+                <ScalarProperty Name="InboundDuration" ColumnName="InboundDuration" />
+                <ScalarProperty Name="OutboundDuration" ColumnName="OutboundDuration" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="GamingAndGamblingBundleTGs">
+            <EntityTypeMapping TypeName="ReportDataModel.GamingAndGamblingBundleTG">
+              <MappingFragment StoreEntitySet="GamingAndGamblingBundleTG">
+                <ScalarProperty Name="isupdate" ColumnName="isupdate" />
+                <ScalarProperty Name="BitrixServerLeadid" ColumnName="BitrixServerLeadid" />
+                <ScalarProperty Name="PursuingYear" ColumnName="PursuingYear" />
+                <ScalarProperty Name="college" ColumnName="college" />
+                <ScalarProperty Name="DOB" ColumnName="DOB" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="StatusCurrent" ColumnName="StatusCurrent" />
+                <ScalarProperty Name="BitrixLeadid" ColumnName="BitrixLeadid" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="LeadDataID" ColumnName="LeadDataID" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FB_Master_Data">
+            <EntityTypeMapping TypeName="ReportDataModel.FB_Master_Data">
+              <MappingFragment StoreEntitySet="FB_Master_Data">
+                <ScalarProperty Name="StatusCurrent" ColumnName="StatusCurrent" />
+                <ScalarProperty Name="LeadDataid" ColumnName="LeadDataid" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="BitrixLeadid" ColumnName="BitrixLeadid" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="ContactNo" ColumnName="ContactNo" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CampaignName" ColumnName="CampaignName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UTMMasters">
+            <EntityTypeMapping TypeName="ReportDataModel.UTMMaster">
+              <MappingFragment StoreEntitySet="UTMMaster">
+                <ScalarProperty Name="TempUTMDate" ColumnName="TempUTMDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="WebPage" ColumnName="WebPage" />
+                <ScalarProperty Name="UTMDepartment" ColumnName="UTMDepartment" />
+                <ScalarProperty Name="UTMLink" ColumnName="UTMLink" />
+                <ScalarProperty Name="UTMDate" ColumnName="UTMDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="UTMMedium" ColumnName="UTMMedium" />
+                <ScalarProperty Name="UTMSource" ColumnName="UTMSource" />
+                <ScalarProperty Name="UTMCategory" ColumnName="UTMCategory" />
+                <ScalarProperty Name="Campaign" ColumnName="Campaign" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="BitlyRandomNo" ColumnName="BitlyRandomNo" />
+                <ScalarProperty Name="UTMId" ColumnName="UTMId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

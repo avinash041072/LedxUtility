@@ -1,0 +1,112 @@
+﻿@model LedxApp.Model.EventSummaryModel
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3> @TempData["data"]</h3>
+
+@using (Html.BeginForm("EventSummary", "Events", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmeventController" }))
+{
+    <div class="container">
+        <div class="loginform">
+            <div class="row">
+                <div class="col-md-2">
+                    <label class="m-t0">Final Status</label>
+                    @Html.DropDownListFor(x => x.FinalStatus, new List<SelectListItem>
+                        {
+                        new SelectListItem(){ Text= "Green", Value = "1"},
+                        new SelectListItem(){ Text= "Yellow", Value = "2"},
+                        new SelectListItem(){ Text= "Blue", Value = "3"},
+                        new SelectListItem(){ Text= "Red", Value = "4"}
+                        }, "Select", new { @class = "form-control" })
+
+                </div>
+
+                <div class="col-md-6">
+                    <label class="m-t0">IS Event User</label>
+                    @Html.DropDownListFor(x => x.ISEventUser, new List<SelectListItem>
+                       {
+                       new SelectListItem(){ Text= "Yes", Value = "1"},
+                       new SelectListItem(){ Text= "No", Value = "0"}
+                       }, "Select", new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="m-t0">Is Registered User</label>
+                    @Html.DropDownListFor(x => x.IsRegisteredUser, new List<SelectListItem>
+                       {
+                      new SelectListItem(){ Text= "Yes", Value = "1"},
+                       new SelectListItem(){ Text= "No", Value = "0"}
+                       }, "Select", new { @class = "form-control" })
+                </div>
+            </div>
+            @*<hr style="height:2px;border-width:0;color:gray;background-color:gray">*@
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="m-t0">Is Jio Attendees</label>
+                    @Html.DropDownListFor(x => x.IsJioAttendees, new List<SelectListItem>
+                       {
+                       new SelectListItem(){ Text= "Yes", Value = "1"},
+                           new SelectListItem(){ Text= "No", Value = "0"}
+                       }, "Select", new { @class = "form-control" })
+                </div>
+                <div class="col-md-2">
+                    <label>Seach</label>
+                    @Html.TextBoxFor(x => x.Search, new { maxlength = 100, @class = "form-control" })
+                </div>
+                <div class="col-md-2" style="margin-top:30px;">
+                    <label>&nbsp;</label>
+                    <input id="btnSearch" type="button" name="btnsearch" value="Search" class="btn btn-success" />
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-offset-12 col-sm-12 loginform" style="margin-top:10px;">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="grdControllerUpper">
+                            <table id="grdController" class="table table-striped jambo_table" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th style="display:none;"></th>
+                                        <th>
+                                            Final Status
+                                        </th>
+                                        <th>
+                                            Intent to Purchase
+                                        </th>
+                                        <th>
+                                            Intent to Engage
+                                        </th>
+                                        <th>
+                                            Full Name
+                                        </th>
+                                        <th>
+                                            Email
+                                        </th>
+                                        <th>
+                                            Phone
+                                        </th>
+                                        <th>
+                                            College
+                                        </th>
+                                        <th>
+                                            Event Name
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@section scripts{
+    @Scripts.Render("~/bundles/Events/EventSummary")
+}

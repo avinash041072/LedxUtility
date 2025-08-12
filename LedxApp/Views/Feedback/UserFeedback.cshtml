@@ -1,0 +1,489 @@
+﻿@model LedxApp.Model.FeedbackModel
+@{
+    ViewBag.Title = "Feedback";
+    Layout = null;
+}
+
+<link href="~/Content/custom.css" rel="stylesheet" />
+@Styles.Render("~/Content/css")
+@Scripts.Render("~/bundles/modernizr")
+@Scripts.Render("~/bundles/LayoutJs")
+
+<script type="text/javascript">
+    $(function () {
+
+        $('#btnSave').click(function () {
+
+            if ($('input[name="LogisticsPlateform"]:checked').val() == undefined) {
+                $('#ErrmsgLogistics').html("This question requires one response per row");
+            }
+            else if ($('input[name="LogisticsCoordination"]:checked').val() == undefined) {
+                $('#ErrmsgLogistics').html("This question requires one response per row");
+            }
+            else if ($('input[name="LogisticsLearning"]:checked').val() == undefined) {
+                $('#ErrmsgLogistics').html("This question requires one response per row");
+            }
+            else if ($('input[name="LogisticsService"]:checked').val() == undefined) {
+                $('#ErrmsgLogistics').html("This question requires one response per row");
+            }
+            else {
+                $('#ErrmsgLogistics').html("");
+            }
+
+            if ($('input[name="TopicDefinitely"]:checked').val() == undefined && $('input[name="TopicProbably"]:checked').val() == undefined && $('input[name="TopicMay"]:checked').val() == undefined && $('input[name="TopicProbablyNot"]:checked').val() == undefined && $('input[name="TopicDefinitelyNot"]:checked').val() == undefined) {
+                $('#Errmsglearningexperience').html("This is a required question");
+            }
+            else {
+                $('#Errmsglearningexperience').html("");
+            }
+
+            if ($('input[name="InterestedDemo"]:checked').val() == undefined && $('input[name="InterestedCertified"]:checked').val() == undefined && $('input[name="InterestedMentorship"]:checked').val() == undefined && $('input[name="InterestedAssistance"]:checked').val() == undefined && $('input[name="InterestedConsultation"]:checked').val() == undefined) {
+                $('#ErrmsgInterestedDemo').html("This is a required question");
+            }
+            else {
+                $('#ErrmsgInterestedDemo').html("");
+            }
+
+            $('#frmFeedbackController').submit();
+
+        });
+    })
+</script>
+
+
+
+
+@using (Html.BeginForm("UserFeedback", "Feedback", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmFeedbackController" }))
+{
+<div class="container">
+    <h2>Learner's Survey Form - Bootcamp on Mediation & Client Counselling</h2>
+    <h5>We look forward to your honest and valuable feedback and hope to enhance your experience quality with LedX in future.</h5>
+    <div class="loginform" style="margin-top:10px;">
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-3">
+                <input type="hidden" id="hfID" name="Id" />
+                <label>Email <em>*</em></label>
+                <div>
+                    @Html.TextBoxFor(x => x.Email, new { style = "width:100%" })
+
+                    <em> @Html.ValidationMessageFor(x => x.Email)</em>
+
+                </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-3">
+                <label>Full Name <em>*</em></label>
+                <div>
+                    @Html.TextBoxFor(x => x.FullName, new { style = "width:100%" })
+                    <em>@Html.ValidationMessageFor(x => x.FullName)</em>
+                </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-3">
+                <label>College/University/Institute <em>*</em></label>
+                <div>
+                    @Html.TextBoxFor(x => x.College, new { style = "width:100%" })
+                    <em>@Html.ValidationMessageFor(x => x.College)</em>
+                </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-3">
+                <label>Stream <em>*</em></label>
+                <div>
+
+                    @Html.TextBoxFor(x => x.Stream, new { style = "width:100%" })
+                    <em>@Html.ValidationMessageFor(x => x.Stream)</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-3">
+                <label>City <em>*</em></label>
+                <div>  @Html.TextBoxFor(x => x.City, new { style = "width:100%" })</div>
+                <em>@Html.ValidationMessageFor(x => x.City)</em>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-3">
+                <label>Please enter phone number <em>*</em></label>
+                <div>
+                    @Html.TextBoxFor(x => x.Phone, new { style = "width:100%" })
+                    <em>@Html.ValidationMessageFor(x => x.Phone)</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-md-12">
+                <label>
+                    How satisfied were you with the logistics? <em>*</em>
+                    <em> <label id="ErrmsgLogistics"></label></em>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 col-sm-3 col-md-2">
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                <label> Not Satisfied </label>
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                <label> Somewhat Satisfied </label>
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                <label> &nbsp; Satisfied </label>
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                <label> Very Satisfied </label>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col-xs-3 col-sm-3 col-md-2">
+                <label>
+                    Virtual Platform
+                </label>
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsPlateform, "Not Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsPlateform, "Somewhat Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsPlateform, "Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsPlateform, "Very Satisfied")
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 col-sm-3 col-md-2">
+                <label>
+                    Coordination by LedX
+
+                </label>
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsCoordination, "Not Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsCoordination, "Somewhat Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsCoordination, "Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsCoordination, "Very Satisfied")
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 col-sm-3 col-md-2">
+                <label>
+                    Learning & knowledge
+                </label>
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsLearning, "Not Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsLearning, "Somewhat Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsLearning, "Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsLearning, "Very Satisfied")
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 col-sm-3 col-md-2">
+                <label>
+                    Service experience
+                </label>
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsService, "Not Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsService, "Somewhat Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsService, "Satisfied")
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                @Html.RadioButtonFor(m => m.LogisticsService, "Very Satisfied")
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <label>
+                    How likely are you to purchase an advanced or add on learning experience on this topic. <em>*</em>
+                    <em> <label id="Errmsglearningexperience"></label></em>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.CheckBoxFor(m => m.TopicDefinitely) Definitely
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.CheckBoxFor(m => m.TopicProbably) Probably
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.CheckBoxFor(m => m.TopicMay) May or May not
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.CheckBoxFor(m => m.TopicProbablyNot) Probably not
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.CheckBoxFor(m => m.TopicDefinitelyNot) Definitely not
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-xs-6 col-sm-6 col-md-12">
+                <label>
+                    Which is the most relevant factor for you while deciding on enrolling for such activity? <em>*</em>
+                    <em>@Html.ValidationMessageFor(x => x.Activity)</em>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.Activity, "Price") Price
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.Activity, "Resource Person") Resource Person
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.Activity, "Hosting Platform") Hosting Platform
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.Activity, "Career Benefits") Career Benefits
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.Activity, "Customer Service") Customer Service
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.Activity, "Certificate Affiliation") Certificate Affiliation
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <label>
+                    How would you rate this session in terms of being innovative & informative <em>*</em>
+                    <em>@Html.ValidationMessageFor(x => x.Informative)</em>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 col-sm-2 col-md-1">
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 1 </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 2 </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 3 </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 4 </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 5 </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 col-sm-2 col-md-1">
+                <label> Poor </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Informative, "1")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Informative, "2")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Informative, "3")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Informative, "4")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Informative, "5")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> Excellent </label>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-md-12">
+                <label>
+                    How likely would you recommend this to a friend or colleague? <em>*</em>
+                    <em>@Html.ValidationMessageFor(x => x.Recommend)</em>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 col-sm-2 col-md-1">
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 1 </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 2 </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 3 </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 4 </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> 5 </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 col-sm-2 col-md-1">
+                <label> Never </label>
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Recommend, "1")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Recommend, "2")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Recommend, "3")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Recommend, "4")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                @Html.RadioButtonFor(m => m.Recommend, "5")
+            </div>
+            <div class="col-xs-1 col-sm-1 col-md-1">
+                <label> Absolutely </label>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-md-12">
+                <label>
+                    Where did you hear about us? <em>*</em>
+                    <em>@Html.ValidationMessageFor(x => x.HearAboutUs)</em>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.HearAboutUs, "Facebook") Facebook
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.HearAboutUs, "Instagram") Instagram
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.HearAboutUs, "LinkedIn") LinkedIn
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.HearAboutUs, "Email") Email
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2">
+                @Html.RadioButtonFor(m => m.HearAboutUs, "Through a friend") Through a friend
+            </div>
+            <div class="col-xs-6 col-sm-6  col-md-2">
+                @Html.RadioButtonFor(m => m.HearAboutUs, "Any other source") Any other source
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-md-12">
+                <label>
+                    Which of the following would you be interested in? <em>*</em>
+                    <em> <label id="ErrmsgInterestedDemo"></label></em>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-4">
+                @Html.CheckBoxFor(m => m.InterestedDemo) Demo session for LedX Online Certificate Courses
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-8">
+                @Html.CheckBoxFor(m => m.InterestedCertified) Certified Webinars, Workshops & Bootcamps by Industry Experts
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-4">
+                @Html.CheckBoxFor(m => m.InterestedMentorship) LedX Mentorship Programme
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-4">
+                @Html.CheckBoxFor(m => m.InterestedAssistance) Law School Assistance
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                @Html.CheckBoxFor(m => m.InterestedConsultation) Purchase Consultation - to help you choose the best available services/products for you
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-md-12">
+                <label>Please enter your experience with us. <em>*</em></label>
+                <em>@Html.ValidationMessageFor(x => x.Experience)</em>
+                <div>
+                    @Html.TextAreaFor(x => x.Experience, new { rows = 5, style = "width:100%" })
+                    @*@Html.TextBoxFor(x => x.Email, new { style = "width:100%" })*@
+                    @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-md-12">
+                <label>
+                    Do you want to receive LedX Newsletter, Reading Materials & Upcoming Activities Information <em>*</em>
+                    <em>@Html.ValidationMessageFor(x => x.LedXNewsletter)</em>
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-4 col-sm-4 col-md-2">
+                @Html.RadioButtonFor(m => m.LedXNewsletter, "Yes") Yes
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-2">
+                @Html.RadioButtonFor(m => m.LedXNewsletter, "No") No
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-2">
+                @Html.RadioButtonFor(m => m.LedXNewsletter, "Maybe") Maybe
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px;">
+            <div class="col-xs-12 col-sm-12 col-md-6;" style="text-align:center;">
+                <input id="btnSave" type="button" name="save" value="Sumbit" class="btn btn-success btn-lg" />
+            </div>
+
+        </div>
+    </div>
+</div>
+}
+
+

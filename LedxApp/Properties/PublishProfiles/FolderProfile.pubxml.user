@@ -1,0 +1,570 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\Pub</_PublishTargetUrl>
+    <History>True|2022-11-05T08:03:30.0378131Z;False|2022-05-24T23:12:07.1009331+05:30;False|2022-05-24T23:10:34.2926919+05:30;False|2022-05-24T23:08:58.0466162+05:30;</History>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="ApplicationInsights.config">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>04/19/2022 13:30:45</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.pdb">
+      <publishTime>04/19/2022 13:30:45</publishTime>
+    </File>
+    <File Include="bin/ApplicationInsights.config">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="bin/Bitrix.Lib.dll">
+      <publishTime>11/05/2022 12:45:58</publishTime>
+    </File>
+    <File Include="bin/Bitrix.Lib.pdb">
+      <publishTime>11/05/2022 12:45:58</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>04/19/2022 13:31:03</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.SqlServer.dll">
+      <publishTime>04/19/2022 13:31:03</publishTime>
+    </File>
+    <File Include="bin/LedxApp.Business.dll">
+      <publishTime>11/05/2022 12:45:48</publishTime>
+    </File>
+    <File Include="bin/LedxApp.Business.pdb">
+      <publishTime>11/05/2022 12:45:48</publishTime>
+    </File>
+    <File Include="bin/LedxApp.Data.dll">
+      <publishTime>11/05/2022 12:45:32</publishTime>
+    </File>
+    <File Include="bin/LedxApp.Data.dll.config">
+      <publishTime>11/05/2022 12:09:25</publishTime>
+    </File>
+    <File Include="bin/LedxApp.Data.pdb">
+      <publishTime>11/05/2022 12:45:32</publishTime>
+    </File>
+    <File Include="bin/LedxApp.dll">
+      <publishTime>11/05/2022 13:32:57</publishTime>
+    </File>
+    <File Include="bin/LedxApp.Model.dll">
+      <publishTime>11/05/2022 12:45:32</publishTime>
+    </File>
+    <File Include="bin/LedxApp.Model.pdb">
+      <publishTime>11/05/2022 12:45:32</publishTime>
+    </File>
+    <File Include="bin/LedxApp.pdb">
+      <publishTime>11/05/2022 13:32:57</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Agent.Intercept.dll">
+      <publishTime>04/19/2022 13:31:13</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.DependencyCollector.dll">
+      <publishTime>04/19/2022 13:31:13</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.PerfCounterCollector.dll">
+      <publishTime>04/19/2022 13:31:13</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.ServerTelemetryChannel.dll">
+      <publishTime>04/19/2022 13:31:14</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Web.dll">
+      <publishTime>04/19/2022 13:31:13</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.WindowsServer.dll">
+      <publishTime>04/19/2022 13:31:14</publishTime>
+    </File>
+    <File Include="bin/Microsoft.ApplicationInsights.dll">
+      <publishTime>04/19/2022 13:31:05</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>04/19/2022 13:31:16</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>04/19/2022 13:31:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe.config">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.rsp">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe.config">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.rsp">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.Scripting.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.Scripting.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.amd64.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.x86.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Win32.Primitives.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.AppContext.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Console.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.FileVersionInfo.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.Process.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.StackTrace.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.Compression.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.DriveInfo.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.Primitives.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.Pipes.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.AccessControl.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Claims.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Algorithms.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Encoding.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Primitives.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.X509Certificates.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Principal.Windows.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Text.Encoding.CodePages.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Threading.Thread.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.ValueTuple.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.ReaderWriter.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XmlDocument.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XPath.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XPath.XDocument.dll">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe.config">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.rsp">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>04/19/2022 13:31:44</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>04/19/2022 13:31:16</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>04/19/2022 13:31:15</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>04/19/2022 13:31:15</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>04/19/2022 13:31:15</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>04/19/2022 13:31:16</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>04/19/2022 13:31:16</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>04/19/2022 13:31:16</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>04/19/2022 13:31:51</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>05/21/2022 00:03:52</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>05/21/2022 00:03:52</publishTime>
+    </File>
+    <File Include="Content/colorbox.css">
+      <publishTime>05/23/2019 22:58:25</publishTime>
+    </File>
+    <File Include="Content/custom.css">
+      <publishTime>04/21/2022 18:49:39</publishTime>
+    </File>
+    <File Include="Content/custom.min.css">
+      <publishTime>05/23/2019 22:58:25</publishTime>
+    </File>
+    <File Include="Content/DataTables-1.10.12/images/Details_close.png">
+      <publishTime>05/23/2019 22:57:54</publishTime>
+    </File>
+    <File Include="Content/DataTables-1.10.12/images/Details_open.png">
+      <publishTime>05/23/2019 22:57:54</publishTime>
+    </File>
+    <File Include="Content/DataTables-1.10.12/images/loading.gif">
+      <publishTime>05/23/2019 22:57:54</publishTime>
+    </File>
+    <File Include="Content/DataTables-1.10.12/images/sort_asc.png">
+      <publishTime>05/23/2019 22:57:54</publishTime>
+    </File>
+    <File Include="Content/DataTables-1.10.12/images/sort_asc_disabled.png">
+      <publishTime>05/23/2019 22:57:54</publishTime>
+    </File>
+    <File Include="Content/DataTables-1.10.12/images/sort_both.png">
+      <publishTime>05/23/2019 22:57:54</publishTime>
+    </File>
+    <File Include="Content/DataTables-1.10.12/images/sort_desc.png">
+      <publishTime>05/23/2019 22:57:54</publishTime>
+    </File>
+    <File Include="Content/DataTables-1.10.12/images/sort_desc_disabled.png">
+      <publishTime>05/23/2019 22:57:54</publishTime>
+    </File>
+    <File Include="Content/datatables.min.css">
+      <publishTime>05/23/2019 22:58:25</publishTime>
+    </File>
+    <File Include="Content/dataTablesFontAwesome.css">
+      <publishTime>05/23/2019 22:58:25</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>10/17/2022 15:58:50</publishTime>
+    </File>
+    <File Include="Content/spectrum.css">
+      <publishTime>05/23/2019 22:58:38</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>05/22/2022 18:09:20</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>05/21/2022 00:03:52</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>05/21/2022 00:03:52</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>05/21/2022 00:03:52</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>05/21/2022 00:03:52</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>05/22/2022 18:09:20</publishTime>
+    </File>
+    <File Include="Images/back.jpg">
+      <publishTime>04/19/2022 13:30:38</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>05/21/2022 00:03:52</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>05/21/2022 00:03:52</publishTime>
+    </File>
+    <File Include="Scripts/datatables.min.js">
+      <publishTime>05/23/2019 22:58:42</publishTime>
+    </File>
+    <File Include="Scripts/daterangepicker.js">
+      <publishTime>05/23/2019 22:58:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/jquery.colorbox-min.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/jquery.colorbox.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/Common.js">
+      <publishTime>05/23/2019 22:58:38</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/Events/EventSummary.js">
+      <publishTime>06/16/2022 00:59:44</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/Events/Feedback.js">
+      <publishTime>06/16/2022 00:19:37</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/Events/Quiz.js">
+      <publishTime>06/17/2022 14:54:02</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/MailModo/MailModoList.js">
+      <publishTime>07/21/2022 14:19:31</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/MailModo/MailModoTransactionalList.js">
+      <publishTime>08/31/2022 16:09:45</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/RegUser/RegUserList.js">
+      <publishTime>08/12/2022 14:22:09</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/TataTele/TataOutboundList.js">
+      <publishTime>10/04/2022 17:54:15</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/TataTele/TataTeleList.js">
+      <publishTime>10/04/2022 17:54:15</publishTime>
+    </File>
+    <File Include="Scripts/PageScripts/UTM/UTMList.js">
+      <publishTime>05/31/2022 11:47:19</publishTime>
+    </File>
+    <File Include="Scripts/respond.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Scripts/respond.min.js">
+      <publishTime>05/23/2019 22:58:43</publishTime>
+    </File>
+    <File Include="Views/AutoComplete/Index.cshtml">
+      <publishTime>04/27/2022 17:30:37</publishTime>
+    </File>
+    <File Include="Views/BitrixData/AddContact.cshtml">
+      <publishTime>06/05/2022 12:38:36</publishTime>
+    </File>
+    <File Include="Views/BitrixData/Addevent.cshtml">
+      <publishTime>06/05/2022 12:38:36</publishTime>
+    </File>
+    <File Include="Views/BitrixData/AddLead.cshtml">
+      <publishTime>05/13/2022 21:20:56</publishTime>
+    </File>
+    <File Include="Views/BitrixData/AddleadCommentInbound.cshtml">
+      <publishTime>06/05/2022 12:38:36</publishTime>
+    </File>
+    <File Include="Views/BitrixData/UpdateContact.cshtml">
+      <publishTime>05/05/2022 16:11:17</publishTime>
+    </File>
+    <File Include="Views/BitrixData/UpdateLead.cshtml">
+      <publishTime>05/13/2022 21:20:56</publishTime>
+    </File>
+    <File Include="Views/Events/EventSummary.cshtml">
+      <publishTime>06/18/2022 01:41:47</publishTime>
+    </File>
+    <File Include="Views/Events/Feedback.cshtml">
+      <publishTime>06/16/2022 16:20:50</publishTime>
+    </File>
+    <File Include="Views/Events/Quiz.cshtml">
+      <publishTime>06/17/2022 14:53:52</publishTime>
+    </File>
+    <File Include="Views/Feedback/FeedbackThanks.cshtml">
+      <publishTime>06/12/2022 01:04:36</publishTime>
+    </File>
+    <File Include="Views/Feedback/UserFeedback.cshtml">
+      <publishTime>06/13/2022 12:16:36</publishTime>
+    </File>
+    <File Include="Views/Home/About.cshtml">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="Views/Home/Contact.cshtml">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="Views/Home/UserLogin.cshtml">
+      <publishTime>04/24/2022 00:40:54</publishTime>
+    </File>
+    <File Include="Views/MailModo/AddCampaign.cshtml">
+      <publishTime>07/21/2022 14:19:31</publishTime>
+    </File>
+    <File Include="Views/MailModo/CampaignEmail.cshtml">
+      <publishTime>07/21/2022 14:19:31</publishTime>
+    </File>
+    <File Include="Views/MailModo/GetMailModoMasterList.cshtml">
+      <publishTime>07/21/2022 14:19:31</publishTime>
+    </File>
+    <File Include="Views/MailModo/GetMailModoTransactionalList.cshtml">
+      <publishTime>08/12/2022 14:22:09</publishTime>
+    </File>
+    <File Include="Views/MailModo/GetMailModoTransactionalListBYuserid.cshtml">
+      <publishTime>08/29/2022 15:56:00</publishTime>
+    </File>
+    <File Include="Views/Others/Navigate.cshtml">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="Views/ProcessPartner/AddPartner.cshtml">
+      <publishTime>06/01/2022 01:48:29</publishTime>
+    </File>
+    <File Include="Views/ProcessPartner/PartnerList.cshtml">
+      <publishTime>06/01/2022 01:43:54</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/AddData.cshtml">
+      <publishTime>05/21/2022 23:37:13</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/GetRegUsersMasterList.cshtml">
+      <publishTime>10/04/2022 17:54:15</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/GetTataOutboundListbyUserid.cshtml">
+      <publishTime>10/04/2022 17:54:15</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/LastsevenDaysyReport.cshtml">
+      <publishTime>10/04/2022 17:54:15</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/PendingRegistration.cshtml">
+      <publishTime>05/15/2022 05:22:38</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/Preview.cshtml">
+      <publishTime>05/23/2022 00:31:53</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/RegisteredUserList.cshtml">
+      <publishTime>07/26/2022 17:18:18</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/SevenDaysyReportRND.cshtml">
+      <publishTime>10/04/2022 17:54:15</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/SummaryReport.cshtml">
+      <publishTime>09/01/2022 16:34:18</publishTime>
+    </File>
+    <File Include="Views/RegisteredUsers/SummaryRpt.cshtml">
+      <publishTime>10/17/2022 15:57:23</publishTime>
+    </File>
+    <File Include="Views/RndBootstrap/Index.cshtml">
+      <publishTime>07/19/2022 12:11:16</publishTime>
+    </File>
+    <File Include="Views/RndLeadAdd/AddContact.cshtml">
+      <publishTime>06/05/2022 12:38:36</publishTime>
+    </File>
+    <File Include="Views/RndLeadAdd/Addevent.cshtml">
+      <publishTime>06/05/2022 12:38:36</publishTime>
+    </File>
+    <File Include="Views/RndLeadAdd/AddLead.cshtml">
+      <publishTime>05/05/2022 16:11:17</publishTime>
+    </File>
+    <File Include="Views/RndLeadAdd/GetContact.cshtml">
+      <publishTime>05/06/2022 17:41:57</publishTime>
+    </File>
+    <File Include="Views/RndLeadAdd/UpdateContact.cshtml">
+      <publishTime>05/06/2022 17:41:57</publishTime>
+    </File>
+    <File Include="Views/RndLeadAdd/UpdateLead.cshtml">
+      <publishTime>05/05/2022 16:11:17</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>10/04/2022 17:54:15</publishTime>
+    </File>
+    <File Include="Views/TataTeleData/Index.cshtml">
+      <publishTime>09/05/2022 17:03:32</publishTime>
+    </File>
+    <File Include="Views/Test/Index.cshtml">
+      <publishTime>08/31/2022 16:09:45</publishTime>
+    </File>
+    <File Include="Views/Utilities/CompareData.cshtml">
+      <publishTime>05/25/2022 17:05:02</publishTime>
+    </File>
+    <File Include="Views/UTM/AddUTM.cshtml">
+      <publishTime>11/05/2022 12:08:44</publishTime>
+    </File>
+    <File Include="Views/UTM/EditUTM.cshtml">
+      <publishTime>11/05/2022 12:08:44</publishTime>
+    </File>
+    <File Include="Views/UTM/UTMList.cshtml">
+      <publishTime>08/16/2022 17:55:45</publishTime>
+    </File>
+    <File Include="Views/UTM/ViewUTM.cshtml">
+      <publishTime>11/05/2022 13:16:30</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>04/19/2022 13:30:37</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>11/05/2022 13:33:02</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

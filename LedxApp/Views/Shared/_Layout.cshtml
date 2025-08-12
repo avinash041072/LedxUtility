@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    <link href="~/Content/custom.css" rel="stylesheet" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/LayoutJs")
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @*@Html.ActionLink("Ledx Utility", "Navigate", "Others", new { area = "" }, new { @class = "navbar-brand" })*@
+                @Html.Label("Ledx Utility", new { @class = "navbar-brand" })
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Compare CSV", "CompareData", "Utilities")</li>
+                   <li>@Html.ActionLink("Feedback", "Feedback", "Events")</li>
+                    @*<li>@Html.ActionLink("Summary Report", "SummaryReport", "RegisteredUsers")</li>*@
+                    <li>@Html.ActionLink("Week Report", "LastsevenDaysyReport", "RegisteredUsers")</li>
+                    <li>@Html.ActionLink("Summary Report", "SummaryRpt", "RegisteredUsers")</li>
+                    <li>@Html.ActionLink("Registered Users Report", "GetRegUsersMasterList", "RegisteredUsers")</li>
+                    @if (SessionStore.GetSessionValue(SessionStore.LoginUserInfo.USERINFO) != null && SessionStore.GetSessionValue(SessionStore.LoginUserInfo.USERINFO).ToString().Equals(SessionStore.UserRole.APPADMIN))
+                    {
+                        @*<li>@Html.ActionLink("Campaign Master", "GetMailModoMasterList", "MailModo")</li>*@
+                        <li>@Html.ActionLink("UTM Master", "UTMList", "UTM")</li>
+                    }
+
+                    @*<li>@Html.ActionLink("Campaign Email", "CampaignEmail", "MailModo")</li>*@
+                    @*<li>@Html.ActionLink("Event Summary", "EventSummary", "Events")</li>*@
+
+                    @*<li>@Html.ActionLink("Partners", "PartnerList", "ProcessPartner")</li>*@
+                    @*<li>@Html.ActionLink("CSV Files", "AddData", "RegisteredUsers")</li>*@
+                    @*<li>@Html.ActionLink("About", "About", "Home")</li>
+        <li>@Html.ActionLink("Contact", "Contact", "Home")</li>*@
+                </ul>
+                
+            <a href="~/Home/UserLogin" class="btn btn-primary" style = "margin-top:10px;">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Ledx Application</p>
+        </footer>
+    </div>
+
+    @*@Html.Hidden("hfMessageType", hfMessageType)
+    @Html.Hidden("hfMessage", hfMessage)*@
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

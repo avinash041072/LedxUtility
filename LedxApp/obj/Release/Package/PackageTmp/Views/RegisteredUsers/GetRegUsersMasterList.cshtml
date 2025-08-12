@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewBag.Title = "Reg Users Master List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container">
+    <div class="loginform">
+        <div class="row">
+            <div class="col-md-4">
+                <h2>Register Users Master List</h2>
+            </div>
+            <div class="col-md-4">
+                <label class="m-t0">&nbsp;</label>
+                <div>  @Html.TextBox("txtSearch")  <input id="btnSearch" type="button" name="btnSearch" value="Search" class="btn btn-success" /></div>
+            </div>
+          
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-offset-12 col-sm-12 loginform" style="margin-top:10px;">
+        <div id="grdControllerMUpper">
+            <table id="grdController1" class="table table-striped jambo_table" style="width:100%">
+                <thead>
+                    <tr>
+                        <th style="display:none;"></th>
+                        @*<th style="display:none;">Id </th>*@
+                        <th>User Name</th>
+                        @*<th style="display:none;">user id</th>*@
+                        <th>registration date</th>
+                        <th>user email</th>
+                        <th>Mobile No</th>
+                        <th>Duplicate MobileNo</th>
+                        <th>Total outbound user</th>
+                        <th>Total inbound user</th>
+                        <th>Action</th>
+
+
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    @Scripts.Render("~/bundles/TataTele/TataTeleList")
+}

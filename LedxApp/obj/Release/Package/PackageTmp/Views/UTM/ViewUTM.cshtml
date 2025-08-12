@@ -1,0 +1,120 @@
+﻿@model LedxApp.Model.UTMModel
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add UTM</h2>
+
+@using (Html.BeginForm("EditController", "ListPages", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmEditController" }))
+{
+    <div class="container">
+        <div class="loginform" style="margin-top:10px;">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>UTM Id *</label>
+                    <div>  @Html.TextBoxFor(x => x.UTMId, new { @readonly = "readonly" })</div>
+                    @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                </div>
+                <div class="col-md-3">
+                    <label>Owner *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.Owner, new { @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Campaign *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.Campaign, new { @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>UTM Category *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.UTMCategory, new { @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-3">
+                    <label>UTM Source *</label>
+                    <div>  @Html.TextBoxFor(x => x.UTMSource, new { @readonly = "readonly" })</div>
+                    @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                </div>
+                <div class="col-md-3">
+                    <label>UTM Medium *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.UTMMedium, new { @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Status *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.Status, new { @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>UTM Date *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.UTMDate, new { @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-3">
+                    <label>UTM Department *</label>
+                    <div>  @Html.TextBoxFor(x => x.UTMDepartment, new { @readonly = "readonly" })</div>
+                    @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                </div>
+                <div class="col-md-3">
+                    <label>Web Page *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.WebPage, new { @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Campaign Link *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.BitlyRandomNo, new { @readonly = "readonly" })
+                    </div>
+                </div>
+
+
+            </div>
+
+            
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-12">
+                    <label>UTM Link *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.UTMLink, new { style = "width:1000px", @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-6">
+                    <a href="~/UTM/UTMList" class="btn btn-primary btn-lg">Cancel</a>
+                </div>
+                @*<div class="col-md-6">
+                <input id="btnSave" type="submit" name="Sumbit" value="Save" class="btn btn-success btn-lg" />
+            </div>*@
+
+            </div>
+        </div>
+    </div>
+}
+

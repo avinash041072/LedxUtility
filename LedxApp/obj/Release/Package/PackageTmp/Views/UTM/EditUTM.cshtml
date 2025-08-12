@@ -1,0 +1,176 @@
+﻿@model LedxApp.Model.UTMModel
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <script type="text/javascript">
+
+        $(function () {
+
+
+            $("#UTMCategory").change(function () {
+    
+            $.ajax({
+                type: 'GET',
+
+                url: '/UTM/TotalAddUtmByCurrentDate/',
+                dataType: "json",
+                data: { id: 1 },
+                success: function (data) {
+                    var items = JSON.parse(data);
+                    //alert(data);
+                    if (data != "" || data != null) {
+
+                       // alert('in');
+                        var today = new Date();
+                        var dd = String(today.getDate()).padStart(2, '0');
+                        var mm = String(today.getMonth() + 1).padStart(2, '0');
+                        var yyyy = today.getFullYear();
+                        var cattext = $("#UTMCategory").val().substring(0, 4);
+
+                        today = mm + dd + cattext + yyyy + items;
+
+
+                        $("#UTMId").val(today);
+                    }
+                    else {
+                        alert("Our system does not recognize this email. Please try again.");
+                        $("#txtEmail").focus();
+                    }
+
+
+                },
+                error: function (ex) {
+                    var r = jQuery.parseJSON(response.responseText);
+                    alert("Message: " + r.Message);
+                    alert("StackTrace: " + r.StackTrace);
+                    alert("ExceptionType: " + r.ExceptionType);
+                }
+            });
+        return false;
+    })
+
+    // document close
+});
+
+    function calculate() {
+        // alert('Call');
+        var UTMLnk = "";
+       document.getElementById('UTMLink').value = document.getElementById('WebPage').value + '?utm_source=' + document.getElementById('UTMSource').value + '&utm_medium=' + document.getElementById('UTMMedium').value + '&utm_campaign=' + document.getElementById('Campaign').value + '&utm_id=' + document.getElementById('UTMId').value;
+    }
+
+</script>
+
+<h2>Edit UTM</h2>
+
+@using (Html.BeginForm("EditUTM", "UTM", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmEditController" }))
+{
+    <div class="container">
+        <div class="loginform" style="margin-top:10px;">
+            <div class="row">
+                <div class="col-md-3">
+                    @Html.HiddenFor(x => x.Id)
+                    <label>UTM Id *</label>
+                    <div>  @Html.TextBoxFor(x => x.UTMId, new { @readonly = "readonly", required = "required" })</div>
+                    @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                </div>
+                <div class="col-md-3">
+                    <label>Owner *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.Owner, new { required = "required", @onchange = "calculate();" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Campaign *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.Campaign, new { required = "required", @onchange = "calculate();" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>UTM Category *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.UTMCategory, new { @readonly = "readonly", required = "required", @onchange = "calculate();" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-3">
+                    <label>UTM Source *</label>
+                    <div>  @Html.TextBoxFor(x => x.UTMSource, new { required = "required", @onchange = "calculate();" })</div>
+                    @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                </div>
+                <div class="col-md-3">
+                    <label>UTM Medium *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.UTMMedium, new { required = "required", @onchange = "calculate();" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Status *</label>
+                    <div>
+                        @*@Html.TextBoxFor(x => x.Status, new { required = "required" })*@
+
+
+                        @Html.DropDownListFor(x => x.Status, new List<SelectListItem>()
+                                { new SelectListItem() { Text = "Active", Value = "Active" },
+                                new SelectListItem() { Text = "Not Active", Value = "Not Active" }
+                                }, new { required = "required" }
+                            )
+
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>UTM Date *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.UTMDate, new { @readonly = "readonly",required = "required" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-3">
+                    <label>UTM Department *</label>
+                    <div>  @Html.TextBoxFor(x => x.UTMDepartment, new { required = "required", @onchange = "calculate();" })</div>
+                    @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                </div>
+                <div class="col-md-9">
+                    <label>Web Page *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.WebPage, new { required = "required", @onchange = "calculate();" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-12">
+                    <label>UTM Link *</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.UTMLink, new { style = "width:1000px", @readonly = "readonly" })
+                        @*@Html.ValidationMessageFor(x => x.UnitId)*@
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-6">
+                    <a href="~/UTM/UTMList" class="btn btn-primary btn-lg">Cancel</a>
+                </div>
+                <div class="col-md-6">
+                    <input id="btnSave" type="submit" name="Sumbit" value="Save" class="btn btn-success btn-lg" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+

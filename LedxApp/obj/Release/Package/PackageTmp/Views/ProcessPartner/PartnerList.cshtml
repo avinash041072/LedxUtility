@@ -1,0 +1,48 @@
+﻿
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>UTM List</h2>
+    </div>
+    <div class="col-md-4">
+        <label>&nbsp;</label>
+        <div>  @Html.TextBox("txtSearch")  <input id="btnSearch" type="button" name="btnSearch" value="Search" class="btn btn-success" /></div>
+    </div>
+    <div class="col-md-4" style="margin-top:10px; text-align:right;">
+        <a href="~/ProcessPartner/AddPartner" class="btn btn-primary btn-lg">Add Partner</a>
+    </div>
+</div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-offset-12 col-sm-12 loginform" style="margin-top:10px;">
+                    <div id="grdControllerUpper">
+                        <table id="grdController" class="table table-striped jambo_table" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th style="display:none;"></th>
+                                    <th>UTM Id</th>
+                                    <th>UTM Ownere</th>
+                                    <th>UTM Campaign</th>
+                                    <th>UTM Category</th>
+                                    <th>UTM Source</th>
+                                    <th>UTM Medium</th>
+                                    <th>UTM Department</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @section scripts{
+            @Scripts.Render("~/bundles/ProcessPartner/PartnerList")
+        }

@@ -1,0 +1,29 @@
+
+table.dataTable thead th {
+    position: relative;
+    background-image: none !important;
+}
+ 
+table.dataTable thead th.sorting:before,
+table.dataTable thead th.sorting_asc:before,
+
+table.dataTable thead th.sorting_desc:before {
+    position: absolute;
+    top: 12px;
+    right: 4px;
+    display: block;
+    font-family: FontAwesome;
+}
+table.dataTable thead th.sorting:before {
+    content: "\f0dc";    
+    /*color: #ddd;*/
+    font-size: 0.8em;
+    padding-top: 0.12em;
+    opacity: 0.5;
+}
+table.dataTable thead th.sorting_asc:before {
+    content: "\f0de";
+}
+table.dataTable thead th.sorting_desc:before {
+    content: "\f0dd";
+}

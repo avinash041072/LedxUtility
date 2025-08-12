@@ -1,0 +1,67 @@
+﻿@*@model UCLDVVNLNew.Models.UserModel*@
+@{
+    Layout = null;
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+ 
+</head>
+<body style="background-image: url('../Images/back.jpg'); background-size: cover;">
+    @using (Html.BeginForm("userlogin", "Home", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmuserlogin" }))
+    {
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-offset-4 col-sm-4 loginform">
+                    <h2 class="p_name">Ledx Utility</h2>
+                    <div id="loginerror" style="color:red;">
+                        @ViewBag.Message
+                        <br />
+                    </div>
+                    <div id="login">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input name="txtusername" type="text" id="txtusername" placeholder="Enter Username" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input name="txtPassword" type="password" id="txtPassword" placeholder="Enter Password" class="form-control" />
+                        </div>
+                        <div class="form-group" style="margin-top: 30px;">
+                            @*<a href="#" onclick="forgot_password_div();">Forgot Password</a>*@
+                            <input type="submit" name="btnLogin" value="Login" id="btnLogin" class="btn btn-primary" style="float: right;" />
+                        </div>
+                    </div>
+                    @*<div id="forgot_password" style="display:none">
+                        <div class="form-group">
+                            <label>Forgot Password</label>
+                        </div>
+                        <div class="form-group">
+                            <label>User Name</label>
+                            <input name="txtUser_Name" type="text" maxlength="50" id="txtUser_Name" placeholder="Enter Username" class="form-control" />
+                        </div>
+
+                    </div>*@
+                </div>
+            </div>
+        </div>
+    }
+
+    @*<script>
+        function login_div() {
+
+            //$('#forgot_password_modal').modal('show');
+            $('#forgot_password').hide();
+            $('#login').show();
+        }
+    </script>*@
+</body>
+</html>

@@ -1,0 +1,50 @@
+﻿
+
+
+@{
+    ViewBag.Title = "GetTataOutboundListbyUserid";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3> @TempData["data"]</h3>
+<div class="container">
+  <div class="loginform">
+    <div class="row">
+        <div class="col-md-4">
+            <h2>Tata Outbound List</h2> @Html.Hidden("UserId", TempData["UserId"])
+        </div>
+        <div class="col-md-4">
+            <label class="m-t0">&nbsp;</label>
+            <div>  @Html.TextBox("txtSearch")  <input id="btnSearch" type="button" name="btnSearch" value="Search" class="btn btn-success" /></div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<div class="row">
+    <div class="col-sm-offset-12 col-sm-12 loginform" style="margin-top:10px;">
+        <div id="grdControllerMUpper">
+            <table id="grdController3" class="table table-striped jambo_table" style="width:100%">
+                <thead>
+                    <tr>
+                        <th style="display:none;"></th>
+                        <th>Call Type</th>
+                        <th>Status</th>
+                        <th>Call Date Time</th>
+                        <th >Call Duration</th>
+                        <th>Inbound Duration</th>
+                        <th>Outbound Duration</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+      @Scripts.Render("~/bundles/TataTele/TataOutboundList")
+}
+
+

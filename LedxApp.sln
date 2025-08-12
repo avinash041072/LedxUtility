@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.27130.2036
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LedxApp", "LedxApp\LedxApp.csproj", "{166608FC-6FF0-4D9D-8FF7-1AFBFC54217B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LedxApp.Data", "LedxApp.Data\LedxApp.Data.csproj", "{A0CA0707-0887-4AC3-A090-F776A534A752}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LedxApp.Business", "LedxApp.Business\LedxApp.Business.csproj", "{B484C3CE-FF6A-4FA7-8684-CF83A9664372}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LedxApp.Model", "LedxApp.Model\LedxApp.Model.csproj", "{7399DD71-F58F-4D67-8056-B42074737529}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LedxApp.WebApi", "LedxApp.WebApi\LedxApp.WebApi.csproj", "{629D7B20-E86E-4D13-812E-DD65A3A4E8FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bitrix.Lib", "Bitrix.Lib\Bitrix.Lib.csproj", "{F6131276-553A-4D4A-A91B-C78DAE2F8D00}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ledx.WindowsService", "Ledx.WindowsService\Ledx.WindowsService.csproj", "{FFAA22B2-DCCB-46F4-9E7B-7F9326213EA2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{166608FC-6FF0-4D9D-8FF7-1AFBFC54217B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{166608FC-6FF0-4D9D-8FF7-1AFBFC54217B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{166608FC-6FF0-4D9D-8FF7-1AFBFC54217B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{166608FC-6FF0-4D9D-8FF7-1AFBFC54217B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A0CA0707-0887-4AC3-A090-F776A534A752}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0CA0707-0887-4AC3-A090-F776A534A752}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0CA0707-0887-4AC3-A090-F776A534A752}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0CA0707-0887-4AC3-A090-F776A534A752}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B484C3CE-FF6A-4FA7-8684-CF83A9664372}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B484C3CE-FF6A-4FA7-8684-CF83A9664372}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B484C3CE-FF6A-4FA7-8684-CF83A9664372}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B484C3CE-FF6A-4FA7-8684-CF83A9664372}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7399DD71-F58F-4D67-8056-B42074737529}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7399DD71-F58F-4D67-8056-B42074737529}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7399DD71-F58F-4D67-8056-B42074737529}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7399DD71-F58F-4D67-8056-B42074737529}.Release|Any CPU.Build.0 = Release|Any CPU
+		{629D7B20-E86E-4D13-812E-DD65A3A4E8FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{629D7B20-E86E-4D13-812E-DD65A3A4E8FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{629D7B20-E86E-4D13-812E-DD65A3A4E8FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{629D7B20-E86E-4D13-812E-DD65A3A4E8FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F6131276-553A-4D4A-A91B-C78DAE2F8D00}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6131276-553A-4D4A-A91B-C78DAE2F8D00}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6131276-553A-4D4A-A91B-C78DAE2F8D00}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6131276-553A-4D4A-A91B-C78DAE2F8D00}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFAA22B2-DCCB-46F4-9E7B-7F9326213EA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFAA22B2-DCCB-46F4-9E7B-7F9326213EA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFAA22B2-DCCB-46F4-9E7B-7F9326213EA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFAA22B2-DCCB-46F4-9E7B-7F9326213EA2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B4C477BA-BC5B-4D97-A90C-86EEB3E0A3E0}
+	EndGlobalSection
+EndGlobal

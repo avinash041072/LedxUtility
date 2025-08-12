@@ -1,0 +1,124 @@
+﻿@*@model LedxApp.Model.UTMModel*@
+@{
+    ViewBag.Title = "Compare Data";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Compare CSV Files</h2>
+
+
+@using (Html.BeginForm("CompareData", "Utilities", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmUtilitiesController" }))
+{
+    <div class="container">
+        <div class="loginform" style="margin-top:10px;">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12" style="text-align:center;">
+                    <h4 style="color:red">@ViewBag.Message</h4>
+                    <br />
+                </div>
+            </div>
+           
+                <div class="row">
+                    <div class="col-md-5 col-sm-3 col-xs-12">
+                        <input type="file" name="postedSourceFile" style="font-size:20px" />
+                    </div>
+                    <div class="col-md-5 col-sm-3 col-xs-12">
+                        <input type="file" name="postedDestinationFile" style="font-size:20px" />
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-xs-12">
+                        <input type="submit" value="Compare" style="font-size:20px" />
+                    </div>
+                    @*@if (SessionStore.GetSessionValue(SessionStore.CompareResult.INTERSECT) != null)
+                {
+                    <div class="col-md-2 col-sm-2 col-xs-12">
+                        <input type="submit" name="action" value="ExportCommonRecords" formaction="ExportCommonRecordsToCsv" formmethod="post" />
+
+                    </div>
+                }
+                @if (SessionStore.GetSessionValue(SessionStore.CompareResult.DIFFlIST1) != null)
+                {
+                    <div class="col-md-2 col-sm-2 col-xs-12">
+                        <input type="submit" name="action" value="ExportDifferenceInFirstlist" formaction="ExportDifferenceInFirstlistToCsv" formmethod="post" />
+
+                    </div>
+                }
+                @if (SessionStore.GetSessionValue(SessionStore.CompareResult.DIFFlIST2) != null)
+                {
+                    <div class="col-md-2 col-sm-2 col-xs-12">
+                        <input type="submit" name="action" value="ExportDifferenceInSecondlist" formaction="ExportDifferenceInSecondlistToCsv" formmethod="post" />
+
+                    </div>
+                }*@
+                   
+
+                    @*<div class="col-md-5 col-sm-5 col-xs-5">
+                    <h4>Please wait after update, control will auto redirect.</h4>
+                </div>*@
+                </div>
+                <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+                <div class="row">
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        @if (SessionStore.GetSessionValue(SessionStore.CompareResult.INTERSECT) != null)
+                        {
+                            <div>
+                                Common Records: @(((List<string>)SessionStore.GetSessionValue(SessionStore.CompareResult.INTERSECT)).Count())
+                                &nbsp;&nbsp;<input type="submit" name="action" value="Export" formaction="ExportCommonRecordsToCsv" formmethod="post" />
+                            </div>
+                            <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+                            <div style="height: 500px; overflow: auto;">
+                                <table>
+                                    @foreach (string val in (List<string>)SessionStore.GetSessionValue(SessionStore.CompareResult.INTERSECT))
+                                    {
+                                        <tr>
+                                            <td>@val</td>
+                                        </tr>
+                                    }
+                                </table>
+                            </div>
+                        }
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        @if (SessionStore.GetSessionValue(SessionStore.CompareResult.DIFFlIST1) != null)
+                        {
+                        <div>
+                            Difference in 1 st list: @(((List<string>)SessionStore.GetSessionValue(SessionStore.CompareResult.DIFFlIST1)).Count())
+                            &nbsp;&nbsp;<input type="submit" name="action" value="Export" formaction="ExportDifferenceInFirstlistToCsv" formmethod="post" />
+                        </div>
+                            <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+                            <div style="height: 500px; overflow: auto;">
+                                <table>
+                                    @foreach (string val in (List<string>)SessionStore.GetSessionValue(SessionStore.CompareResult.DIFFlIST1))
+                                    {
+                                        <tr>
+                                            <td>@val</td>
+                                        </tr>
+                                    }
+                                </table>
+                            </div>
+                        }
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        @if (SessionStore.GetSessionValue(SessionStore.CompareResult.DIFFlIST2) != null)
+                        {
+                        <div>
+                            Difference in 2 st list: @(((List<string>)SessionStore.GetSessionValue(SessionStore.CompareResult.DIFFlIST2)).Count())
+                            &nbsp;&nbsp;<input type="submit" name="action" value="Export" formaction="ExportDifferenceInSecondlistToCsv" formmethod="post" />
+                        </div>
+                            <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+                            <div style="height: 500px; overflow: auto;">
+                                <table>
+                                    @foreach (string val in (List<string>)SessionStore.GetSessionValue(SessionStore.CompareResult.DIFFlIST2))
+                                    {
+                                        <tr>
+                                            <td>@val</td>
+                                        </tr>
+                                    }
+                                </table>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+}
+

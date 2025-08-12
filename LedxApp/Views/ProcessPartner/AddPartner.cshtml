@@ -1,0 +1,39 @@
+﻿@model LedxApp.Model.CSVRegModel
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add UTM</h2>
+
+@using (Html.BeginForm("AddPartner", "ProcessPartner", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmAddData" }))
+{
+    <div class="container">
+        <div class="loginform" style="margin-top:10px;">
+            <div class="row">
+                <div class="col-md-4">
+                        <input type="file" name="postedSourceFile" style="font-size:20px" />
+                </div>
+                <div class="col-md-8">
+                    <label>Notes</label>
+                        @Html.TextBoxFor(x => x.notes, new { maxlength = 100 })
+                        @*<div> @Html.ValidationMessageFor(x => x.Owner)</div>*@
+                </div>
+            </div>
+            <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+            
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-6">
+                    <a href="~/ProcessPartner/PartnerList" class="btn btn-primary btn-lg">Cancel</a>
+                </div>
+                <div class="col-md-6">
+                    <input id="btnSave" type="submit" name="save" value="Sumbit" class="btn btn-success btn-lg" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+
+

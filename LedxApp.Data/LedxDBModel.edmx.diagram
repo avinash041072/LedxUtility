@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c4998e6345034c40aadc33ad52560965" Name="Diagram1" ZoomLevel="78">
+        <EntityTypeShape EntityType="ReportDataModel.EventUser" Width="1.5" PointX="2.5" PointY="0.875" />
+        <EntityTypeShape EntityType="ReportDataModel.UserCertificate" Width="1.5" PointX="4.375" PointY="1" />
+        <EntityTypeShape EntityType="ReportDataModel.ErrorLog" Width="1.5" PointX="8.25" PointY="5.125" />
+        <EntityTypeShape EntityType="ReportDataModel.PaidUser" Width="1.5" PointX="2.5" PointY="4.75" />
+        <EntityTypeShape EntityType="ReportDataModel.UtilUser" Width="1.5" PointX="4.5" PointY="4.5" />
+        <EntityTypeShape EntityType="ReportDataModel.WinServiceConfig" Width="1.5" PointX="4.5" PointY="6.75" />
+        <EntityTypeShape EntityType="ReportDataModel.MooveActivityLog" Width="1.5" PointX="6.25" PointY="1.125" />
+        <EntityTypeShape EntityType="ReportDataModel.ProcessPartner" Width="1.5" PointX="8.125" PointY="1" />
+        <EntityTypeShape EntityType="ReportDataModel.TataInbound" Width="1.5" PointX="8.375" PointY="7.125" />
+        <EntityTypeShape EntityType="ReportDataModel.TataOutbound" Width="1.5" PointX="6.5" PointY="7.75" />
+        <EntityTypeShape EntityType="ReportDataModel.EventMaster" Width="1.5" PointX="0.625" PointY="4.5" />
+        <EntityTypeShape EntityType="ReportDataModel.EventQuiz" Width="1.5" PointX="2.75" PointY="14.5" />
+        <AssociationConnector Association="ReportDataModel.FK__EventQuiz__Event__18D6A699" />
+        <EntityTypeShape EntityType="ReportDataModel.FeedbackSummary" Width="1.5" PointX="10.75" PointY="6.875" />
+        <EntityTypeShape EntityType="ReportDataModel.MailModoCampaignMaster" Width="1.5" PointX="10.875" PointY="1.125" />
+        <EntityTypeShape EntityType="ReportDataModel.MailmodoCampaignEmail" Width="1.5" PointX="13.375" PointY="0.75" />
+        <EntityTypeShape EntityType="ReportDataModel.MailmodoNotProcessed" Width="1.5" PointX="13.375" PointY="5.75" />
+        <EntityTypeShape EntityType="ReportDataModel.MailmodoTransactional" Width="1.5" PointX="13.375" PointY="10.75" />
+        <EntityTypeShape EntityType="ReportDataModel.MailModoQueue" Width="1.5" PointX="7.375" PointY="13.75" />
+        <EntityTypeShape EntityType="ReportDataModel.Feedback" Width="1.5" PointX="2.875" PointY="22.625" />
+        <AssociationConnector Association="ReportDataModel.FK__Feedback__EventI__113584D1" />
+        <EntityTypeShape EntityType="ReportDataModel.AMPQueue" Width="1.5" PointX="15.375" PointY="0.75" />
+        <EntityTypeShape EntityType="ReportDataModel.RegisteredUser" Width="1.5" PointX="15.375" PointY="5.75" />
+        <EntityTypeShape EntityType="ReportDataModel.UserCart" Width="1.5" PointX="17.375" PointY="0.75" />
+        <EntityTypeShape EntityType="ReportDataModel.rep_count" Width="1.5" PointX="17.375" PointY="4.75" />
+        <EntityTypeShape EntityType="ReportDataModel.LastSevenDaysRecord" Width="1.5" PointX="17.375" PointY="8.75" />
+        <EntityTypeShape EntityType="ReportDataModel.GamingAndGamblingBundleTG" Width="1.5" PointX="17.375" PointY="11.75" />
+        <EntityTypeShape EntityType="ReportDataModel.FB_Master_Data" Width="1.5" PointX="17.375" PointY="16.75" />
+        <EntityTypeShape EntityType="ReportDataModel.UTMMaster" Width="1.5" PointX="5.375" PointY="18.75" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

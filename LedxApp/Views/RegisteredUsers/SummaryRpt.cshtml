@@ -1,0 +1,193 @@
+﻿@model LedxApp.Data.rep_count
+@using LedxApp.Data;
+
+@{
+    ViewBag.Title = "SummaryReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+
+<div class="container">
+
+    @{List<rep_count> lstReportData = (List<rep_count>)ViewBag.reportData;}
+
+
+    <table id="customers">
+        <tr class="th-head" style="height: 100px !important;">
+            <th></th>
+            <th>FTY</th>
+            <th>FTQ</th>
+            <th>FTM</th>
+            <th>FTW</th>
+            <th>YESTERDAY</th>
+            <th>TODAY</th>
+        </tr>
+        <tr class="activityclass">
+            <td rowspan=" 2">Page Visits</td>
+            <td style="background: #cc282e !important;">
+                Activity</br>
+                <span>@lstReportData[2].YTD</span>
+            </td>
+            <td style="background: #cca028 !important;">
+                Activity
+                </br>
+                <span>@lstReportData[2].QTD</span>
+            </td>
+            <td style="background: #8dcc28 !important;">
+                Activity
+                </br>
+                <span>@lstReportData[2].MTD</span>
+            </td>
+            <td style="background: #288dcc !important;">
+                Activity
+                </br>
+                <span>@lstReportData[2].WTD</span>
+            </td>
+            <td style="background: #ab7fea !important;">
+                Activity
+                </br>
+                <span>@lstReportData[2].yesterday</span>
+            </td>
+            <td style="background: #f06292 !important;">
+                Activity
+                </br>
+                <span>@lstReportData[2].today</span>
+            </td>
+        </tr>
+        <tr class="unique-class">
+            
+            <td style=" background: #cc282e !important;">
+                Unique IP
+                </br>
+                <span>@lstReportData[3].YTD</span>
+            </td>
+            <td style=" background: #cca028 !important;">
+                Unique IP
+                </br>
+                <span>@lstReportData[3].QTD</span>
+            </td>
+            <td style="background: #8dcc28 !important;">
+                Unique IP
+                </br>
+                <span>@lstReportData[3].MTD</span>
+            </td>
+            <td style="background: #288dcc !important;">
+                Unique IP
+                </br>
+                <span>@lstReportData[3].WTD</span>
+            </td>
+            <td style="background:#ab7fea !important;">
+                Unique IP
+                </br>
+                <span>@lstReportData[3].yesterday</span>
+            </td>
+            <td style="background: #f06292 !important;">
+                Unique IP
+                </br>
+                <span>@lstReportData[3].today</span>
+            </td>
+        </tr>
+        <tr class="register-user">
+            <td rowspan=" 2">Registered users</td>
+            <td style=" background: #cc282e !important;">
+                Registered User
+                </br>
+                <span>@lstReportData[0].YTD</span>
+            </td>
+            <td style=" background: #cca028 !important;">
+                Registered User
+                </br>
+                <span>@lstReportData[0].QTD</span>
+            </td>
+            <td style="background: #8dcc28 !important;">
+                Registered User
+                </br>
+                <span>@lstReportData[0].MTD</span>
+            </td>
+            <td style="background: #288dcc !important;">
+                Registered User
+                </br>
+                <span>@lstReportData[0].WTD</span>
+            </td>
+            <td style="background: #ab7fea !important;">
+                Registered User
+                </br>
+                <span>@lstReportData[0].yesterday</span>
+            </td>
+            <td style="background: #f06292 !important;">
+                Registered User
+                </br>
+                <span>@lstReportData[0].today</span>
+            </td>
+        </tr>
+        <tr class="unique-idcls">
+            <td style=" background: #cc282e !important;">
+                Unique IP
+                </br>
+                <span>@lstReportData[1].YTD</span>
+            </td>
+            <td style=" background: #cca028 !important;">
+                Paid User
+                </br>
+                <span>@lstReportData[1].QTD</span>
+            </td>
+            <td style="background: #8dcc28 !important;">
+                Paid User
+                </br>
+                <span>@lstReportData[1].MTD</span>
+            </td>
+            <td style="background: #288dcc !important;">
+                Paid User
+                </br>
+                <span>@lstReportData[1].WTD</span>
+            </td>
+            <td style="background: #ab7fea !important;">
+                Paid User
+                </br>
+                <span>@lstReportData[1].yesterday</span>
+            </td>
+            <td style="background: #f06292 !important;">
+                Paid User  </br>
+                @lstReportData[1].today
+            </td>
+        </tr>
+        <tr class="value-cls">
+            <td> Sales </td>
+            <td style=" background: #cc282e !important;">
+                Value
+                </br>
+                <span>@lstReportData[4].YTD</span>
+            </td>
+            <td style=" background: #cca028 !important;">
+                Sales
+                </br>
+                <span>@lstReportData[4].QTD</span>
+            </td>
+            <td style="background: #8dcc28 !important;">
+                Sales
+                </br>
+                <span>@lstReportData[4].MTD</span>
+            </td>
+            <td style="background: #288dcc !important;">
+                Sales
+                </br>
+                <span>@lstReportData[4].WTD</span>
+            </td>
+            <td style="background: #ab7fea !important;">
+                Sales
+                </br>
+                <span>@lstReportData[4].yesterday</span>
+            </td>
+            <td style="background: #f06292 !important;">
+                Sales
+                </br>
+                <span>@lstReportData[4].today</span>
+            </td>
+        </tr>
+    </table>
+
+</div>
+

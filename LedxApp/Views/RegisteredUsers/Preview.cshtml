@@ -1,0 +1,60 @@
+﻿@model LedxApp.Model.CSVRegModel
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add UTM</h2>
+
+@using (Html.BeginForm("Preview", "RegisteredUsers", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmPreviewData" }))
+{
+    <div class="container">
+        <div class="loginform" style="margin-top:10px;">
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-6">
+                    <a href="~/UTM/UTMList" class="btn btn-primary btn-lg">Cancel</a>
+                </div>
+                <div class="col-md-6">
+                    <input id="btnSave" type="submit" name="save" value="Sumbit" class="btn btn-success btn-lg" />
+                </div>
+            </div>
+            <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+            <div class="row">
+                <div class="col-md-12" style="height: 500px; overflow: auto;">
+                    @if (SessionStore.GetSessionValue(SessionStore.CSVData.PARTNER) != null)
+                    {
+                    <table style="border:solid">
+                        <tr>
+                            <td style="border:solid">College</td>
+                            <td style="border:solid">Committee</td>
+                            <td style="border:solid">Email</td>
+                            <td style="border:solid">Name</td>
+                            <td style="border:solid">Designation</td>
+                            <td style="border:solid">Phone</td>
+                            <td style="border:solid">Event Link</td>
+                        </tr>
+                        @foreach (LedxApp.Model.CSVRegModel val in (List<LedxApp.Model.CSVRegModel>)SessionStore.GetSessionValue(SessionStore.CSVData.PARTNER))
+                        {
+                    <tr>
+                        <td style="border:solid">@val.college</td>
+                        <td style="border:solid">@val.committee</td>
+                        <td style="border:solid">@val.email</td>
+                        <td style="border:solid">@val.userName</td>
+                        <td style="border:solid">@val.designation</td>
+                        <td style="border:solid">@val.phone</td>
+                        <td style="border:solid">@val.eventLink</td>
+                    </tr>
+                        }
+
+                    </table>
+                    }
+                    </div>
+            </div>
+
+        </div>
+    </div>
+}
+
+
+

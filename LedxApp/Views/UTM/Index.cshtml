@@ -1,0 +1,68 @@
+﻿@model LedxApp.Model.UTMModel
+@{
+    //Layout = null;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+
+<body>
+    @*<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.10.0.min.js" type="text/javascript"></script>*@
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.9.2/jquery-ui.min.js" type="text/javascript"></script>
+    <link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.9.2/themes/blitzer/jquery-ui.css" rel="Stylesheet" type="text/css" />
+    <script type="text/javascript">
+        $(function () {
+            $("#UTMCategory").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '/AutoComplete/AutoComplete/',
+                        data: "{ 'prefix': '" + request.term + "'}",
+                        dataType: "json",
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return item;
+                            }))
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    $("#hfId").val(i.item.val);
+                },
+                minLength: 0
+            }).focus(function () {
+                $(this).autocomplete("search");
+            });
+        });
+    </script>
+    @using (Html.BeginForm("Index", "AutoComplete", FormMethod.Post))
+    {
+        <div class="container">
+            <div class="loginform" style="margin-top:10px;">
+                <div class="row">
+                    <div class="col-md-12 col-lg-12 col-sm-12">
+                        @*<input type="text" id="txtcategory" name="categoryName" />*@
+                        @Html.TextBoxFor(x => x.UTMCategory)
+                        <input type="hidden" id="hfId" name="Id" />
+                        <br /><br />
+                        <input type="submit" id="btnSubmit" value="Submit" />
+                        <br /><br />
+                        @ViewBag.Message
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</body>
+</html>
+

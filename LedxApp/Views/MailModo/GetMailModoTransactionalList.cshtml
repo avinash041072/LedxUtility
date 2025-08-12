@@ -1,0 +1,67 @@
+﻿
+
+@model LedxApp.Model.MailModoMasterModel
+@{
+    ViewBag.Title = "MailModoMasterList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3> @TempData["data"]</h3>
+<div class="container">
+    <div class="loginform">
+        <div class="row">
+            <div class="col-md-4">
+                <h2>MailModo Master List</h2>
+            </div>
+
+            @*<div class="col-md-2">
+                <label class="m-t0">Select Status</label>
+                @*@Html.DropDownListFor(model => model.Status, new List<SelectListItem>
+                    {
+                    new SelectListItem(){ Text= "Pending", Value = "Pending"},
+                    new SelectListItem(){ Text= "Completed", Value = "Completed"}
+                    }, "Status", new { @class = "form-control" })*@
+
+                @Html.DropDownListFor(model => model.Status, new List<SelectListItem>
+                    {
+                    new SelectListItem(){ Text= "Pending", Value = "Pending"},
+                    new SelectListItem(){ Text= "Completed", Value = "Completed"}
+                    },  new { @class = "form-control" })
+            </div>
+            <div class="col-md-4">
+                <label class="m-t0">&nbsp;</label>
+                <div>  @Html.TextBox("txtSearch")  <input id="btnSearch" type="button" name="btnSearch" value="Search" class="btn btn-success" /></div>
+            </div>*@
+            <div class="col-md-2" style="margin-top:10px; text-align:right;">
+                <label class="m-t0">&nbsp;</label>
+                <a href="~/MailModo/GetMailModoTransactionalList" class="btn btn-primary btn-lg">Add Campaign</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-offset-12 col-sm-12 loginform" style="margin-top:10px;">
+        <div id="grdControllerMUpper">
+            <table id="grdController" class="table table-striped jambo_table" style="width:100%">
+                <thead>
+                    <tr>
+                        <th style="display:none;"></th>
+                        <th>Campaign Id</th>
+                        <th>Campaign Name</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    @Scripts.Render("~/bundles/MailModo/MailModoList")
+}
+
+

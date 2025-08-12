@@ -1,0 +1,221 @@
+﻿@model LedxApp.Data.rep_count
+@using LedxApp.Data;
+
+@{
+    ViewBag.Title = "SummaryReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>SummaryReport</h2>
+    </div>
+
+</div>
+
+<div class="container">
+
+    @{List<rep_count> lstReportData = (List<rep_count>)ViewBag.reportData;}
+
+    
+    @*first-section pagevisit*@
+    <section class="pagevisit">
+        <div class="heding-repo pagevisit-head">
+            Page Visits
+        </div>
+        <div class="row page-visits-section report-section">
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo1">
+                    <label>FTY</label><br />
+                    <span>Activity</span><br />
+                    <span class="repo-num">@lstReportData[2].YTD</span><br />
+                    <span>Unique IP</span><br />
+                    <span class="repo-num">@lstReportData[3].YTD</span><br />
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo2">
+                    <label>FTQ</label><br />
+                    <span>Activity</span><br />
+                    <span class="repo-num">@lstReportData[2].QTD</span><br />
+                    <span>Unique IP</span><br />
+                    <span class="repo-num">@lstReportData[3].QTD</span><br />
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo3">
+                    <label>FTM</label><br />
+                    <span>Activity</span><br />
+                    <span class="repo-num">@lstReportData[2].MTD</span><br />
+                    <span>Unique IP</span><br />
+                    <span class="repo-num">@lstReportData[3].MTD</span><br />
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo4">
+                    <label>FTW</label><br />
+                    <span>Activity</span><br />
+                    <span class="repo-num">@lstReportData[2].WTD</span><br />
+                    <span>Unique IP</span><br />
+                    <span class="repo-num">@lstReportData[3].WTD</span><br />
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo5">
+                    <label>YESTERDAY</label><br />
+                    <span>Activity</span><br />
+                    <span class="repo-num">@lstReportData[2].yesterday</span><br />
+                    <span>Unique IP</span><br />
+                    <span class="repo-num">@lstReportData[3].yesterday</span><br />
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo6">
+                    <label>TODAY</label><br />
+                    <span>Activity</span><br />
+                    <span class="repo-num">@lstReportData[2].today</span><br />
+                    <span>Unique IP</span><br />
+                    <span class="repo-num">@lstReportData[3].today</span><br />
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    @*second-section Registered users*@
+
+    <section class="registeredusers">
+        <div class="heding-repo registeredusers-head">
+            Registered users
+        </div>
+        <div class="row registeredusers-section report-section">
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo1">
+                    <label>FTY</label><br />
+                    <span>Registered User</span><br />
+                    <span class="repo-num">@lstReportData[0].YTD</span><br />
+                    <span>Unique IP</span><br />
+                    <span class="repo-num">@lstReportData[1].YTD</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo2">
+                    <label>FTQ</label><br />
+                    <span>Registered User</span><br />
+                    <span class="repo-num">@lstReportData[0].QTD</span><br />
+                    <span>Paid User</span><br />
+                    <span class="repo-num">@lstReportData[1].QTD</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo3">
+                    <label>FTM</label><br />
+                    <span>Registered User</span><br />
+                    <span class="repo-num">@lstReportData[0].MTD</span><br />
+                    <span>Paid User</span><br />
+                    <span class="repo-num">@lstReportData[1].MTD</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo4">
+                    <label>FTW</label><br />
+                    <span>Registered User</span><br />
+                    <span class="repo-num">@lstReportData[0].WTD</span><br />
+                    <span>Paid User</span><br />
+                    <span class="repo-num">@lstReportData[1].WTD</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo5">
+                    <label>YESTERDAY</label><br />
+                    <span>Registered User</span><br />
+                    <span class="repo-num">@lstReportData[0].yesterday</span><br />
+                    <span>Paid User</span><br />
+                    <span class="repo-num">@lstReportData[1].yesterday</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo6">
+                    <label>TODAY</label><br />
+                    <span>Registered User</span><br />
+                    <span class="repo-num">@lstReportData[0].today</span><br />
+                    <span>Paid User</span><br />
+                    <span class="repo-num">@lstReportData[1].today</span><br />
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    @*second-section Sales*@
+
+    <section class="Salessection">
+        <div class="heding-repo sales-head">
+            Sales
+        </div>
+        <div class="row sales-section report-section">
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo1">
+                    <label>FTY</label><br />
+                    <span>Value</span><br />
+                    <span class="repo-num">@lstReportData[4].YTD</span><br />
+
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo2">
+                    <label>FTQ</label><br />
+                    <span>Sales</span><br />
+                    <span class="repo-num">@lstReportData[4].QTD</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo3">
+                    <label>FTM</label><br />
+                    <span>Sales</span><br />
+                    <span class="repo-num">@lstReportData[4].MTD</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo4">
+                    <label>FTW</label><br />
+                    <span>Sales</span><br />
+                    <span class="repo-num">@lstReportData[4].WTD</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo5">
+                    <label>YESTERDAY</label><br />
+                    <span>Sales</span><br />
+                    <span class="repo-num">@lstReportData[4].yesterday</span><br />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="repo-col repo6">
+                    <label>TODAY</label><br />
+                    <span>Sales</span><br />
+                    <span class="repo-num">@lstReportData[4].today</span><br />
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+</div>
+

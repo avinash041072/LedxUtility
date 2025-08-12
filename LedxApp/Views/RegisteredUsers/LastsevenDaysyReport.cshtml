@@ -1,0 +1,268 @@
+﻿@{
+                /**/
+
+                ViewBag.Title = "Last seven days report";
+                Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<html>
+
+
+
+<style>
+    .container {
+        width: 70%;
+        margin: 15px auto;
+    }
+
+    body {
+        text-align: center;
+        color: green;
+    }
+
+    h2 {
+        text-align: center;
+        font-family: "Verdana", sans-serif;
+        font-size: 30px;
+    }
+</style>
+<body>
+    <div class="container">
+        <h2>Last seven days report</h2>
+        <div>
+            <canvas id="ReguserChart"></canvas>
+        </div>
+        <div>
+            <canvas id="PaidUserChart"></canvas>
+        </div>
+        <div>
+            <canvas id="ReguVisitChart"></canvas>
+        </div>
+        <div>
+            <canvas id="MostvisitedPagesChart"></canvas>
+        </div>
+
+        <div>
+            <canvas id="UVFromChart"></canvas>
+        </div>
+        <div>
+            <canvas id="UVFromSessionsChart"></canvas>
+        </div>
+
+    </div>
+</body>
+
+@section Scripts{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.2.2/Chart.min.js"></script>
+
+    <script>
+
+
+        function GetBarJSONData() {
+            var resp = [];
+            $.ajax({
+                type: "GET",
+                url: '/RegisteredUsers/GetBarchart',
+                async: false,
+                contentType: "application/json",
+                success: function (data) {
+                    resp.push(data);
+                },
+                error: function (req, status, error) {
+
+                    alert("error");
+                }
+            });
+            return resp;
+        }
+        var barchartData = GetBarJSONData();
+
+        // Options to display value on top of bars
+
+        var myoption = {
+            tooltips: {
+                enabled: true
+            },
+            hover: {
+                animationDuration: 1
+            },
+            animation: {
+                duration: 1,
+                onComplete: function () {
+                    var chartInstance = this.chart,
+                        ctx = chartInstance.ctx;
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = "rgba(0, 0, 0, 1)";
+                    ctx.textBaseline = 'bottom';
+
+                    this.data.datasets.forEach(function (dataset, i) {
+                        var meta = chartInstance.controller.getDatasetMeta(i);
+                        meta.data.forEach(function (bar, index) {
+                            var data = dataset.data[index];
+                            ctx.fillText(data, bar._model.x, bar._model.y - 5);
+
+                        });
+                    });
+                }
+            }
+        };
+
+        var ReguserChartctx = document.getElementById("ReguserChart").getContext("2d");
+
+
+        var Reguserdatavalue =  {
+                labels: barchartData[0].day.split(','),
+
+                datasets: [{
+                    label: "Registered User",
+                    backgroundColor: "rgba(255,0,0)",
+                    data: barchartData[0].Registered.split(','),
+                }
+
+                ]
+            };
+
+
+        var ReguserChart = new Chart(ReguserChartctx, {
+            type: 'bar',    	// Define chart type
+            data: Reguserdatavalue,    	// Chart data
+            options: myoption 	// Chart Options [This is optional paramenter use to add some extra things in the chart].
+        });
+
+
+// For ReguVisitChart Value display
+
+        var ReguVisitChartctx = document.getElementById("ReguVisitChart").getContext("2d");
+
+
+        var ReguVisitChartValue = {
+            labels: barchartData[0].day.split(','),
+
+            datasets: [
+                {
+                    label: "Registered User Visit",
+                    backgroundColor: "rgba(155,153,10,0.6)",
+                    data: barchartData[0].RegUserVisit.split(','),
+                }
+
+
+            ]
+        };
+    
+        var ReguVisitChart = new Chart(ReguVisitChartctx, {
+            type: 'bar',    	// Define chart type
+            data: ReguVisitChartValue,    	// Chart data
+            options: myoption 	// Chart Options [This is optional paramenter use to add some extra things in the chart].
+        });
+
+ // For PaidUserChartctx Value display
+
+
+        var PaidUserChartctx = document.getElementById("PaidUserChart").getContext("2d");
+
+
+        var PaidUserChartvalue =
+        {
+            labels: barchartData[0].day.split(','),
+
+            datasets: [
+                {
+                    label: "Paid Users",
+                    backgroundColor: "rgba(355,153,10,0.6)",
+                    data: barchartData[0].PAIDUsers.split(','),
+                }
+
+
+            ]
+        };
+
+        var PaidUserChart = new Chart(PaidUserChartctx, {
+            type: 'bar',    	// Define chart type
+            data: PaidUserChartvalue,    	// Chart data
+            options: myoption 	// Chart Options [This is optional paramenter use to add some extra things in the chart].
+        });
+
+
+
+ // For Unique visited IPs Value display
+
+
+        var UVFromChartctx = document.getElementById("UVFromChart").getContext("2d");
+
+
+        var UVFromChartvalue = {
+            labels: barchartData[0].day.split(','),
+
+            datasets: [
+                {
+                    label: "Unique visited IPs",
+                    backgroundColor: "rgba(255,0,0)",
+                    data: barchartData[0].UVFromIPs.split(','),
+                }
+            ]
+        };
+
+
+
+        var UVFromChart = new Chart(UVFromChartctx, {
+            type: 'bar',    	// Define chart type
+            data: UVFromChartvalue,    	// Chart data
+            options: myoption 	// Chart Options [This is optional paramenter use to add some extra things in the chart].
+        });
+
+ // For Unique visited Sessions Value display
+
+        var UVFromSessionsChartctx = document.getElementById("UVFromSessionsChart").getContext("2d");
+
+
+        var UVFromSessionsChartValue = {
+            labels: barchartData[0].day.split(','),
+
+            datasets: [
+                {
+                    label: "Unique visited Sessions",
+                    backgroundColor: "rgba(555,453,10,0.7)",
+                    data: barchartData[0].UVFromSessions.split(','),
+                }
+               ]
+        };
+
+
+        var UVFromSessionsChart = new Chart(UVFromSessionsChartctx, {
+            type: 'bar',    	// Define chart type
+            data: UVFromSessionsChartValue,    	// Chart data
+            options: myoption 	// Chart Options [This is optional paramenter use to add some extra things in the chart].
+        });
+
+
+
+ // For Most visited Pages Value display
+
+
+        var MostvisitedPagesChartctx = document.getElementById("MostvisitedPagesChart").getContext("2d");
+
+
+        var MostvisitedPagesChartValue = {
+            labels: barchartData[0].day.split(','),
+
+            datasets: [
+                {
+                    label: "Most visited Pages",
+                    backgroundColor: "rgba(155,153,10,0.6)",
+                    data: barchartData[0].MostvisitedPages.split(','),
+                }
+              ]
+        };
+
+
+        var MostvisitedPagesChart = new Chart(MostvisitedPagesChartctx, {
+            type: 'bar',    	// Define chart type
+            data: MostvisitedPagesChartValue,    	// Chart data
+            options: myoption 	// Chart Options [This is optional paramenter use to add some extra things in the chart].
+        });
+
+           
+    </script>
+}
+
+</html>

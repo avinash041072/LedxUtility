@@ -1,0 +1,41 @@
+﻿<Properties StartupConfiguration="{166608FC-6FF0-4D9D-8FF7-1AFBFC54217B}|">
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MonoDevelop.Ide.ItemProperties.LedxApp PreferredExecutionTarget="/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app" />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="LedxApp.WebApi/Controllers/SyncWPDataController.cs">
+    <Files>
+      <File FileName="LedxApp.WebApi/Controllers/SyncWPDataController.cs" Line="589" Column="44" />
+      <File FileName="LedxApp.WebApi/Web.Release.config" />
+      <File FileName="LedxApp.WebApi/Web.Debug.config" />
+      <File FileName="LedxApp.Data/ContextFactory.cs" />
+      <File FileName="LedxApp.Data/Repository.cs" />
+      <File FileName="LedxApp.Data/LedxDBModel.Designer.cs" />
+      <File FileName="LedxApp.Data/LedxDBModel.Context.tt" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="LedxApp" expanded="True">
+            <Node name="Ledx.WindowsService" expanded="True">
+              <Node name="LedxWinService.cs" expanded="True" />
+            </Node>
+            <Node name="LedxApp.Business" expanded="True" />
+            <Node name="LedxApp.Data" expanded="True">
+              <Node name="LedxDBModel.edmx" expanded="True" />
+            </Node>
+            <Node name="LedxApp.Model" expanded="True" />
+            <Node name="LedxApp.WebApi" expanded="True">
+              <Node name="Controllers" expanded="True">
+                <Node name="SyncWPDataController.cs" selected="True" />
+              </Node>
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MultiItemStartupConfigurations />
+</Properties>

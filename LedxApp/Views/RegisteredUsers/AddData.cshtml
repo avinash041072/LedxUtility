@@ -1,0 +1,66 @@
+﻿@model LedxApp.Model.CSVRegModel
+@{
+    ViewBag.Title = "UTMList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add UTM</h2>
+
+@using (Html.BeginForm("AddData", "RegisteredUsers", System.Web.Mvc.FormMethod.Post, new { enctype = "multipart/form-data", id = "frmAddData" }))
+{
+    <div class="container">
+        <div class="loginform" style="margin-top:10px;">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-5 col-sm-3 col-xs-12">
+                        <input type="file" name="postedSourceFile" style="font-size:20px" />
+                    </div>
+                </div>
+            </div>
+            <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="radio" name="selectfiletype" value="rdoRegUsers" /> Registered Users
+                    <h5>Add Data into WP and Bitrix Lead</h5>
+                </div>
+                <div class="col-md-4">
+                    <input type="radio" name="selectfiletype" value="rdoFeedback" /> Feedback
+                    <h5>Add Data into WP and Bitrix Lead</h5>
+                </div>
+                <div class="col-md-4">
+                    <input type="radio" name="selectfiletype" value="rdoRegUsers" /> Partners
+                    <h5>Add Data into Bitrix Contact</h5>
+                </div>
+            </div>
+            <hr style="height:2px;border-width:0;color:gray;background-color:gray">
+            <div class="row">
+                <div class="col-md-6">
+                    <input type="hidden" id="hfID" name="Id" />
+                    <label>Remark</label>
+                    <div>  @Html.TextBoxFor(x => x.remark, new { maxlength = 100 })</div>
+                    @*@Html.ValidationMessageFor(x => x.UTMId)*@
+                </div>
+                <div class="col-md-6">
+                    <label>Notes</label>
+                    <div>
+                        @Html.TextBoxFor(x => x.notes, new { maxlength = 100 })
+                        @*<div> @Html.ValidationMessageFor(x => x.Owner)</div>*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:20px;">
+                <div class="col-md-6">
+                    <a href="~/UTM/UTMList" class="btn btn-primary btn-lg">Cancel</a>
+                </div>
+                <div class="col-md-6">
+                    <input id="btnSave" type="submit" name="save" value="Sumbit" class="btn btn-success btn-lg" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+
+

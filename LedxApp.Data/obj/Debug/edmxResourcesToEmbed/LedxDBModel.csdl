@@ -1,0 +1,970 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ReportDataModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="ReportDataEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="EventUsers" EntityType="ReportDataModel.EventUser" />
+    <EntitySet Name="UserCertificates" EntityType="ReportDataModel.UserCertificate" />
+    <FunctionImport Name="ProcessPaidUser" ReturnType="Collection(String)" />
+    <FunctionImport Name="ProcessRegisteredUsers" ReturnType="Collection(String)" />
+    <EntitySet Name="ErrorLogs" EntityType="ReportDataModel.ErrorLog" />
+    <EntitySet Name="PaidUsers" EntityType="ReportDataModel.PaidUser" />
+    <EntitySet Name="UtilUsers" EntityType="ReportDataModel.UtilUser" />
+    <EntitySet Name="WinServiceConfigs" EntityType="ReportDataModel.WinServiceConfig" />
+    <FunctionImport Name="sp_GetUTMList" ReturnType="Collection(ReportDataModel.sp_GetUTMList_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="MooveActivityLogs" EntityType="ReportDataModel.MooveActivityLog" />
+    <EntitySet Name="ProcessPartners" EntityType="ReportDataModel.ProcessPartner" />
+    <EntitySet Name="TataInbounds" EntityType="ReportDataModel.TataInbound" />
+    <EntitySet Name="TataOutbounds" EntityType="ReportDataModel.TataOutbound" />
+    <EntitySet Name="EventMasters" EntityType="ReportDataModel.EventMaster" />
+    <EntitySet Name="EventQuizs" EntityType="ReportDataModel.EventQuiz" />
+    <AssociationSet Name="FK__EventQuiz__Event__18D6A699" Association="ReportDataModel.FK__EventQuiz__Event__18D6A699">
+      <End Role="EventMaster" EntitySet="EventMasters" />
+      <End Role="EventQuiz" EntitySet="EventQuizs" />
+    </AssociationSet>
+    <FunctionImport Name="sp_GetEventFeedback" ReturnType="Collection(ReportDataModel.sp_GetEventFeedback_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetFeedBackSummary" ReturnType="Collection(ReportDataModel.sp_GetFeedBackSummary_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetEventQuizList" ReturnType="Collection(ReportDataModel.sp_GetEventQuizList_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+      <Parameter Name="selectQuizType" Mode="In" Type="String" />
+      <Parameter Name="range" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="FeedbackSummaries" EntityType="ReportDataModel.FeedbackSummary" />
+    <EntitySet Name="MailModoCampaignMasters" EntityType="ReportDataModel.MailModoCampaignMaster" />
+    <EntitySet Name="MailmodoCampaignEmails" EntityType="ReportDataModel.MailmodoCampaignEmail" />
+    <EntitySet Name="MailmodoNotProcesseds" EntityType="ReportDataModel.MailmodoNotProcessed" />
+    <EntitySet Name="MailmodoTransactionals" EntityType="ReportDataModel.MailmodoTransactional" />
+    <EntitySet Name="MailModoQueues" EntityType="ReportDataModel.MailModoQueue" />
+    <EntitySet Name="Feedbacks" EntityType="ReportDataModel.Feedback" />
+    <AssociationSet Name="FK__Feedback__EventI__113584D1" Association="ReportDataModel.FK__Feedback__EventI__113584D1">
+      <End Role="EventMaster" EntitySet="EventMasters" />
+      <End Role="Feedback" EntitySet="Feedbacks" />
+    </AssociationSet>
+    <EntitySet Name="AMPQueues" EntityType="ReportDataModel.AMPQueue" />
+    <EntitySet Name="RegisteredUsers" EntityType="ReportDataModel.RegisteredUser" />
+    <FunctionImport Name="sp_GetMailModoCampaignMasterList" ReturnType="Collection(ReportDataModel.sp_GetMailModoCampaignMasterList_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+      <Parameter Name="status" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetRegisteredUsersList" ReturnType="Collection(ReportDataModel.sp_GetRegisteredUsersList_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetMailmodoTransactionalList" ReturnType="Collection(ReportDataModel.sp_GetMailmodoTransactionalList_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+      <Parameter Name="userid" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <EntitySet Name="UserCarts" EntityType="ReportDataModel.UserCart" />
+    <EntitySet Name="rep_count" EntityType="ReportDataModel.rep_count" />
+    <FunctionImport Name="SummaryReportCnt" ReturnType="Collection(String)" />
+    <FunctionImport Name="sp_GetRegUsersDetailReport" ReturnType="Collection(ReportDataModel.sp_GetRegUsersDetailReport_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="LastSevenDaysRecords" EntityType="ReportDataModel.LastSevenDaysRecord" />
+    <FunctionImport Name="sp_LastSevenDaysRecord" ReturnType="Collection(String)" />
+    <FunctionImport Name="sp_GetTataOutboundTranslListByUserid" ReturnType="Collection(ReportDataModel.sp_GetTataOutboundTranslListByUserid_Result)">
+      <Parameter Name="page" Mode="In" Type="Int32" />
+      <Parameter Name="pageSize" Mode="In" Type="Int32" />
+      <Parameter Name="search" Mode="In" Type="String" />
+      <Parameter Name="sortField" Mode="In" Type="String" />
+      <Parameter Name="sortDirection" Mode="In" Type="String" />
+      <Parameter Name="userid" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <EntitySet Name="GamingAndGamblingBundleTGs" EntityType="ReportDataModel.GamingAndGamblingBundleTG" />
+    <EntitySet Name="FB_Master_Data" EntityType="ReportDataModel.FB_Master_Data" />
+    <EntitySet Name="UTMMasters" EntityType="ReportDataModel.UTMMaster" />
+  </EntityContainer>
+  <EntityType Name="EventUser">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EventId" Type="Int32" />
+    <Property Name="EventTitle" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="EventURL" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="EventType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="Status" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="EventTrakerId" Type="Int32" />
+    <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="UTMId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UserType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixId" Type="Int32" />
+    <Property Name="Old_EventTrakerId" Type="Int32" />
+  </EntityType>
+  <EntityType Name="UserCertificate">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="UserName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Certificate" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="UserEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EventId" Type="Int32" />
+    <Property Name="Event" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="CertificateSent" Type="Boolean" />
+    <Property Name="SentDate" Type="DateTime" Precision="3" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="CertificateId" Type="Int32" />
+    <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Old_CertificateId" Type="Int32" />
+  </EntityType>
+  <EntityType Name="ErrorLog">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ApiMethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ExceptionLogDetail" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="JsonRequest" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="PaidUser">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CouponId" Type="Int32" />
+    <Property Name="CouponCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="OrderId" Type="Int32" Nullable="false" />
+    <Property Name="OrderDate" Type="DateTime" Precision="0" />
+    <Property Name="UserLogin" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="OrderItemName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="OrderItemType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="OrderQty" Type="Double" />
+    <Property Name="ProductNetRevenue" Type="Double" />
+    <Property Name="ProductGrossRevenue" Type="Double" />
+    <Property Name="CouponAmount" Type="Double" />
+    <Property Name="TaxAmount" Type="Double" />
+    <Property Name="SaleAmount" Type="Double" />
+    <Property Name="DiscountAmount" Type="Double" />
+    <Property Name="TaxTotalAmount" Type="Double" />
+    <Property Name="NetTotalAmount" Type="Double" />
+    <Property Name="OrderStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BuyerFirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BuyerLastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BuyerEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="State" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Country" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="BuyerMobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="OrderType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+    <Property Name="UtmId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsTestUser" Type="Boolean" />
+    <Property Name="IsRepeatUser" Type="Boolean" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="PriceRange" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Notes" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="IsCoupenUpdate" Type="Boolean" />
+    <Property Name="OldOrderId" Type="Int32" />
+    <Property Name="Old_OrderId" Type="Int32" />
+  </EntityType>
+  <EntityType Name="UtilUser">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UserRole" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="WinServiceConfig">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MethodName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ExecutionTime" Type="DateTime" Precision="3" />
+    <Property Name="ExecutionInterval" Type="Int32" />
+  </EntityType>
+  <ComplexType Name="sp_GetUTMList_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="String" Name="UTMId" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Owner" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Campaign" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="UTMCategory" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="UTMSource" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="UTMMedium" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Status" Nullable="true" MaxLength="20" />
+    <Property Type="DateTime" Name="UTMDate" Nullable="true" Precision="23" />
+    <Property Type="String" Name="UTMLink" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="UTMDepartment" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="WebPage" Nullable="true" MaxLength="250" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+  </ComplexType>
+  <EntityType Name="MooveActivityLog">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ActivityId" Type="Int32" />
+    <Property Name="PostId" Type="Int32" Nullable="false" />
+    <Property Name="VisitDate" Type="DateTime" Precision="3" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="UserIp" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UserEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Referer" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Permalink" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="CampaignId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UtmSource" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UtmMedium" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UtmCampaign" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Device" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="DeviceId" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="UtmId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="PostType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TimeSpent" Type="Int32" Nullable="false" />
+    <Property Name="PostTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="UserSessionId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsTestUser" Type="Boolean" />
+    <Property Name="Temp_Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TempFieldUpdate" Type="Boolean" />
+    <Property Name="Old_ActivityId" Type="Int32" />
+  </EntityType>
+  <EntityType Name="ProcessPartner">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="College" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Committe" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ContactPerson" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Designation" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EventLink" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Remark" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Notes" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixContactId" Type="Int32" />
+  </EntityType>
+  <EntityType Name="TataInbound">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CallDateTime" Type="DateTime" Precision="3" />
+    <Property Name="ClientNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MyNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="AutoAttended" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Department" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AnsweredByAgent" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="NoAnsweredByAgent" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="CallDuration" Type="Int32" Nullable="false" />
+    <Property Name="InboundDuration" Type="Int32" />
+    <Property Name="OutboundDuration" Type="Int32" />
+    <Property Name="HangupCause" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Notes" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Recording" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Circle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Operator" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ReasonKey" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixDealId" Type="Int32" />
+    <Property Name="DealStatus" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixLeadId" Type="Int32" />
+    <Property Name="LeadStatus" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="MobileNoForMatching" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="TataOutbound">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CallDateTime" Type="DateTime" Precision="3" />
+    <Property Name="ClientNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MyNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="CallDuration" Type="Int32" />
+    <Property Name="InboundDuration" Type="Int32" />
+    <Property Name="OutboundDuration" Type="Int32" />
+    <Property Name="HangupCause" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Notes" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Recording" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Circle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Operator" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ReasonKey" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AgentName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AgentOnCallTime" Type="Int32" />
+    <Property Name="BitrixDealId" Type="Int32" />
+    <Property Name="DealStatus" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixLeadId" Type="Int32" />
+    <Property Name="LeadStatus" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="MobileNoForMatching" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="EventMaster">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EventId" Type="Int32" />
+    <Property Name="EventTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="EventStatus" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="EventType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PageURL" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="OldPageURL" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="StartDate" Type="DateTime" Precision="0" />
+    <Property Name="Enddate" Type="DateTime" Precision="0" />
+    <Property Name="PageVisit" Type="Int32" />
+    <Property Name="PageVisitRegisteredUsers" Type="Int32" />
+    <Property Name="RegisteredUserForEvent" Type="Int32" />
+    <Property Name="PaidUsers" Type="Int32" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Amount" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="EventQuizs" Relationship="ReportDataModel.FK__EventQuiz__Event__18D6A699" FromRole="EventMaster" ToRole="EventQuiz" />
+    <NavigationProperty Name="Feedbacks" Relationship="ReportDataModel.FK__Feedback__EventI__113584D1" FromRole="EventMaster" ToRole="Feedback" />
+  </EntityType>
+  <EntityType Name="EventQuiz">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EventId" Type="Int32" />
+    <Property Name="EventName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="LoginEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CurrentStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="College" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="QuizType" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="SelectQuizType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="Question1" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Question2" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Question3" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Question4" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Question5" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="UserRating" Type="Double" />
+    <Property Name="Notes" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="EventMaster" Relationship="ReportDataModel.FK__EventQuiz__Event__18D6A699" FromRole="EventQuiz" ToRole="EventMaster" />
+  </EntityType>
+  <Association Name="FK__EventQuiz__Event__18D6A699">
+    <End Type="ReportDataModel.EventMaster" Role="EventMaster" Multiplicity="0..1" />
+    <End Type="ReportDataModel.EventQuiz" Role="EventQuiz" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="EventMaster">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="EventQuiz">
+        <PropertyRef Name="EventId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <ComplexType Name="sp_GetEventFeedback_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="Int32" Name="EventId" Nullable="true" />
+    <Property Type="String" Name="EventName" Nullable="true" MaxLength="250" />
+    <Property Type="Int32" Name="UserId" Nullable="true" />
+    <Property Type="String" Name="FullName" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="LoginEmail" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="College" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="Stream" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="City" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="Phone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Notes" Nullable="true" MaxLength="250" />
+    <Property Type="Double" Name="FBITP" Nullable="true" />
+    <Property Type="Double" Name="FBITE" Nullable="true" />
+    <Property Type="Double" Name="FBBC" Nullable="true" />
+    <Property Type="Double" Name="FinalStatus" Nullable="true" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedOn" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="sp_GetFeedBackSummary_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="Double" Name="FBITP" Nullable="true" />
+    <Property Type="Double" Name="FBITE" Nullable="true" />
+    <Property Type="Double" Name="FBBC" Nullable="true" />
+    <Property Type="Double" Name="QuizStatus" Nullable="true" />
+    <Property Type="Double" Name="FinalStatus" Nullable="true" />
+    <Property Type="String" Name="DisplayName" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Email" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="College" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="PersuingYear" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="City" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="EventTitle" Nullable="true" MaxLength="100" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedOn" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="sp_GetEventQuizList_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="Int32" Name="EventId" Nullable="true" />
+    <Property Type="String" Name="EventName" Nullable="true" MaxLength="250" />
+    <Property Type="Int32" Name="UserId" Nullable="true" />
+    <Property Type="String" Name="LoginEmail" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="FullName" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="Phone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="CurrentStatus" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="College" Nullable="true" MaxLength="100" />
+    <Property Type="Double" Name="UserRating" Nullable="true" />
+    <Property Type="String" Name="SelectQuizType" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="Question1" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Question2" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Question3" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Question4" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Question5" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Notes" Nullable="true" MaxLength="250" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedOn" Nullable="true" Precision="23" />
+  </ComplexType>
+  <EntityType Name="FeedbackSummary">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="IsEventUser" Type="Boolean" />
+    <Property Name="IsRegisteredUser" Type="Boolean" />
+    <Property Name="IsJioAttendiee1" Type="Int32" />
+    <Property Name="IsJioAttendiee2" Type="Int32" />
+    <Property Name="IsJioAttendiee3" Type="Int32" />
+    <Property Name="IsJioAttendiee4" Type="Int32" />
+    <Property Name="FinalFBITP" Type="Double" />
+    <Property Name="FinalFBITE" Type="Double" />
+    <Property Name="Day1FBITP" Type="Double" />
+    <Property Name="Day1FBITE" Type="Double" />
+    <Property Name="Day1FBBC" Type="Double" />
+    <Property Name="Day2FBITP" Type="Double" />
+    <Property Name="Day2FBITE" Type="Double" />
+    <Property Name="Day2FBBC" Type="Double" />
+    <Property Name="Day3FBITP" Type="Double" />
+    <Property Name="Day3FBITE" Type="Double" />
+    <Property Name="Day3FBBC" Type="Double" />
+    <Property Name="Day4FBITP" Type="Double" />
+    <Property Name="Day4FBITE" Type="Double" />
+    <Property Name="Day4FBBC" Type="Double" />
+    <Property Name="QuizStatus" Type="Double" />
+    <Property Name="FinalStatus" Type="Double" />
+    <Property Name="FinalPollIntenttoEngage" Type="Double" />
+    <Property Name="FinalPollIntenttoPurchase" Type="Double" />
+    <Property Name="PollIntenttoEngageDay2" Type="Double" />
+    <Property Name="PollIntenttoPurchaseDay2" Type="Double" />
+    <Property Name="PollIntenttoEngageDay3" Type="Double" />
+    <Property Name="PollIntenttoPurchaseDay3" Type="Double" />
+    <Property Name="PollIntenttoEngageDay4" Type="Double" />
+    <Property Name="PollIntenttoPurchaseDay4" Type="Double" />
+    <Property Name="BuyingCapacitylByPhone" Type="Double" />
+    <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="College" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Stream" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PursuingYear" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EventId" Type="Int32" />
+    <Property Name="EventTitle" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="Device" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="DeviceId" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="IsTestUser" Type="Boolean" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="Notes" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="isUpdate" Type="Boolean" />
+    <Property Name="istempStatus" Type="Boolean" />
+    <Property Name="FinalPollByingCapacity" Type="Double" />
+    <Property Name="FinalFBBC" Type="Double" />
+    <Property Name="EnrollMentorship" Type="Boolean" />
+    <Property Name="IsFillFeedback" Type="Boolean" />
+    <Property Name="TempMobno" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="PollIntenttoEngageDay1" Type="Double" />
+    <Property Name="PollIntenttoPurchaseDay1" Type="Double" />
+    <Property Name="PollIntenttoByingCapacityDay1" Type="Double" />
+    <Property Name="PollIntenttoByingCapacityDay2" Type="Double" />
+    <Property Name="PollIntenttoByingCapacityDay3" Type="Double" />
+    <Property Name="PollIntenttoByingCapacityDay4" Type="Double" />
+    <Property Name="InToPNotInt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPCorRes" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPWhiteCollarCrime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPContractLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPCompanyLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPPatentLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPTrademarkLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPWhiteCrimeIndLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPCompetitionLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InTIntTaxationLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IntCopyrightLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IntGeoIndandLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsJioAttendiee5" Type="Int32" />
+    <Property Name="Day5FBITP" Type="Double" />
+    <Property Name="Day5FBITE" Type="Double" />
+    <Property Name="Day5FBBC" Type="Double" />
+  </EntityType>
+  <EntityType Name="MailModoCampaignMaster">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="StartDate" Type="DateTime" Precision="3" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="IsFiled" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="MailmodoCampaignEmail">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="LeadEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="EmailIdentifier" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EmailType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Link" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+    <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsHardBounce" Type="Boolean" />
+    <Property Name="IsProcessed" Type="Boolean" />
+    <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Userid" Type="Int32" />
+  </EntityType>
+  <EntityType Name="MailmodoNotProcessed">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="LeadEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="EmailIdentifier" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EmailType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Link" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+    <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsHardBounce" Type="Boolean" />
+    <Property Name="IsProcessed" Type="Boolean" />
+    <Property Name="Tobedelet" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="MailmodoTransactional">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="LeadEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="EmailIdentifier" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EmailType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Link" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+    <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsHardBounce" Type="Boolean" />
+    <Property Name="IsProcessed" Type="Boolean" />
+    <Property Name="UserId" Type="Int32" />
+  </EntityType>
+  <EntityType Name="MailModoQueue">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="LeadEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="EmailIdentifier" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EmailType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Link" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+    <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsHardBounce" Type="Boolean" />
+    <Property Name="Tobedelet" Type="Boolean" />
+    <Property Name="IsExitCampaignEmail" Type="Boolean" />
+    <Property Name="IsProcessed" Type="Boolean" />
+    <Property Name="IsExitinMaster" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Feedback">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EventId" Type="Int32" />
+    <Property Name="EventName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="LoginEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="College" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LogisticsPlateform" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LogisticsCoordination" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LogisticsLearning" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LogisticsService" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TopicDefinitely" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TopicProbably" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TopicMay" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TopicProbablyNot" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TopicDefinitelyNot" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Activity" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Informative" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+    <Property Name="Recommend" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+    <Property Name="HearAboutUs" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="InterestedDemo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="InterestedCertified" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="InterestedMentorship" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="InterestedAssistance" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="InterestedConsultation" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Experience" Type="String" MaxLength="2500" FixedLength="false" Unicode="false" />
+    <Property Name="LedXNewsletter" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Notes" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="FBITP" Type="Double" />
+    <Property Name="FBITE" Type="Double" />
+    <Property Name="FBBC" Type="Double" />
+    <Property Name="FinalStatus" Type="Double" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="Stream" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="PursuingYear" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ActivityPrice" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ActivityResource" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ActivityCareer" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ActivityCertificate" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IntershipAssistence" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="FinanciallyWeaker" Type="Boolean" />
+    <Property Name="Availscholarship" Type="Boolean" />
+    <Property Name="ForeignLLMGuidance" Type="Boolean" />
+    <Property Name="Prospectivecareerpath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="EventMaster" Relationship="ReportDataModel.FK__Feedback__EventI__113584D1" FromRole="Feedback" ToRole="EventMaster" />
+    <Property Name="EnrollMentorship" Type="Boolean" />
+    <Property Name="InToPNotInt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPCorRes" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPWhiteCollarCrime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPContractLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPCompanyLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPPatentLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPTrademarkLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPWhiteCrimeIndLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InToPCompetitionLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InTIntTaxationLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IntCopyrightLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IntGeoIndandLaw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <Association Name="FK__Feedback__EventI__113584D1">
+    <End Type="ReportDataModel.EventMaster" Role="EventMaster" Multiplicity="0..1" />
+    <End Type="ReportDataModel.Feedback" Role="Feedback" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="EventMaster">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Feedback">
+        <PropertyRef Name="EventId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="AMPQueue">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LeadId" Type="Int32" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Field1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Field2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Field3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Field4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Field5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="CampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="IsProcessed" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="RegisteredUser">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RegistrationDate" Type="DateTime" Precision="0" />
+    <Property Name="UserLogin" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UserEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="State" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="PostCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Country" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="LastActiveDate" Type="DateTime" Precision="3" />
+    <Property Name="UtmId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UtmMedium" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UtmCampaign" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UtmSource" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UTmCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UTMDepartment" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="IsTestUser" Type="Boolean" />
+    <Property Name="IsPaid" Type="Boolean" />
+    <Property Name="CertificateSent" Type="Boolean" />
+    <Property Name="BitrixId" Type="Int32" />
+    <Property Name="Status_Check" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixAdd" Type="Boolean" />
+    <Property Name="BitrixUpdate" Type="Boolean" />
+    <Property Name="BitrixFields" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DOB" Type="DateTime" Precision="0" />
+    <Property Name="UserType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Program" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="PursuingYear" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Organization" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="College" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Stream" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="AreadOfInterest" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="InternalSource" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ExternalSource" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Source" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="SourceInfo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="YearOfAttempt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AllIndiaRank" Type="Double" />
+    <Property Name="ScoreRange" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="AIRRange" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Domicile" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="BitrixLeadAdd" Type="Boolean" />
+    <Property Name="BitrixLeadUpdate" Type="Boolean" />
+    <Property Name="BitrixLeadId" Type="Int32" />
+    <Property Name="UtmOwner" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixContactId" Type="Int32" />
+    <Property Name="BitrixContactStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Temp_status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsPhoneupdate" Type="Boolean" />
+    <Property Name="ledxUtmUpdate" Type="Boolean" />
+    <Property Name="IsCoupenUpdate" Type="Boolean" />
+    <Property Name="IsFacebookAdupdate" Type="Boolean" />
+    <Property Name="MailModoCampaignName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="MailModoCampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MailModoStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BackUpMobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNoForMatching" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="IsDuplicateMobileNo" Type="Boolean" />
+    <Property Name="UserSource" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="OldLastActiveDate" Type="DateTime" Precision="3" />
+    <Property Name="Old_UserId" Type="Int32" />
+  </EntityType>
+  <ComplexType Name="sp_GetMailModoCampaignMasterList_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="String" Name="CampaignId" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="CampaignName" Nullable="true" MaxLength="150" />
+    <Property Type="String" Name="Status" Nullable="true" MaxLength="20" />
+    <Property Type="DateTime" Name="StartDate" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="sp_GetRegisteredUsersList_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="Int32" Name="UserId" Nullable="true" />
+    <Property Type="String" Name="DisplayName" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="UserEmail" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="100" />
+  </ComplexType>
+  <ComplexType Name="sp_GetMailmodoTransactionalList_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="Int32" Name="UserId" Nullable="true" />
+    <Property Type="String" Name="CampaignId" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="CampaignName" Nullable="true" MaxLength="150" />
+    <Property Type="String" Name="LeadEmail" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="Status" Nullable="true" MaxLength="50" />
+    <Property Type="DateTime" Name="ModifiedDate" Nullable="true" Precision="23" />
+    <Property Type="String" Name="EmailIdentifier" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="EmailType" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Link" Nullable="true" MaxLength="350" />
+    <Property Type="String" Name="Reason" Nullable="true" MaxLength="500" />
+    <Property Type="Boolean" Name="IsHardBounce" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="UserCart">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CartId" Type="Int32" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="CartKey" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="ItemType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ProductId" Type="Int32" />
+    <Property Name="ProductName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="ProductQty" Type="Int32" />
+    <Property Name="ProductPrice" Type="Double" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="Old_CartId" Type="Int32" />
+  </EntityType>
+  <EntityType Name="rep_count">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LTD" Type="Int32" />
+    <Property Name="YTD" Type="Int32" />
+    <Property Name="QTD" Type="Int32" />
+    <Property Name="MTD" Type="Int32" />
+    <Property Name="WTD" Type="Int32" />
+    <Property Name="yesterday" Type="Int32" />
+    <Property Name="today" Type="Int32" />
+  </EntityType>
+  <ComplexType Name="sp_GetRegUsersDetailReport_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="String" Name="Regdate" Nullable="true" MaxLength="30" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="Int32" Name="userid" Nullable="true" />
+    <Property Type="String" Name="UserName" Nullable="true" MaxLength="50" />
+    <Property Type="DateTime" Name="registrationdate" Nullable="true" />
+    <Property Type="String" Name="useremail" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="MobileNoForMatching" Nullable="true" MaxLength="20" />
+    <Property Type="Int32" Name="Totaloutbounduser" Nullable="false" />
+    <Property Type="Int32" Name="Totalinbounduser" Nullable="false" />
+    <Property Type="String" Name="DuplicateMobileNo" Nullable="false" MaxLength="19" />
+  </ComplexType>
+  <EntityType Name="LastSevenDaysRecord">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DataDate" Type="DateTime" Precision="0" />
+    <Property Name="RecordCount" Type="Int32" />
+    <Property Name="DayNo" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TypeId" Type="Int32" />
+  </EntityType>
+  <ComplexType Name="sp_GetTataOutboundTranslListByUserid_Result">
+    <Property Type="Int32" Name="TotalCount" Nullable="true" />
+    <Property Type="Int64" Name="NUMBER" Nullable="true" />
+    <Property Type="Int32" Name="Id" Nullable="false" />
+    <Property Type="String" Name="Status" Nullable="true" MaxLength="50" />
+    <Property Type="DateTime" Name="CallDateTime" Nullable="true" Precision="23" />
+    <Property Type="String" Name="calltype" Nullable="false" MaxLength="8" />
+    <Property Type="Int32" Name="CallDuration" Nullable="false" />
+    <Property Type="Int32" Name="InboundDuration" Nullable="true" />
+    <Property Type="Int32" Name="OutboundDuration" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="GamingAndGamblingBundleTG">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="LeadDataID" Type="Int32" />
+    <Property Name="UserID" Type="Int32" />
+    <Property Name="BitrixLeadid" Type="Int32" />
+    <Property Name="StatusCurrent" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Gender" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DOB" Type="DateTime" Precision="0" />
+    <Property Name="college" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="PursuingYear" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixServerLeadid" Type="Int32" />
+    <Property Name="isupdate" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="FB_Master_Data">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CampaignName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="ContactNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="BitrixLeadid" Type="Int32" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="LeadDataid" Type="Int32" />
+    <Property Name="StatusCurrent" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="UTMMaster">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UTMId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BitlyRandomNo" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Owner" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Campaign" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UTMCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UTMSource" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UTMMedium" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="UTMDate" Type="DateTime" Precision="3" />
+    <Property Name="UTMLink" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="UTMDepartment" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="WebPage" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="TempUTMDate" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+  </EntityType>
+</Schema>

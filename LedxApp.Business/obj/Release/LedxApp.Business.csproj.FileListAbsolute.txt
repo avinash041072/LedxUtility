@@ -1,0 +1,14 @@
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\LedxApp.Business.dll
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\LedxApp.Business.pdb
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\EntityFramework.dll
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\LedxApp.Data.dll
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\LedxApp.Model.dll
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\LedxApp.Data.pdb
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\LedxApp.Data.dll.config
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\LedxApp.Model.pdb
+D:\Project\LedxUtility\LedxApp.Business\bin\Release\EntityFramework.xml
+D:\Project\LedxUtility\LedxApp.Business\obj\Release\LedxApp.Business.csprojAssemblyReference.cache
+D:\Project\LedxUtility\LedxApp.Business\obj\Release\LedxApp.Business.csproj.CoreCompileInputs.cache
+D:\Project\LedxUtility\LedxApp.Business\obj\Release\LedxApp.Business.csproj.CopyComplete
+D:\Project\LedxUtility\LedxApp.Business\obj\Release\LedxApp.Business.dll
+D:\Project\LedxUtility\LedxApp.Business\obj\Release\LedxApp.Business.pdb
